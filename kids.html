@@ -309,7 +309,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:4px solid var(
 <main id="v-explore" class="view" hidden><h2 id="exT" style="font-size:34px"></h2><p class="say" id="exSay" style="margin-top:10px"></p><div class="xgrid" id="xgrid"></div></main>
 <main id="v-maps" class="view" hidden><button class="btn w" id="mapsBack"></button><h2 id="mapsT" style="font-size:34px;margin-top:12px"></h2><div class="mlist" id="mlist"></div></main>
 <main id="v-map" class="view" hidden><button class="btn w" id="mapBack"></button><h2 id="mapT" style="font-size:clamp(26px,5vw,36px);margin-top:12px"></h2><p class="say" id="mapSay" style="margin-top:10px"></p>
-<div class="row" style="justify-content:flex-start"><button class="btn c" id="playJ"></button><button class="btn b spk" id="mapRead" aria-pressed="false"></button></div>
+<div class="row" style="justify-content:flex-start"><button class="btn c" id="playJ"></button><button class="btn w" id="jVoice" aria-pressed="false"></button><button class="btn b spk" id="mapRead" aria-pressed="false"></button></div>
 <div class="mapWrap"><div id="mapBox"></div><div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zR" aria-label="Reset map" style="font-size:14px">1:1</button></div></div>
 <div class="mcap" id="mcap"></div><div class="rchips" id="rchips"></div></main>
 <main id="v-treasures" class="view" hidden><button class="btn w" id="trBack"></button><h2 id="trT" style="font-size:34px;margin-top:12px"></h2><p class="say" id="trSay" style="margin-top:10px"></p><div class="tgrid" id="tgrid"></div></main>
@@ -406,7 +406,7 @@ const U={app:["Study Bible Kids","儿童研读圣经"],grown:["Grown-ups","大�
  by:["Compiled by Joseph","Joseph 编"],dis:["For personal use only. Not for wide sharing or commercial purposes.","仅供个人使用，请勿广泛传播或用于商业用途。"],
  src:["Bible text: Berean Standard Bible (BSB) and Chinese Union Version (和合本, Simplified). Stories, intros and word meanings are written in simple words for children.","经文：伯里亚标准译本（BSB）及和合本（简体）。故事、书卷介绍和字词解释以简单的语言为儿童编写。"],
  reset:["Start over","重新开始"],
- tabExplore:["Explore","探索"],photo:["Photo","照片"],toMain:["Go to the grown-ups’ Study Bible","前往大人版研读本圣经"],mKids:["Study Bible Kids","儿童研读圣经"],mKidsS:["Bright and simple, for ages 7–11","活泼简单，适合七至十一岁"],mMain:["Study Bible","研读本圣经"],mMainS:["The grown-ups’ version","大人版"],exT:["Explore","探索"],exSay:["Meet Bible heroes, follow journeys on maps, and discover real treasures that people have dug up!","认识圣经人物，在地图上跟着他们旅行，还能发现人们挖出来的真实宝物！"],
+ tabExplore:["Explore","探索"],jvOn:["Journey voice: on","旅程朗读：开"],jvOff:["Journey voice: off","旅程朗读：关"],photo:["Photo","照片"],toMain:["Go to the grown-ups’ Study Bible","前往大人版研读本圣经"],mKids:["Study Bible Kids","儿童研读圣经"],mKidsS:["Bright and simple, for ages 7–11","活泼简单，适合七至十一岁"],mMain:["Study Bible","研读本圣经"],mMainS:["The grown-ups’ version","大人版"],exT:["Explore","探索"],exSay:["Meet Bible heroes, follow journeys on maps, and discover real treasures that people have dug up!","认识圣经人物，在地图上跟着他们旅行，还能发现人们挖出来的真实宝物！"],
  xHeroes:["Meet 44 people who trusted God","认识四十四位信靠神的人"],xMaps:["Bible maps","圣经地图"],xMapsS:["7 maps with journeys to follow","七张地图，跟着旅程走"],xTre:["Treasure Hunt","寻宝探险"],xTreS:["Real discoveries from Bible times","圣经时代的真实发现"],
  mapsT:["Bible maps","圣经地图"],explore:["Explore","探索"],play:["Play the journey","播放旅程"],playing:["Playing…","播放中……"],tapPin:["Tap a pin to find out what happened there.","点一点地图上的标记，看看那里发生了什么。"],
  readCh:["Read about it","去读一读"],noRoute:["This map has no journey route. Tap the places to explore!","这张地图没有旅程路线，点一点各个地方来探索吧！"],
@@ -717,6 +717,8 @@ async function openMap(id){show("map");$("mapBack").innerHTML=arrow(-1)+u("mapsT
  MV={m,vb:[0,0,m.w,m.h],steps:t[4]||[],anim:0};
  const has=(m.routes||[]).length>0;
  $("playJ").innerHTML=svg(24,24,`<path d="M7,4 L20,12 L7,20Z" fill="#fff" stroke="${L}" stroke-width="2"/>`)+u("play");$("playJ").hidden=!has;$("playJ").onclick=()=>playJourney(0,true);
+ const jv=()=>{$("jVoice").innerHTML=(S.mapVoice?spkIco():svg(24,24,`<path d="M3,9 H7 L12,5 V19 L7,15 H3Z" fill="${L}"/><path d="M15,9 L21,15 M21,9 L15,15" stroke="${L}" stroke-width="2.4" stroke-linecap="round"/>`))+`<span>${u(S.mapVoice?"jvOn":"jvOff")}</span>`;$("jVoice").setAttribute("aria-pressed",String(!!S.mapVoice));$("jVoice").hidden=!canSpeak||!has};
+ jv();$("jVoice").onclick=()=>{S.mapVoice=!S.mapVoice;save();if(!S.mapVoice)hush();jv()};
  $("mapRead").innerHTML=spkIco()+`<span>${u("read")}</span>`;$("mapRead").hidden=!canSpeak;$("mapRead").onclick=e=>speakItems([{t:$("mapT").textContent+"。"},{t:$("mapSay").textContent}].concat(MV.steps.map(s=>({t:zh()?s[1]:s[0]}))),e.currentTarget);
  $("rchips").innerHTML=(m.routes||[]).map((r,i)=>`<button data-i="${i}"><i style="background:${r.c}"></i>${esc(zh()?"第"+(i+1)+"段旅程":(i+1)+". "+r.n)}</button>`).join("");
  $("rchips").querySelectorAll("button").forEach(b=>b.onclick=()=>playJourney(+b.dataset.i,false));
@@ -744,7 +746,7 @@ function showPlace(id){const p=MV.m.places.find(x=>x.id==id);if(!p)return;const 
 function playJourney(i,all){if(!MV)return;const sv=$("mapBox").querySelector("svg"),path=sv&&sv.querySelector(`path[data-ri="${i}"]`);if(!path)return;
  const id=++MV.anim,len=path.getTotalLength(),dur=Math.max(2500,Math.min(6000,len*6)),t0=performance.now(),w=sv.querySelector("#walker"),k=MV.vb[2]/(sv.clientWidth||360);
  const st=MV.steps[i],txt=st?(zh()?st[1]:st[0]):MV.m.routes[i].n;cap(pip(),`${i+1}. ${txt}`);
- if(canSpeak&&$("mapRead"))speakItems([{t:txt}],null);
+ if(canSpeak&&S.mapVoice)speakItems([{t:txt}],null);
  const pipG=`<g transform="scale(${k*.35}) translate(-100 -170)">${pip().replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")}</g>`;
  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
  const fr=now=>{if(id!==MV.anim||VIEW!="map")return;const f=reduce?1:Math.min(1,(now-t0)/dur),pt=path.getPointAtLength(f*len);w.innerHTML=`<g transform="translate(${pt.x} ${pt.y})">${pipG}</g>`;
@@ -755,23 +757,24 @@ addEventListener("resize",()=>{if(VIEW=="map")drawMap()});
 
 /* ---------- treasure photos: looked up from Wikipedia / Wikimedia Commons where the page may load outside pictures (the GitHub site).
    Inside Claude outside pictures are blocked, so the drawings stay. Only freely licensed Commons photos are used, with photographer and licence. ---------- */
-const TPH={merneptah:["Merneptah Stele"],gezer:["Gezer calendar"],mesha:["Mesha Stele"],teldan:["Tel Dan stele"],obelisk:["Black Obelisk of Shalmaneser III"],tunnel:["Hezekiah's Tunnel","Siloam tunnel"],seal:["Hezekiah's seal impression","Bulla of Hezekiah"],prism:["Sennacherib's Annals","Taylor Prism"],lachish:["Lachish reliefs"],silver:["Ketef Hinnom scrolls","Ketef Hinnom"],ishtar:["Ishtar Gate"],nabonidus:["Nabonidus Cylinders","Nabonidus Cylinder"],cyrus:["Cyrus Cylinder"],scrolls:["Dead Sea Scrolls"],siloam:["Pool of Siloam"],bethesda:["Pool of Bethesda"],boat:["Ancient Galilee Boat","Sea of Galilee Boat"],capernaum:["Capernaum"],caiaphas:["Caiaphas ossuary"],pilate:["Pilate stone"],ephesus:["Great Theatre of Ephesus","Theatre of Ephesus"],appian:["Appian Way"],titus:["Arch of Titus"],p52:["Rylands Library Papyrus P52"]};
+const TPH={merneptah:["Merneptah Stele"],gezer:["Gezer calendar"],mesha:["Mesha Stele"],teldan:["Tel Dan stele"],obelisk:["Black Obelisk of Shalmaneser III"],tunnel:["Hezekiah's Tunnel"],seal:[],prism:["File:Taylor Prism-1.jpg"],lachish:["Lachish reliefs"],silver:["Ketef Hinnom scrolls","Ketef Hinnom"],ishtar:["Ishtar Gate"],nabonidus:["Nabonidus Cylinder"],cyrus:["Cyrus Cylinder"],scrolls:["File:Great Isaiah Scroll Ch53.jpg"],siloam:["Pool of Siloam"],bethesda:["Pool of Bethesda"],boat:["Sea of Galilee Boat"],capernaum:["Capernaum"],caiaphas:["Caiaphas ossuary"],pilate:["Pilate stone"],ephesus:["File:The Theatre of Ephesus.jpg"],appian:["Appian Way"],titus:["Arch of Titus"],p52:["Rylands Library Papyrus P52"]};
 const PHC={};let PHOK=null;
-try{Object.assign(PHC,JSON.parse(localStorage.getItem("sbkids.photos")||"{}"))}catch(e){}
+try{Object.assign(PHC,JSON.parse(localStorage.getItem("sbkids.photos2")||"{}"))}catch(e){}
 const strip=s=>{const d=document.createElement("div");d.innerHTML=String(s||"");return (d.textContent||"").replace(/\s+/g," ").trim()};
 async function getPhoto(id){
  if(PHOK===false)return null;if(id in PHC)return PHC[id];
- for(const t of (TPH[id]||[])){try{
-  const r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t.replace(/ /g,"_")));PHOK=true;if(!r.ok)continue;
+ for(const t of (TPH[id]||[])){try{let file;
+  if(t.startsWith("File:"))file=t.slice(5);
+  else{const r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t.replace(/ /g,"_")));PHOK=true;if(!r.ok)continue;
   const j=await r.json(),src=(j.thumbnail&&j.thumbnail.source)||"";
-  const m=src.match(/upload\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);if(!m)continue; /* Commons only: skip non-free local images */
-  const file=decodeURIComponent(m[1]);
+  const m=src.match(/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?]+)/);if(!m)continue; /* Commons only: skip non-free local images */
+  file=decodeURIComponent(m[1])}
   const q=await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=extmetadata|url&iiurlwidth=800&titles="+encodeURIComponent("File:"+file));
   const qj=await q.json(),pg=Object.values((qj.query||{}).pages||{})[0],ii=pg&&pg.imageinfo&&pg.imageinfo[0];if(!ii)continue;
   const md=ii.extmetadata||{},lic=strip(md.LicenseShortName&&md.LicenseShortName.value);
   if(!lic||/fair use|non-free/i.test(lic))continue;
-  const out={src:ii.thumburl||src,page:ii.descriptionurl||("https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(file)),by:strip(md.Artist&&md.Artist.value).slice(0,80)||"Unknown",lic};
-  PHC[id]=out;try{localStorage.setItem("sbkids.photos",JSON.stringify(PHC))}catch(e){}return out}catch(e){if(PHOK===null)PHOK=false;return null}}
+  PHOK=true;const out={src:ii.thumburl||ii.url,page:ii.descriptionurl||("https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(file)),by:strip(md.Artist&&md.Artist.value).slice(0,80)||"Unknown",lic};
+  PHC[id]=out;try{localStorage.setItem("sbkids.photos2",JSON.stringify(PHC))}catch(e){}return out}catch(e){if(PHOK===null)PHOK=false;return null}}
  PHC[id]=null;return null}
 function photoInto(box,id,withCredit){getPhoto(id).then(p=>{if(!p||!box.isConnected)return;const img=new Image();img.alt="";img.referrerPolicy="no-referrer";img.onload=()=>{img.classList.add("on")};img.src=p.src;box.appendChild(img);
  if(withCredit){const c=document.createElement("p");c.className="credit";c.innerHTML=`${esc(u("photo"))}: <a href="${esc(p.page)}">${esc(p.by)} · ${esc(p.lic)} · Wikimedia Commons</a>`;box.after(c)}}).catch(()=>{})}
