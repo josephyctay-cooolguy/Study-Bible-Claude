@@ -757,9 +757,9 @@ addEventListener("resize",()=>{if(VIEW=="map")drawMap()});
 
 /* ---------- treasure photos: looked up from Wikipedia / Wikimedia Commons where the page may load outside pictures (the GitHub site).
    Inside Claude outside pictures are blocked, so the drawings stay. Only freely licensed Commons photos are used, with photographer and licence. ---------- */
-const TPH={merneptah:["Merneptah Stele"],gezer:["Gezer calendar"],mesha:["Mesha Stele"],teldan:["Tel Dan stele"],obelisk:["Black Obelisk of Shalmaneser III"],tunnel:["Hezekiah's Tunnel"],seal:[],prism:["File:Taylor Prism-1.jpg"],lachish:["Lachish reliefs"],silver:["Ketef Hinnom scrolls","Ketef Hinnom"],ishtar:["Ishtar Gate"],nabonidus:["Nabonidus Cylinder"],cyrus:["Cyrus Cylinder"],scrolls:["File:Great Isaiah Scroll Ch53.jpg"],siloam:["Pool of Siloam"],bethesda:["Pool of Bethesda"],boat:["Sea of Galilee Boat"],capernaum:["Capernaum"],caiaphas:["Caiaphas ossuary"],pilate:["Pilate stone"],ephesus:["File:The Theatre of Ephesus.jpg"],appian:["Appian Way"],titus:["Arch of Titus"],p52:["Rylands Library Papyrus P52"]};
+const TPH={merneptah:["Merneptah Stele"],gezer:["Gezer calendar"],mesha:["Mesha Stele"],teldan:["Tel Dan stele"],obelisk:["Black Obelisk of Shalmaneser III"],tunnel:["Hezekiah's Tunnel"],seal:[],prism:["File:Taylor Prism-1.jpg"],lachish:["Lachish reliefs"],silver:["Ketef Hinnom scrolls","Ketef Hinnom"],ishtar:["Ishtar Gate"],nabonidus:["Nabonidus Cylinder"],cyrus:["Cyrus Cylinder"],scrolls:["File:Great Isaiah Scroll Ch53.jpg"],siloam:["File:Pool of Siloam (3734427511).jpg"],bethesda:["Pool of Bethesda"],boat:["File:Ancient Sea of Galilee Boat 1st Century AD at Yigal Allon Centre Ginosar Israel.jpg"],capernaum:["Capernaum"],caiaphas:["Caiaphas ossuary"],pilate:["Pilate stone"],ephesus:["File:The Theatre of Ephesus.jpg"],appian:["Appian Way"],titus:["Arch of Titus"],p52:["Rylands Library Papyrus P52"]};
 const PHC={};let PHOK=null;
-try{Object.assign(PHC,JSON.parse(localStorage.getItem("sbkids.photos2")||"{}"))}catch(e){}
+try{Object.assign(PHC,JSON.parse(localStorage.getItem("sbkids.photos3")||"{}"))}catch(e){}
 const strip=s=>{const d=document.createElement("div");d.innerHTML=String(s||"");return (d.textContent||"").replace(/\s+/g," ").trim()};
 async function getPhoto(id){
  if(PHOK===false)return null;if(id in PHC)return PHC[id];
@@ -774,7 +774,7 @@ async function getPhoto(id){
   const md=ii.extmetadata||{},lic=strip(md.LicenseShortName&&md.LicenseShortName.value);
   if(!lic||/fair use|non-free/i.test(lic))continue;
   PHOK=true;const out={src:ii.thumburl||ii.url,page:ii.descriptionurl||("https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(file)),by:strip(md.Artist&&md.Artist.value).slice(0,80)||"Unknown",lic};
-  PHC[id]=out;try{localStorage.setItem("sbkids.photos2",JSON.stringify(PHC))}catch(e){}return out}catch(e){if(PHOK===null)PHOK=false;return null}}
+  PHC[id]=out;try{localStorage.setItem("sbkids.photos3",JSON.stringify(PHC))}catch(e){}return out}catch(e){if(PHOK===null)PHOK=false;return null}}
  PHC[id]=null;return null}
 function photoInto(box,id,withCredit){getPhoto(id).then(p=>{if(!p||!box.isConnected)return;const img=new Image();img.alt="";img.referrerPolicy="no-referrer";img.onload=()=>{img.classList.add("on")};img.src=p.src;box.appendChild(img);
  if(withCredit){const c=document.createElement("p");c.className="credit";c.innerHTML=`${esc(u("photo"))}: <a href="${esc(p.page)}">${esc(p.by)} · ${esc(p.lic)} · Wikimedia Commons</a>`;box.after(c)}}).catch(()=>{})}
