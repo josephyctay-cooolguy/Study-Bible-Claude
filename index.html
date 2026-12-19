@@ -752,6 +752,7 @@ const order=k=>{const[o,c,v]=k.split('.');return BI[o]*1e6+(+c)*1e3+(+v)};
 /* ---------- views ---------- */
 const TITLES={timeline:'Timeline',search:'Search',saved:'Saved',maps:'Explore'};
 function show(v){
+  let sub=null;if(/^explore-/.test(v)){sub=v.slice(8);v='maps'}
   if(!['welcome','read','timeline','search','saved','maps'].includes(v))v='read';
   document.body.classList.toggle('home',v==='welcome');document.body.classList.toggle('reading',v==='read');if(v!=='welcome')LS.set('seen',1);
   view=v;
@@ -761,7 +762,7 @@ function show(v){
   $('#curWrap').hidden=v!=='read';$('#vtWrap').hidden=v==='read';$('#vt').textContent=TITLES[v]||'';
   if(v==='saved')renderSaved();
   if(v==='timeline'&&!$('#tl').childElementCount){renderTL();setTlMode(LS.get('tlm','list'))}
-  if(v==='maps')renderMapList();
+  if(v==='maps'){if(sub)routeExplore(sub);else if(typeof backToList==='function'&&(cur||['#hview','#aview','#dview','#pview'].some(id=>!$(id).hidden)))backToList();else renderMapList()}
 }
 function go(v){if(location.hash!=='#'+v)location.hash=v;else show(v);window.scrollTo(0,0)}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
@@ -1142,10 +1143,18 @@ async function renderMapList(){
     '<h3>Pictures</h3>'+PICS.map(m=>`<button class="pic" data-pic="${esc(m.id)}"><b>${esc(m.t)}</b><span>${esc(m.s)}</span></button>`).join('')+
     '<h3>Study tools</h3><button data-tool="dict"><b>Bible dictionary</b><span>${DICT.length} words explained, plus 3,961 Easton’s entries</span></button><button class="pic" data-tool="people"><b>People of the Bible</b><span>${PEOPLE.length} profiles with timeline links</span></button><button data-tool="harmony"><b>A harmony of the Gospels</b><span>161 events in the life of Jesus, side by side</span></button><button class="pic" data-tool="arch"><b>Archaeology and ancient texts</b><span>45 finds that shed light on the Bible</span></button>';
 }
-$('#mlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tool){openTool(b.dataset.tool);return}if(b.dataset.m)openMap(MAPS.find(m=>m.id===b.dataset.m),'map');else if(b.dataset.pic)openMap(PICS.find(m=>m.id===b.dataset.pic),'pic')});
-$('#mBack').onclick=()=>backToList();
+let subPushed=false;
+function pushSub(key){subPushed=true;location.hash='explore-'+key}
+async function routeExplore(sub){if(!MAPS){try{await loadMaps()}catch(e){}}
+  const[k,id]=[sub.split('-')[0],sub.split('-').slice(1).join('-')];
+  if(k==='map'){const m=(MAPS||[]).find(x=>x.id===id);if(m&&!(cur&&cur.m===m))openMap(m,'map')}
+  else if(k==='pic'){const m=(PICS||[]).find(x=>x.id===id);if(m&&!(cur&&cur.m===m))openMap(m,'pic')}
+  else if(['dict','people','harmony','arch'].includes(k)){const map={dict:'#dview',people:'#pview',harmony:'#hview',arch:'#aview'};if($(map[k]).hidden){for(const x of ['#mview','#hview','#aview','#dview','#pview'])$(x).hidden=true;cur=null;openTool(k)}}}
+$('#mlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tool){pushSub(b.dataset.tool);return}if(b.dataset.m)pushSub('map-'+b.dataset.m);else if(b.dataset.pic)pushSub('pic-'+b.dataset.pic)});
+function goBackExplore(){if(subPushed&&/^#explore-/.test(location.hash)){subPushed=false;history.back()}else if(/^#explore-/.test(location.hash))location.hash='maps';else backToList()}
+$('#mBack').onclick=goBackExplore;
 function backToList(){cur=null;for(const id of ['#mview','#hview','#aview','#dview','#pview'])$(id).hidden=true;$('#mlist').hidden=false;renderMapList();window.scrollTo(0,0)}
-for(const b of document.querySelectorAll('[data-back]'))b.onclick=backToList;
+for(const b of document.querySelectorAll('[data-back]'))b.onclick=goBackExplore;
 /* ---------- harmony ---------- */
 let HAR=null,ARC=null,aFilter='all';
 const GSP=['Matt','Mark','Luke','John'];
