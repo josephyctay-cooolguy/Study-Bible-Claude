@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Study Bible">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;600;700&family=Noto+Serif+SC:wght@500&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#1d1a1f,#ece6ee);--mut:light-dark(#6b6370,#a79fab);--pur:light-dark(#4b1c46,#d39bcb);--band:light-dark(#4b1c46,#2c1229);--sand:light-dark(#f4ecdd,#211c1a);--line:light-dark(#e6dccb,#352d37);--lap:light-dark(#1f4fa8,#8fb0f0);--red:light-dark(#a2321f,#ef927f);--grn:light-dark(#2f6d3a,#8acb98);--gold:light-dark(#9a6a00,#e5bf62)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -72,6 +72,10 @@ a{color:var(--lap)}
 .lmap{height:min(66vh,560px);border-radius:14px;overflow:hidden;position:relative;z-index:0;isolation:isolate;border:1px solid var(--line);margin-top:6px}.mseg{margin:8px 0 4px}
 .llab span{display:block;transform:translate(-50%,-50%);white-space:nowrap;font:700 12px/1 "Source Sans 3",sans-serif;letter-spacing:.12em;color:#5b3a10;text-shadow:0 0 3px #fff,0 0 3px #fff}.llab.sea span{font:italic 600 13px "EB Garamond",serif;letter-spacing:.02em;color:#2a5d8a}
 .ltip{font:700 12.5px "Source Sans 3",sans-serif;padding:3px 7px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.25)}.ltip.lv2{font-size:11.5px}.ltip.lv3{font-size:11px}.lmap:not(.z1) .ltip.lv2,.lmap:not(.z2) .ltip.lv3{display:none}
+.verses.zh{font-family:"Noto Serif SC","Noto Serif TC","Songti SC","PMingLiU",serif;line-height:1.85;font-weight:500}.verses.zh sup{font-family:"Source Sans 3",sans-serif}
+.zl{display:block;font-family:"Noto Serif SC","Noto Serif TC","Songti SC",serif;font-size:.95em;line-height:1.75;color:var(--ink);opacity:.88;margin:3px 0 4px;padding-left:2px;border-left:3px solid var(--line);padding-left:8px}
+.vzl{display:block;margin-top:8px;font-family:"Noto Serif SC","Noto Serif TC",serif;line-height:1.8}
+.nks.n3{grid-template-columns:1fr 1fr 1fr}
 .hbtns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.hbtns .about{margin:0}
 .para .pp{margin:0 0 .85em}.para .pp .v{display:inline;padding:2px 0;margin:0;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .para .pq{margin:0 0 .85em;padding-left:1.3em}.para .pq .v{display:block;padding:1px 0 1px 1.3em;text-indent:-1.3em;margin:0}
@@ -165,7 +169,7 @@ a{color:var(--lap)}
   <p class="lead">Study Bible helps you read Scripture and understand it in its setting. Next to the text you get background on every book, notes on key passages, and the history, places and people behind what you are reading. It works on a phone or a computer, with no sign-in and no app to install.</p>
   <h2>What is inside</h2>
   <div class="feat">
-    <button data-wgo="read"><b>The whole Bible</b><span>All 66 books in the Berean Standard Bible, set in paragraphs with section headings, with links to compare any verse in the NKJV and the NIV.</span></button>
+    <button data-wgo="read"><b>The whole Bible</b><span>All 66 books in the Berean Standard Bible and the Chinese Union Version (和合本, 简体 or 繁體), on their own or side by side, set in paragraphs with section headings, with links to compare any verse in the NKJV and the NIV.</span></button>
     <button data-wgo="read"><b>Study notes</b><span>An introduction to every book, a summary of every chapter and about 500 notes on key passages, with cross-references.</span></button>
     <button data-wgo="timeline"><b>Timeline and chart</b><span>Kings, kingdoms, prophets, Jesus and the apostles in order, with a scaled chart showing who lived at the same time.</span></button>
     <button data-wgo="maps"><b>Maps and pictures</b><span>Seven maps of Bible lands and journeys, on real terrain where your device allows, and drawings of the tabernacle and the temples.</span></button>
@@ -183,6 +187,7 @@ a{color:var(--lap)}
       <li>It is intended for Christian and non-Muslim readers.</li>
       <li>The Bible text is the Berean Standard Bible, which is in the public domain. The NKJV and NIV are not included; their links open Bible Gateway, and those texts belong to their publishers.</li>
       <li>The notes, profiles, dictionary, maps and pictures were written for this app with the help of AI. They are study aids, not the official teaching of any church, and may contain mistakes. Please check them against Scripture and with your church leaders.</li>
+      <li>The Chinese text is the Chinese Union Version (和合本, 1919), in the public domain; the simplified characters are converted from the traditional text.</li>
       <li>Easton’s Bible Dictionary (1897) is in the public domain. Paragraph breaks follow the World English Bible, also public domain. Terrain map tiles © Esri.</li>
       <li>The app is provided as is, without any warranty.</li>
     </ul>
@@ -517,7 +522,7 @@ svg[data-z="1"] .lv2,svg[data-z="1"] .lv3,svg[data-z="2"] .lv3{display:none}
     <div id="vsN"></div>
     <div id="vsW"></div>
     <div class="dots" id="dots" role="group" aria-label="Highlight colour"></div>
-    <div class="acts"><button id="bmBtn"></button><button id="cpBtn">Copy verse</button><a id="nkV" target="_blank" rel="noopener">Compare in NKJV ↗</a><a id="niV" target="_blank" rel="noopener">Compare in NIV ↗</a></div>
+    <div class="acts"><button id="bmBtn"></button><button id="cpBtn">Copy verse</button><a id="nkV" target="_blank" rel="noopener">Compare in NKJV ↗</a><a id="niV" target="_blank" rel="noopener">Compare in NIV ↗</a><a id="zhV" target="_blank" rel="noopener" hidden>和合本 ↗</a></div>
   </div>
 </div>
 <div class="scrim" id="dsheet" hidden role="dialog" aria-modal="true" aria-labelledby="dsT">
@@ -528,6 +533,10 @@ svg[data-z="1"] .lv2,svg[data-z="1"] .lv3,svg[data-z="2"] .lv3{display:none}
     <p class="grp">Theme</p>
     <div class="seg" id="thSeg"><button data-th="light">Light</button><button data-th="dark">Dark</button><button data-th="auto">Auto</button></div>
     <p class="hint" style="margin:6px 0 0">Auto follows your phone or computer setting.</p>
+    <p class="grp">Bible language · 圣经语言</p>
+    <div class="seg" id="langSeg"><button data-lang="en">English</button><button data-lang="zh">中文</button><button data-lang="both">Both 双语</button></div>
+    <div id="zhOpt"><p class="grp">Chinese characters</p><div class="seg" id="zsSeg"><button data-zs="1">简体</button><button data-zs="0">繁體</button></div>
+    <p class="hint" style="margin:6px 0 0">Chinese Union Version (和合本, 1919), public domain.</p></div>
     <p class="grp">Bible text layout</p>
     <div class="seg" id="laySeg"><button data-lay="1">Paragraphs</button><button data-lay="0">Verse by verse</button></div>
     <div style="height:8px"></div>
@@ -743,6 +752,17 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(
 const fmt=t=>esc(t).replace(/\bLORD\b/g,'<span class="sc">Lord</span>').replace(/\bGOD\b/g,'<span class="sc">God</span>');
 const bname=o=>BOOKS[BI[o]]?BOOKS[BI[o]][1]:o;
 const refLabel=(o,c,v)=>bname(o)+' '+c+(v?':'+v:'');
+/* ---------- Chinese Union Version ---------- */
+let HEADS_OFF=false,LANG=LS.get('lang','en'),ZHS=LS.get('zhs',true),ZHN={},zcache={};
+const hasCJK=t=>/[\u3400-\u9fff]/.test(t);
+const zname=o=>ZHN[o]?ZHN[o][ZHS?2:1]:bname(o);
+const zref=(o,c,v)=>zname(o)+' '+c+(v?':'+v:'');
+const refL=(o,c,v)=>LANG==='zh'?zref(o,c,v):refLabel(o,c,v);
+async function loadZh(o){const k=(ZHS?'s':'t')+o;if(zcache[k])return zcache[k];const r=await fetch('data/zh'+(ZHS?'s':'t')+'/'+o+'.json');if(!r.ok)throw new Error('zh '+o);return zcache[k]=await r.json()}
+const cuv=(o,c,v)=>'https://www.biblegateway.com/passage/?search='+encodeURIComponent(refLabel(o,c,v))+'&version='+(ZHS?'CUVS':'CUV');
+function zhBook(k){const t=k.replace(/\s+/g,'');if(!t)return null;let hit=null;
+  for(const[o,ft,fs,at,as]of Object.values(ZHN)){if(t===ft||t===fs||t===at||t===as)return o}
+  for(const[o,ft,fs]of Object.values(ZHN)){if(ft.startsWith(t)||fs.startsWith(t)){hit=hit||o}}return hit}
 const nkjv=(o,c,v)=>'https://www.biblegateway.com/passage/?search='+encodeURIComponent(refLabel(o,c,v))+'&version=NKJV';
 const niv=(o,c,v)=>'https://www.biblegateway.com/passage/?search='+encodeURIComponent(refLabel(o,c,v))+'&version=NIV';
 const groupOf=i=>GROUPS.find(g=>i>=g[1]&&i<=g[2])[0];
@@ -774,8 +794,12 @@ function applyTheme(t,init){const r=document.documentElement;if(t==='light'||t==
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(r).getPropertyValue('--band').trim()||'#4b1c46'}
 function syncDisplay(){const t=LS.get('theme','auto');for(const b of document.querySelectorAll('#thSeg button'))b.setAttribute('aria-pressed',b.dataset.th===t);
   for(const b of document.querySelectorAll('#laySeg button'))b.setAttribute('aria-pressed',(b.dataset.lay==='1')===PARA)}
-$('#aaB').onclick=()=>{syncDisplay();applyFs();openSheet('#dsheet')};
+$('#aaB').onclick=()=>{syncDisplay();syncLang();applyFs();openSheet('#dsheet')};
 $('#thSeg').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;LS.set('theme',b.dataset.th);applyTheme(b.dataset.th);syncDisplay()});
+function syncLang(){for(const b of document.querySelectorAll('#langSeg button'))b.setAttribute('aria-pressed',b.dataset.lang===LANG);
+  for(const b of document.querySelectorAll('#zsSeg button'))b.setAttribute('aria-pressed',(b.dataset.zs==='1')===ZHS);$('#zhOpt').hidden=LANG==='en'}
+$('#langSeg').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===LANG)return;LANG=b.dataset.lang;LS.set('lang',LANG);syncLang();lastHits=[];openChapter(pos.b,pos.c,null,true)});
+$('#zsSeg').addEventListener('click',e=>{const b=e.target.closest('[data-zs]');if(!b)return;const w=b.dataset.zs==='1';if(w===ZHS)return;ZHS=w;LS.set('zhs',ZHS);syncLang();openChapter(pos.b,pos.c,null,true)});
 $('#laySeg').addEventListener('click',e=>{const b=e.target.closest('[data-lay]');if(!b)return;const want=b.dataset.lay==='1';if(want===PARA)return;
   PARA=want;LS.set('para',PARA);syncDisplay();const top=topVerse();openChapter(pos.b,pos.c,null,true).then(()=>{const el=top&&document.querySelector(`#text .v[data-v="${top}"]`);if(el){el.scrollIntoView({block:'start'});scrollBy(0,-70)}})});
 applyTheme(LS.get('theme','auto'),true);
@@ -789,7 +813,7 @@ function neighbor(o,c,d){
   return[BOOKS[i][0],n];
 }
 function groupVerses(o,c,parts){
-  const H=(HEADS[o]||{})[c]||{},hd=i=>H[i+1]?`<h4 class="shd">${fmt(H[i+1])}</h4>`:'';
+  const H=HEADS_OFF?{}:(HEADS[o]||{})[c]||{},hd=i=>H[i+1]?`<h4 class="shd">${fmt(H[i+1])}</h4>`:'';
   if(!PARA)return parts.map((h,i)=>hd(i)+h).join('');
   const lay=(LAYOUT[o]||[])[c-1]||'';let out='',open=null;
   const close=()=>{if(open)out+=open==='q'?'</div>':'</p>';open=null};
@@ -809,14 +833,19 @@ async function openChapter(o,c,v,stay){
   let data;
   try{data=await loadBook(o)}catch(e){box.innerHTML='<p class="load">Could not load this book. Check your connection, then tap the book name to try again.</p>';return}
   if(pos.b!==o||pos.c!==c)return;
-  const bk=BOOKS[BI[o]],vs=data[c-1]||[],nm=namer(o);
-  box.innerHTML=`<h1><span>${c}</span><small>${esc(bk[1])}</small></h1><p class="sect">${esc(groupOf(BI[o]))} · ${BI[o]<39?'Old':'New'} Testament</p>${CHS[o]&&CHS[o][c-1]?`<p class="sum">${fmt(CHS[o][c-1])}</p>`:''}<div class="hbtns">${INTRO[o]?`<button class="about" id="aboutB">About ${esc(bk[1])}</button>`:''}</div><div class="verses${PARA?' para':''}">`+
-    groupVerses(o,c,vs.map((t,i)=>{const n=i+1,k=o+'.'+c+'.'+n;return `<span class="v${hl[k]?' hl-'+hl[k]:''}" data-v="${n}" tabindex="0" role="button"><sup>${n}${KEYS[k]?'<b class="nm" aria-label="study note"></b>':''}${bm.includes(k)?'<b class="rib" aria-label="bookmarked"></b>':''}</sup>${t?nm(fmt(t)):'<i class="om">Not found in the oldest manuscripts; tap to compare in the NKJV</i>'}</span> `}))+'</div>';
+  let zv=null;if(LANG!=='en'){try{zv=(await loadZh(o))[c-1]||[]}catch(e){zv=null}if(pos.b!==o||pos.c!==c)return}
+  const bk=BOOKS[BI[o]],vs=data[c-1]||[],nm=namer(o),ZM=LANG==='zh'&&zv,ZB=LANG==='both'&&zv;
+  $('#curTxt').textContent=refL(o,c);
+  const vtxt=(t,i)=>ZM?(zv[i]?`<span class="zt">${esc(zv[i])}</span>`:''):(t?nm(fmt(t)):'<i class="om">Not found in the oldest manuscripts; tap to compare in the NKJV</i>')+(ZB&&zv[i]?`<span class="zl" lang="zh">${esc(zv[i])}</span>`:'');
+  const PARA0=PARA;if(ZB)PARA=false;if(ZM)HEADS_OFF=true;
+  box.innerHTML=`<h1><span>${c}</span><small>${esc(ZM?zname(o):bk[1])}${ZB?' · '+esc(zname(o)):''}</small></h1><p class="sect">${esc(groupOf(BI[o]))} · ${BI[o]<39?'Old':'New'} Testament</p>${CHS[o]&&CHS[o][c-1]?`<p class="sum">${fmt(CHS[o][c-1])}</p>`:''}<div class="hbtns">${INTRO[o]?`<button class="about" id="aboutB">About ${esc(bk[1])}</button>`:''}</div><div class="verses${PARA?' para':''}${ZM?' zh':''}${ZB?' bi':''}">`+
+    groupVerses(o,c,vs.map((t,i)=>{const n=i+1,k=o+'.'+c+'.'+n;return `<span class="v${hl[k]?' hl-'+hl[k]:''}" data-v="${n}" tabindex="0" role="button"><sup>${n}${KEYS[k]?'<b class="nm" aria-label="study note"></b>':''}${bm.includes(k)?'<b class="rib" aria-label="bookmarked"></b>':''}</sup>${vtxt(t,i)}</span> `}))+'</div>';
+  PARA=PARA0;HEADS_OFF=false;
   const kn=vs.map((_,i)=>[i+1,KEYS[o+'.'+c+'.'+(i+1)]]).filter(x=>x[1]);
   const p=neighbor(o,c,-1),nx=neighbor(o,c,1);
   $('#cfoot').innerHTML=(kn.length?`<div class="knotes"><h3>Study notes in this chapter</h3>`+kn.map(([n,d])=>`<button data-kv="${n}"><b>${esc(d.h)}</b><span>Verse ${n}</span></button>`).join('')+'</div>':'')+`<div class="nav2"><button id="prevC" ${p?'':'disabled'}>‹ ${p?esc(refLabel(p[0],p[1])):'Start'}</button><button id="nextC" ${nx?'':'disabled'}>${nx?esc(refLabel(nx[0],nx[1])):'End'} ›</button></div>
-  <p class="nkh">Read ${esc(refLabel(o,c))} in another version</p><div class="nks"><a class="nk" href="${nkjv(o,c)}" target="_blank" rel="noopener">NKJV ↗</a><a class="nk" href="${niv(o,c)}" target="_blank" rel="noopener">NIV ↗</a></div>
-  <p class="attr">Scripture: Berean Standard Bible (Bible Hub), dedicated to the public domain. NKJV and NIV links open Bible Gateway.</p>`;
+  <p class="nkh">Read ${esc(refLabel(o,c))} in another version</p><div class="nks${LANG!=='en'?' n3':''}"><a class="nk" href="${nkjv(o,c)}" target="_blank" rel="noopener">NKJV ↗</a><a class="nk" href="${niv(o,c)}" target="_blank" rel="noopener">NIV ↗</a>${LANG!=='en'?`<a class="nk" href="${cuv(o,c)}" target="_blank" rel="noopener">和合本 ↗</a>`:''}</div>
+  <p class="attr">Scripture: Berean Standard Bible (Bible Hub), dedicated to the public domain. NKJV and NIV links open Bible Gateway.${LANG!=='en'?' Chinese: Chinese Union Version (和合本, 1919), public domain.':''}</p>`;
   if($('#aboutB'))$('#aboutB').onclick=()=>openIntro(o);
   if(p)$('#prevC').onclick=()=>openChapter(p[0],p[1]);
   if(nx)$('#nextC').onclick=()=>openChapter(nx[0],nx[1]);
@@ -831,8 +860,9 @@ const COLORS=[['y','Yellow','#ffe066'],['g','Green','#9ad99a'],['b','Blue','#98b
 function openVerse(n,el){
   const{b:o,c}=pos,k=o+'.'+c+'.'+n,t=(cache[o][c-1][n-1])||'';
   selKey=k;document.querySelectorAll('.v.sel').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');
-  $('#vsT').textContent=refLabel(o,c,n);
-  $('#vsP').innerHTML=t?fmt(t):'<i>This verse is not in the oldest manuscripts. The NKJV includes it.</i>';
+  $('#vsT').textContent=refL(o,c,n);
+  const zk=(ZHS?'s':'t')+o,zt=LANG!=='en'&&zcache[zk]?(zcache[zk][c-1]||[])[n-1]||'':'';
+  $('#vsP').innerHTML=(LANG==='zh'&&zt?'':(t?fmt(t):'<i>This verse is not in the oldest manuscripts. The NKJV includes it.</i>'))+(zt?`<span class="vzl" lang="zh">${esc(zt)}</span>`:'');
   $('#dots').innerHTML=COLORS.map(([id,nm,col])=>`<button data-c="${id}" class="${hl[k]===id?'on':''}" style="background:${col}" aria-label="Highlight ${nm}" aria-pressed="${hl[k]===id}"></button>`).join('')+`<button data-c="" aria-label="Remove highlight" style="background:var(--bg)">×</button>`;
   const kd=KEYS[k];
   $('#vsN').innerHTML=kd?`<div class="note"><b>${esc(kd.h)}</b><p>${fmt(kd.n)}</p>${kd.x&&kd.x.length?'<div class="xr" aria-label="Related passages">'+kd.x.map(r=>`<button data-r="${esc(r)}">${esc(refLabel(...r.split('.').map((x,j)=>j?+x:x)))}</button>`).join('')+'</div>':''}</div>`:'';
@@ -840,7 +870,7 @@ function openVerse(n,el){
   $('#vsW').innerHTML=(pp.length?'<p class="grp">People in this verse</p><div class="wchips">'+pp.map(nmx=>`<button class="per" data-pn="${esc(nmx)}">${esc(nmx)}</button>`).join('')+'</div>':'')+
     (dw.length?'<p class="grp">Words in this verse</p><div class="wchips">'+dw.map(i=>`<button data-dw="${i}">${esc(DICT[i].w)}</button>`).join('')+'</div>':'');
   $('#bmBtn').textContent=bm.includes(k)?'Remove bookmark':'Bookmark';
-  $('#nkV').href=nkjv(o,c,n);$('#niV').href=niv(o,c,n);
+  $('#nkV').href=nkjv(o,c,n);$('#niV').href=niv(o,c,n);$('#zhV').hidden=LANG==='en';$('#zhV').href=cuv(o,c,n);
   openSheet('#vsheet');
 }
 $('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!selKey)return;if(b.dataset.c)hl[selKey]=b.dataset.c;else delete hl[selKey];LS.set('hl',hl);refreshVerse();closeSheets()});
@@ -857,7 +887,7 @@ function openIntro(o){
 }
 $('#isB').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(b){closeSheets();const[o,c,v]=b.dataset.r.split('.');openChapter(o,+c,+v||null)}});
 $('#bmBtn').onclick=()=>{const i=bm.indexOf(selKey);if(i>=0)bm.splice(i,1);else bm.push(selKey);LS.set('bm',bm);refreshVerse();toast(i>=0?'Bookmark removed':'Bookmarked');closeSheets()};
-$('#cpBtn').onclick=()=>{const[o,c,v]=selKey.split('.');const t=cache[o][c-1][v-1]||'';const s=`“${t}” — ${refLabel(o,c,v)} (BSB)`;
+$('#cpBtn').onclick=()=>{const[o,c,v]=selKey.split('.');const t=cache[o][c-1][v-1]||'';const zk=(ZHS?'s':'t')+o,zt=LANG!=='en'&&zcache[zk]?(zcache[zk][c-1]||[])[v-1]||'':'';const en=`“${t}” — ${refLabel(o,c,v)} (BSB)`,zh=zt?`「${zt}」— ${zref(o,c,v)}（和合本）`:'';const s=LANG==='zh'&&zh?zh:(zh?en+'\n'+zh:en);
   try{navigator.clipboard.writeText(s).then(()=>toast('Verse copied'),()=>toast("Copying isn't allowed here; press and hold the text to copy it"))}catch(e){toast("Copying isn't allowed here; press and hold the text to copy it")}};
 function refreshVerse(){const[o,c,v]=selKey.split('.');const el=document.querySelector(`#text .v[data-v="${v}"]`);if(!el||pos.b!==o||pos.c!=c)return;
   el.className='v'+(hl[selKey]?' hl-'+hl[selKey]:'');const sup=el.querySelector('sup');sup.innerHTML=v+(bm.includes(selKey)?'<b class="rib" aria-label="bookmarked"></b>':'')}
@@ -873,7 +903,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
 let pickStep='books',pickCh=null;
 const AZK=n=>{const m=n.match(/^([1-3]) (.*)$/);return m?m[2]+' '+m[1]:n};
 function renderTesta(){$('#testa').innerHTML=[['ot','Old Testament'],['nt','New Testament'],['az','A–Z']].map(([id,n])=>`<button class="chip" data-t="${id}" aria-pressed="${testa===id}">${n}</button>`).join('')}
-const bkBtn=b=>`<button data-b="${b[0]}" class="${b[0]===pos.b?'on':''}">${esc(b[1])}<small>${b[2].length===1?'1 chapter':b[2].length+' ch'}</small></button>`;
+const bkBtn=b=>`<button data-b="${b[0]}" class="${b[0]===pos.b?'on':''}">${esc(LANG==='zh'?zname(b[0]):b[1])}<small>${LANG==='both'?esc(zname(b[0]))+' · ':LANG==='zh'?esc(b[1])+' · ':''}${b[2].length===1?'1 chapter':b[2].length+' ch'}</small></button>`;
 function ago(t){if(!t)return'';const m=Math.round((Date.now()-t)/60000);if(m<1)return'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+(h===1?' hour ago':' hours ago');const d=new Date(t),y=new Date();y.setDate(y.getDate()-1);
   if(d.toDateString()===y.toDateString())return'yesterday';return d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]}
 function renderRecent(){const r=LS.get('rec',[]).filter(x=>BI[x.b]!=null);
@@ -907,6 +937,7 @@ function renderVerses(o,c){
 }
 function bookMatches(k){
   if(!k)return[];const out=[],add=o=>{if(o&&!out.includes(o))out.push(o)};
+  if(hasCJK(k)){const t=k.replace(/\s+/g,'');for(const[o,ft,fs,at,as]of Object.values(ZHN))if(t===at||t===as)add(o);for(const[o,ft,fs,at,as]of Object.values(ZHN))if(ft.startsWith(t)||fs.startsWith(t)||at.startsWith(t)||as.startsWith(t))add(o);return out.slice(0,6)}
   add(findBook(k));const nk=norm(k);
   for(const b of BOOKS){const nn=norm(b[1]),no=norm(b[0]),az=norm(AZK(b[1]));if(nn.startsWith(nk)||no.startsWith(nk)||az.startsWith(nk))add(b[0])}
   if(nk.length>=2)for(const b of BOOKS){const nn=norm(b[1]);if(nn.includes(nk))add(b[0])}
@@ -915,12 +946,12 @@ function bookMatches(k){
 function renderSug(){
   const q=$('#pickQ').value.trim(),body=$('#pickBody');$('#pickClr').hidden=!q;
   if(!q){renderBooks();return}
-  const m=q.match(/^([1-3]?\s*[a-z][a-z .']*?)\s*(?:(\d+)(?:\s*[:.\s]\s*(\d+))?)?\s*$/i);
+  const m=q.match(/^([1-3]?\s*[a-z][a-z .']*?|[\u3400-\u9fff]+?)\s*(?:(\d+)(?:\s*[:：.\s]\s*(\d+))?)?\s*$/i);
   let items=[];
   if(m){const bks=bookMatches(m[1]),c=m[2]?+m[2]:null,v=m[3]?+m[3]:null;
     for(const o of bks){const vc=BOOKS[BI[o]][2];
-      if(c==null)items.push({o,lab:bname(o),sub:vc.length===1?'1 chapter':vc.length+' chapters',act:'b'});
-      else if(c>=1&&c<=vc.length){if(v==null||(v>=1&&v<=vc[c-1]))items.push({o,c,v,lab:refLabel(o,c,v),sub:v?'Go to this verse':vc[c-1]+' verses',act:'j'})}
+      if(c==null)items.push({o,lab:LANG==='en'?bname(o):LANG==='zh'?zname(o):bname(o)+' · '+zname(o),sub:vc.length===1?'1 chapter':vc.length+' chapters',act:'b'});
+      else if(c>=1&&c<=vc.length){if(v==null||(v>=1&&v<=vc[c-1]))items.push({o,c,v,lab:refL(o,c,v)+(LANG==='both'?' · '+zref(o,c,v):''),sub:v?'Go to this verse':vc[c-1]+' verses',act:'j'})}
       else items.push({o,lab:bname(o),sub:`has only ${vc.length} chapter${vc.length===1?'':'s'}`,act:'b'})}}
   body.innerHTML=items.length?'<ul class="sug">'+items.map((it,i)=>`<li><button ${it.act==='j'?`data-jump="${it.o}.${it.c}.${it.v||0}"`:`data-b="${it.o}"`} class="${i===0?'first':''}"><b>${esc(it.lab)}</b><span>${esc(it.sub)}</span></button></li>`).join('')+'</ul>'
     :`<p class="hint">No book matches “${esc(q)}”. Try the first few letters, such as “gen”, “1 cor” or “rev 21”.</p>`;
@@ -946,13 +977,13 @@ if(LS.get('paz',false))testa='az';
 /* ---------- references ---------- */
 const ALIAS={jn:'John',jhn:'John',mt:'Matt',mk:'Mark',mrk:'Mark',lk:'Luke',ps:'Ps',psa:'Ps',psalm:'Ps',pss:'Ps',song:'Song',songofsolomon:'Song',sos:'Song',ss:'Song',jdg:'Judg',jdgs:'Judg',php:'Phil',phm:'Phlm',philemon:'Phlm',jas:'Jas',jm:'Jas',re:'Rev',rv:'Rev',revelations:'Rev',ex:'Exod',dt:'Deut',ezk:'Ezek',jl:'Joel',nm:'Num'};
 const norm=s=>s.toLowerCase().replace(/[\s.]/g,'');
-function findBook(s){const k=norm(s);if(!k)return null;if(ALIAS[k])return ALIAS[k];
+function findBook(s){if(hasCJK(s))return zhBook(s);const k=norm(s);if(!k)return null;if(ALIAS[k])return ALIAS[k];
   const m=k.match(/^([123])(.*)$/),pre=m?m[1]:'',rest=m?m[2]:k;
   if(ALIAS[rest]&&pre){const t=pre+ALIAS[rest];if(BI[t]!=null)return t}
   let hit=BOOKS.find(b=>norm(b[1])===k||norm(b[0])===k);if(hit)return hit[0];
   if(k.length<2)return null;
   hit=BOOKS.find(b=>norm(b[1]).startsWith(k)||norm(b[0]).startsWith(k));return hit?hit[0]:null}
-function parseRef(q){const m=q.trim().match(/^([1-3]?\s*[a-z][a-z .]*?)\s*(\d+)(?:\s*[:.]\s*(\d+))?\s*$/i);if(!m)return null;const o=findBook(m[1]);if(!o)return null;
+function parseRef(q){const m=q.trim().match(/^([1-3]?\s*[a-z][a-z .]*?|[\u3400-\u9fff]+?)\s*(\d+)(?:\s*[:：.\s]\s*(\d+))?\s*$/i);if(!m)return null;const o=findBook(m[1]);if(!o)return null;
   const c=+m[2];if(c<1||c>BOOKS[BI[o]][2].length)return null;const v=m[3]?+m[3]:null;if(v&&(v<1||v>BOOKS[BI[o]][2][c-1]))return null;return[o,c,v]}
 
 /* ---------- search ---------- */
@@ -988,7 +1019,18 @@ function expand(tok){let set=family(tok);if(set.size)return{set,fix:null};
   const pre=w=>{let i=0;while(i<w.length&&w[i]===tok[i])i++;return i};cands.sort((x,y)=>pre(y)-pre(x)||(FREQ.get(y)||0)-(FREQ.get(x)||0));const pick=cands[0];
   return{set:family(pick),fix:pick}}
 let lastQ=null;
+async function zhSearch(q,stat,res){
+  const t=q.replace(/\s+/g,'');let done=0;const need=BOOKS.map(b=>b[0]);
+  const bar=()=>{stat.innerHTML=`<div class="prog"><i style="width:${Math.round(done/66*100)}%"></i></div>正在载入中文圣经：${done} / 66`};bar();
+  let i=0;const worker=async()=>{while(i<need.length){const o=need[i++];await loadZh(o);done++;bar()}};
+  try{await Promise.all([worker(),worker(),worker(),worker()])}catch(e){stat.textContent='Could not load the Chinese Bible. Check your connection.';return}
+  const hits=[];for(const b of BOOKS){const d=zcache[(ZHS?'s':'t')+b[0]];d.forEach((ch,ci)=>ch.forEach((x,vi)=>{if(x&&x.includes(t))hits.push([b[0],ci+1,vi+1,x])}))}
+  stat.textContent=hits.length?`${hits.length} 节经文 · ${hits.length} verses`+(hits.length>400?' (showing the first 400)':''):`找不到「${q}」 · Nothing found.`;
+  const rx=new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g');
+  res.innerHTML=hits.slice(0,400).map(([o,c,v,x])=>`<li><button data-r="${o}.${c}.${v}"><div class="rf">${esc(zref(o,c,v))} · ${esc(refLabel(o,c,v))}</div><div class="rt" lang="zh">${esc(x).replace(rx,m=>'<mark>'+m+'</mark>')}</div></button></li>`).join('');
+}
 async function doSearch(q){
+  if(hasCJK(q)&&!parseRef(q)){const stat=$('#sstat'),res=$('#res');res.innerHTML='';$('#sf').innerHTML='';$('#sx').innerHTML='';await zhSearch(q.trim(),stat,res);return}
   q=q.trim();const stat=$('#sstat'),res=$('#res');res.innerHTML='';$('#sf').innerHTML='';$('#sx').innerHTML='';
   if(!q){stat.textContent='Type a word, a phrase or a reference.';return}
   const r=parseRef(q);
@@ -1439,6 +1481,7 @@ async function start(d){
   try{const r=await fetch('data/books.json');BOOKS=await r.json()}catch(e){$('#text').innerHTML='<p class="load">Could not load the Bible. Check your connection and reload.</p>';return}
   BOOKS.forEach((b,i)=>BI[b[0]]=i);
   try{LAYOUT=await (await fetch('data/layout.json')).json()}catch(e){}
+  try{for(const r of await (await fetch('data/zhnames.json')).json())ZHN[r[0]]=r}catch(e){}
   try{HEADS=await (await fetch('data/headings.json')).json()}catch(e){}
   try{const[a,b,c]=await Promise.all(['intros','chapters','keys'].map(n=>fetch('data/notes-'+n+'.json').then(r=>r.json())));INTRO=a;CHS=b;KEYS=c}catch(e){}
   try{const[d,p]=await Promise.all(['dictionary','people'].map(n=>fetch('data/'+n+'.json').then(r=>r.json())));DICT=d;buildPeople(p)}catch(e){}
