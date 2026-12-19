@@ -92,6 +92,10 @@ a{color:var(--lap)}
 .cband{position:absolute;top:26px;bottom:0;background:color-mix(in srgb,var(--gold) 22%,transparent);border-left:2px solid var(--gold);border-right:2px solid var(--gold);pointer-events:none;z-index:1}
 .ctag{position:absolute;top:2px;transform:translateX(-50%);background:var(--gold);color:#1d1a1f;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap;z-index:4;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .cin.focusing .cb{opacity:.3}.cin.focusing .cb.co{opacity:.85}.cin.focusing .cb.sel{opacity:1;z-index:3;outline:3px solid var(--gold);outline-offset:2px}
+.cdock{position:fixed;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:25;max-width:640px;margin:0 auto;background:var(--bg);border:2px solid var(--gold);border-radius:16px;box-shadow:0 6px 22px rgba(0,0,0,.28);display:flex;flex-direction:column;max-height:46vh}.cdock[hidden]{display:none}
+.cdh{display:flex;align-items:center;gap:4px;padding:4px 4px 4px 0;border-bottom:1px solid var(--line)}.cdock.min .cdh{border-bottom:0}
+#cdT{flex:1;min-height:52px;text-align:left;padding:6px 8px 6px 14px;display:grid;grid-template-columns:1fr auto;column-gap:8px;align-items:center}#cdT b{font:600 22px/1.1 "EB Garamond",serif}#cdT span{grid-column:1;font-size:13.5px;color:var(--mut);font-weight:700}#cdT i{grid-row:1/3;grid-column:2;font-style:normal;font-size:20px;color:var(--pur);transition:transform .2s}.cdock.min #cdT i{transform:rotate(180deg)}
+.cdb{overflow-y:auto;padding:10px 14px 14px;overscroll-behavior:contain}.cdock.min .cdb{display:none}.cdtx{margin:0 0 10px;font-size:16px;line-height:1.5}.cdb .xr{margin-bottom:4px}.cdp{margin-top:12px}
 .cpill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;background:var(--ink);color:var(--bg);border-radius:24px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 24px)}.cpill[hidden]{display:none}.cpill button{color:inherit;min-height:44px}#cpUp{padding:6px 6px 6px 16px;font-size:14px;text-align:left;line-height:1.25}#cpUp b{font-size:15px}#cpUp{white-space:nowrap}#cpUp span{display:block;font-size:12.5px;opacity:.75}#cpX{width:44px;font-size:20px}
 .cb.pulse{animation:cbp 1.1s ease-in-out 3}@keyframes cbp{50%{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.cb.pulse{animation:none}}@keyframes cbf{0%,60%{box-shadow:0 0 0 4px var(--gold)}100%{box-shadow:none}}
@@ -257,8 +261,7 @@ a{color:var(--lap)}
     <div id="chartBox" hidden>
       <p class="tnote">Bars are drawn to scale, so you can see who lived and reigned at the same time. Drag sideways to move through history, use + and − to zoom, and tap any bar for details.</p>
       <div class="cbar"><div class="chips" id="cjump" role="group" aria-label="Jump to" style="padding:0;flex:1;min-width:0"></div><div class="zb2"><button id="czOut" aria-label="Zoom out">−</button><button id="czIn" aria-label="Zoom in">+</button></div></div>
-      <div class="cfoc" id="cfoc" hidden></div>
-      <div class="cpill" id="cpill" hidden><button id="cpUp"></button><button id="cpX" aria-label="Clear">×</button></div>
+      <div class="cdock" id="cdock" hidden role="region" aria-label="Selected on the timeline"><div class="cdh"><button id="cdT" aria-expanded="true"></button><button id="cdX" class="x" aria-label="Clear">×</button></div><div class="cdb" id="cdB"></div></div>
       <div class="cwrap"><div class="clab" id="clab"></div><div class="cscroll" id="cscroll"><div class="cin" id="cin"></div></div></div>
       <p class="ckey"><span><i class="k-good"></i>King who did right</span><span><i class="k-evil"></i>King who did evil</span><span><i class="k-mixed"></i>Mixed</span><span><i class="k-prophets"></i>Prophet</span></p>
       <p class="tnote">Dates before about 1000 BC are approximate and follow one common conservative reckoning. Reigns follow Edwin Thiele's chronology; overlapping bars in one row group are co-reigns. Joel is left off because his date is unknown.</p>
@@ -753,7 +756,7 @@ function show(v){
   document.body.classList.toggle('home',v==='welcome');document.body.classList.toggle('reading',v==='read');if(v!=='welcome')LS.set('seen',1);
   view=v;
   for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+v;
-  {const cp=$('#cpill');if(cp)cp.hidden=!(v==='timeline'&&typeof FOCUS!=='undefined'&&FOCUS)}
+  {const cp=$('#cdock');if(cp)cp.hidden=!(v==='timeline'&&typeof FOCUS!=='undefined'&&FOCUS)}
   for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-current',b.dataset.go===v?'page':'false');
   $('#curWrap').hidden=v!=='read';$('#vtWrap').hidden=v==='read';$('#vt').textContent=TITLES[v]||'';
   if(v==='saved')renderSaved();
@@ -1117,10 +1120,7 @@ $('#cjump').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('#cin').addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(!b)return;const it=CHR.items[+b.dataset.ci];
   const dt=it.d||(it.a===it.b?'c. '+fy(it.a):fy(it.a)+' – '+fy(it.b));const v=it.x?' '+({good:'He did what was right.',evil:'He did evil.',mixed:'A mixed verdict.'})[it.x]:'';
   const j=+b.dataset.ci,pp=PEOPLE.find(x=>x.a!=null&&findBar(x)===j)||null;
-  focusOn(it.n,it.a,it.b,j,pp,true);
-  infoSheet(it.n,dt+'. '+(it.s||'')+v,it.r);
-  const co=it.g==='eras'||it.g==='events'?coNow(it.a,it.b,it.n,pp):coNow(it.a,it.b,it.n,pp);
-  $('#isB').insertAdjacentHTML('beforeend',(co.length?`<p class="grp">${it.g==='eras'||it.g==='events'?'People living then':'Living at the same time'}</p><div class="wchips">${co.map(q=>`<button data-cfp="${esc(q.id)}">${esc(q.n)}</button>`).join('')}</div>`:'')+(pp?`<p style="margin-top:14px"><button class="about" data-pid="${esc(pp.id)}">About ${esc(pp.n)} ›</button></p>`:''))});
+  focusOn(it.n,it.a,it.b,j,pp,true,{text:(it.s||'')+v,refs:it.r,dt,period:it.g==='eras'||it.g==='events'})});
 $('#cin').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.ci!=null){e.preventDefault();e.target.click()}});
 {let dn=null;const sc=$('#cscroll');sc.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')dn={x:e.clientX,l:sc.scrollLeft}});addEventListener('pointermove',e=>{if(dn)sc.scrollLeft=dn.l-(e.clientX-dn.x)});addEventListener('pointerup',()=>dn=null)}
 function setTlMode(m){LS.set('tlm',m);for(const b of document.querySelectorAll('#tlmode button'))b.setAttribute('aria-pressed',b.dataset.m===m);$('#chartBox').hidden=m!=='chart';$('#listBox').hidden=m==='chart';
@@ -1327,31 +1327,39 @@ function findBar(p){if(!CHR)return -1;const nm=norm2(p.n),al=p.k.map(norm2);
   let i=CHR.items.findIndex(it=>norm2(it.n)===nm&&ok(it));if(i<0)i=CHR.items.findIndex(it=>al.includes(norm2(it.n))&&ok(it));return i}
 let FOCUS=null;
 function coNow(a,b,n,p){return PEOPLE.filter(q=>q.a!=null&&q!==p&&q.n!==n&&q.a<=b&&(q.b??q.a)>=a).map(q=>[q,Math.min(b,q.b??q.a)-Math.max(a,q.a)]).sort((x,y)=>y[1]-x[1]).slice(0,14).map(x=>x[0])}
-function focusOn(n,a,b,i,p,stay){
+function focusOn(n,a,b,i,p,stay,info){
   b=b==null?a:b;if(a>b)[a,b]=[b,a];FOCUS={n,a,b,i,p};const sc=$('#cscroll'),vw=sc.clientWidth||300;
   if(stay){const sl=sc.scrollLeft;drawChrono();sc.scrollLeft=sl}else{let z=CZ.length-1;while(z>0&&(b-a)*CZ[z]>vw*0.55)z--;cz=Math.max(z,1);LS.set('cz',cz);
   drawChrono();sc.scrollLeft=((a+b)/2-Y0)*CZ[cz]-vw/2}
-  const span=a===b?'c. '+fy(a):fy(a)+' – '+fy(b);
-  const co=coNow(a,b,n,p);
-  const box=$('#cfoc');box.hidden=false;
-  box.innerHTML=`<div class="cft"><div><small>On the timeline</small><b>${esc(n)}</b><span>${esc(span)}</span></div><button class="x" id="cfX" aria-label="Clear">×</button></div>`+
-    (co.length?`<p class="cfl">Living at the same time</p><div class="wchips">${co.map(q=>`<button data-cf="${esc(q.id)}">${esc(q.n)}</button>`).join('')}</div>`:'')+
-    (p?`<button class="about" id="cfP" style="margin-top:10px">‹ Back to ${esc(n)}’s profile</button>`:'');
-  const clr=()=>{FOCUS=null;box.hidden=true;$('#cpill').hidden=true;drawChrono(centerYear())};$('#cfX').onclick=clr;$('#cpX').onclick=clr;
-  $('#cpill').hidden=false;$('#cpUp').innerHTML=`<b>${esc(n)}</b> · ${esc(span)} <span>Who else lived then? ↑</span>`;
-  $('#cpUp').onclick=()=>{const t=box.getBoundingClientRect().top+scrollY-($('.top')?.offsetHeight||58)-8;scrollTo({top:t,behavior:'smooth'})};
-  if(p)$('#cfP').onclick=()=>personSheet(p);
-  if(stay){const el=i>=0?$('#cin').querySelector(`[data-ci="${i}"]`):null;if(el){el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')}return}
-  requestAnimationFrame(()=>{const el=i>=0?$('#cin').querySelector(`[data-ci="${i}"]`):null;const r=(el||$('#chartBox')).getBoundingClientRect(),hb=($('.top')?.offsetHeight||58);
-    const want=box.getBoundingClientRect().top+scrollY-hb-8;const need=el?r.bottom+scrollY-(innerHeight-160):want;scrollTo({top:Math.max(want,need),behavior:'smooth'});
-    if(el){el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')}});
+  const span=info&&info.dt?info.dt:(a===b?'c. '+fy(a):fy(a)+' – '+fy(b));
+  const co=coNow(a,b,n,p),lab=r=>refLabel(...r.split('.').map((x,j)=>j?+x:x));
+  const text=info?info.text:(p?p.t:''),R=(info?info.refs:(p?p.r:[]))||[],refs=Array.isArray(R)?R:String(R).split('|').filter(Boolean);
+  const dock=$('#cdock');dock.hidden=false;dock.classList.remove('min');$('#cdT').setAttribute('aria-expanded','true');
+  $('#cdT').innerHTML=`<b>${esc(n)}</b><span>${esc(span)}${p&&p.ro?' · '+esc(p.ro):''}</span><i aria-hidden="true">⌄</i>`;
+  $('#cdB').innerHTML=(text?`<p class="cdtx">${fmt(text)}</p>`:'')+
+    (refs.length?`<div class="xr">${refs.filter(r=>BI[String(r).split('.')[0]]!=null).map(r=>`<button data-r="${esc(r)}">${esc(lab(r))}</button>`).join('')}</div>`:'')+
+    (co.length?`<p class="cfl">${info&&info.period?'People living then':'Living at the same time'}</p><div class="wchips">${co.map(q=>`<button data-cfp="${esc(q.id)}">${esc(q.n)}</button>`).join('')}</div>`:'')+
+    (p?`<button class="about cdp" data-pid="${esc(p.id)}">Full profile of ${esc(n)} ›</button>`:'');
+  $('#cdB').scrollTop=0;
+  const el=i>=0?$('#cin').querySelector(`[data-ci="${i}"]`):null;
+  if(el){el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')}
+  requestAnimationFrame(()=>{const hb=($('.top')?.offsetHeight||58),dh=dock.getBoundingClientRect().height,tabs=$('.tabs')?.offsetHeight||64;
+    const tgt=el||$('#cin').querySelector('.ctag');if(!tgt)return;const r=tgt.getBoundingClientRect();
+    const lo=hb+12,hi=innerHeight-tabs-dh-14;
+    if(r.top<lo||r.bottom>hi){const mid=(lo+hi)/2;scrollTo({top:Math.max(0,scrollY+r.top-mid+r.height/2),behavior:'smooth'})}});
 }
-$('#cfoc').addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(!b)return;const q=PEOPLE.find(x=>x.id===b.dataset.cf);if(q)showOnTimeline(q)});
+function clearFocus(){FOCUS=null;$('#cdock').hidden=true;drawChrono(centerYear())}
+$('#cdX').onclick=clearFocus;
+$('#cdT').onclick=()=>{const d=$('#cdock'),m=d.classList.toggle('min');$('#cdT').setAttribute('aria-expanded',String(!m))};
+$('#cdB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.cfp){const q=PEOPLE.find(x=>x.id===b.dataset.cfp);if(q)showOnTimeline(q)}
+  else if(b.dataset.pid){const q=PEOPLE.find(x=>x.id===b.dataset.pid);if(q)personSheet(q)}
+  else if(b.dataset.r){const[o,c,v]=b.dataset.r.split('.');openChapter(o,+c,v?+v:null)}});
 async function showOnTimeline(p){
   closeSheets();LS.set('tlm','chart');go('timeline');show('timeline');await setTlMode('chart');await buildChrono();
   await new Promise(r=>setTimeout(r,80));
   const i=findBar(p);const a=i>=0?CHR.items[i].a:p.a,b=i>=0?CHR.items[i].b:(p.b!=null?p.b:p.a);if(a==null)return;
-  focusOn(p.n,a,b,i,p)}
+  focusOn(p.n,a,b,i,p,false,{text:p.t,refs:p.r,dt:p.w||null})}
 function dictForms(e){return e.w.replace(/\s*\(.*?\)/g,'').split(/,\s*/).concat(e.a||[]).filter(Boolean)}
 function buildDRX(){DRX=DICT.map(e=>{if(/^(Fall|Canon|Testament|Epistle|Omega)$/.test(e.w))return null;const fs=dictForms(e).map(f=>rxe(f)+(/\s/.test(f)?'':'(?:s|es)?'));
   return new RegExp('(?<![\\w-])(?:'+fs.join('|')+')(?![\\w-])',e.w==='LORD'?'':'i')})}
