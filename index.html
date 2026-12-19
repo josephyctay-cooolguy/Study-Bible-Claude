@@ -1393,7 +1393,7 @@ async function start(d){
   openChapter(pos.b,pos.c,null,true);
 }
 /* ---------- cover page and sharing ---------- */
-const SHARE_URL='https://claude.ai/artifact/Wzsu2gzuucM3uHCfsGVfEo#welcome';
+const SHARE_URL=/github\.io$/.test(location.hostname)?'https://josephyctay-cooolguy.github.io/Study-Bible-Claude/#welcome':'https://claude.ai/artifact/Wzsu2gzuucM3uHCfsGVfEo#welcome';
 $('#v-welcome').addEventListener('click',e=>{const b=e.target.closest('[data-wgo]');if(b){LS.set('seen',1);go(b.dataset.wgo);if(b.dataset.wgo==='read')openPicker()}});
 $('#homeB').onclick=()=>go('welcome');
 function shareSheet(){
