@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Bible Kids</title>
+<meta name="claude:search" content="The kids’ mode of a Study Bible app, for children aged 7 to 11, guided by a cartoon lamb. Children browse a colourful shelf of all 66 Bible books with kid-friendly intro cards, read any chapter in English or Simplified Chinese with read-aloud and tap-a-word meanings, collect book badges and reading streaks, meet Bible Heroes cards and play comic-strip stories with quizzes and stickers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8e4,#121833);--ink:light-dark(#23203a,#f4f2ff);--card:light-dark(#fff,#1e2647);--soft:light-dark(#fff0c2,#28325c);--sky:light-dark(#2f9ff0,#2563b8);--sun:#ffcd38;--coral:#ff5b5b;--grass:light-dark(#86cf63,#2c6a3d);--line:#23203a;--mute:light-dark(#6b6788,#b9b6d6);--hi:light-dark(#fff1a8,#4a4520)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,.fun{font-family:"Baloo 2","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.1;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+.btn{background:var(--sun);color:#23203a;border:3px solid var(--line);border-radius:16px;padding:8px 16px;font-weight:800;box-shadow:0 4px 0 var(--line);display:inline-flex;align-items:center;gap:8px;justify-content:center;white-space:nowrap;text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.btn.w{background:#fff}.btn.b{background:#7cc8ff}.btn.c{background:var(--coral);color:#fff}.btn.g{background:#8de08a}
+.btn svg{width:22px;height:22px;flex:none}
+[hidden]{display:none!important}
+.view{max-width:820px;margin:auto;padding:14px 12px 30px}
+.card{background:var(--card);border:4px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line);overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc2ff"/><stop offset="1" stop-color="#dff4ff"/></linearGradient>
+<linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141c45"/><stop offset="1" stop-color="#3d4c8f"/></linearGradient>
+<linearGradient id="gStorm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#363e50"/><stop offset="1" stop-color="#6d778b"/></linearGradient>
+<linearGradient id="gDesert" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8a"/><stop offset="1" stop-color="#fff1d6"/></linearGradient>
+<linearGradient id="gEve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f6b"/><stop offset="1" stop-color="#ffd98f"/></linearGradient>
+<linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb08a"/><stop offset=".6" stop-color="#ffe3b0"/><stop offset="1" stop-color="#d6f0ff"/></linearGradient>
+<linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ba7ea"/><stop offset="1" stop-color="#1c66b0"/></linearGradient>
+<linearGradient id="gDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b86d6"/><stop offset="1" stop-color="#0c2c5e"/></linearGradient>
+<linearGradient id="gDen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e1c13"/><stop offset="1" stop-color="#5c3a27"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff7b8" stop-opacity="1"/><stop offset=".5" stop-color="#ffe680" stop-opacity=".55"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></radialGradient>
+</defs></svg>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:var(--sky);color:#fff;border-bottom:4px solid var(--line)}
+.top .in{max-width:900px;margin:auto;display:flex;align-items:center;gap:8px;padding:8px 12px}
+.logo{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:#fff;margin-inline-end:auto;overflow:hidden}
+.logo svg{width:42px;height:42px;flex:none}
+.logo b{font:800 20px/1 "Baloo 2","PingFang SC",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{white-space:nowrap;flex:none;background:#fff;color:#23203a;border:3px solid var(--line);border-radius:999px;padding:4px 10px;font-weight:800;display:flex;align-items:center;gap:5px}
+.chip svg{width:20px;height:20px}
+.modesw{position:relative;margin-inline-end:auto;flex:1 1 auto;min-width:0}.modesw .logo{max-width:100%}
+.logo .car{width:14px;height:14px;flex:none}
+.modem{position:absolute;left:0;top:calc(100% + 8px);z-index:60;width:min(300px,86vw);background:var(--card);color:var(--ink);border:4px solid var(--line);border-radius:18px;box-shadow:0 6px 0 var(--line);padding:6px;display:grid;gap:6px}
+.modem button{display:flex;gap:10px;align-items:center;text-align:start;min-height:56px;padding:8px 10px;border-radius:12px;border:0;background:none}
+.modem button[aria-checked=true]{background:var(--soft)}
+.modem svg{width:40px;height:40px;flex:none}
+.modem b{display:block;font:800 18px/1.15 "Baloo 2","PingFang SC",sans-serif}.modem small{display:block;font-size:13px;font-weight:700;color:var(--mute)}
+@media(max-width:420px){.logo b{font-size:15px}}@media(max-width:480px){.logo b{font-size:17px}.logo svg{width:36px;height:36px}.chip{padding:4px 8px}.top .in{gap:5px;padding:8px}.chip .lbl{display:none}}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:4px solid var(--line);display:flex;justify-content:center;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.tabs button{flex:1;max-width:150px;background:none;border:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:0;font-weight:800;font-size:13px;padding:4px 2px;line-height:1.2}
+.tabs button svg{width:30px;height:30px}
+.tabs button[aria-current=page]{background:var(--soft)}
+.toast{width:max-content;max-width:90vw;text-align:center;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:60;background:#23203a;color:#fff;border-radius:16px;padding:10px 18px;font-weight:800;box-shadow:0 6px 18px #0005;animation:bubin .3s}
+</style>
+<header class="top"><div class="in">
+<div class="modesw"><button class="logo" id="modeB" aria-haspopup="menu" aria-expanded="false" aria-controls="modeM"><span id="logoPip"></span><b id="appName">Study Bible Kids</b><svg class="car" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="#fff" stroke-width="2.4"/></svg></button><div class="modem" id="modeM" role="menu" hidden></div></div>
+<button class="chip" id="streakChip" aria-label="Reading streak"><span id="fireIco"></span><span id="streakN">0</span></button>
+<button class="chip" id="starChip" aria-label="Stars"><span id="starIco"></span><span id="starN">0</span></button>
+<button class="chip" id="langBtn" aria-label="Switch language">中文</button>
+</div></header>
+
+<!-- HOME -->
+<style>
+.hero{background:var(--sky);background-image:radial-gradient(circle at 12% 30%,#ffffff55 0 40px,transparent 41px),radial-gradient(circle at 88% 20%,#ffffff44 0 55px,transparent 56px);padding:18px 16px 22px;border-bottom:4px solid var(--line)}
+.hero .in{max-width:900px;margin:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:10px}
+.hero h1{font-size:clamp(34px,7vw,54px);color:#fff;text-shadow:0 4px 0 var(--line);margin-bottom:12px}
+.say{background:#fff;color:#23203a;border:3px solid var(--line);border-radius:20px;padding:12px 16px;font-weight:700;position:relative;margin:0 0 14px;max-width:440px}
+.hero .say::after{content:"";position:absolute;right:-14px;bottom:18px;border:12px solid transparent;border-left-color:var(--line)}
+.btn.grown{background:#4b1c46;color:#fff;font-size:17px;padding:10px 16px;white-space:normal;max-width:100%;text-align:start}.btn.grown svg{width:24px;height:24px}
+.pipBig{width:100%;max-width:280px;justify-self:center;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes bubin{from{transform:translateX(-50%) scale(.6);opacity:0}}
+@media(max-width:600px){.hero .in{grid-template-columns:minmax(0,1fr)}.pipBig{max-width:170px;order:-1;margin-bottom:-4px}.hero .say::after{right:auto;left:calc(50% - 12px);top:-24px;bottom:auto;border-left-color:transparent;border-bottom-color:var(--line)}}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{border:4px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line);padding:12px;text-align:start;display:flex;flex-direction:column;gap:6px;color:#23203a}
+.tile svg{width:64px;height:64px}
+.tile b{font:800 22px/1.1 "Baloo 2","PingFang SC",sans-serif}
+.tile span{font-weight:700;font-size:15px;line-height:1.3}
+.cont{display:flex;gap:12px;align-items:center;padding:14px;margin-top:14px}
+.cont>svg{width:70px;height:70px;flex:none}
+.cont h3{font-size:24px}.cont p{margin:2px 0 8px;font-weight:700;color:var(--mute)}
+</style>
+<main id="v-home">
+<section class="hero"><div class="in">
+<div><h1 id="heroT"></h1><p class="say" id="heroSay"></p><button class="btn grown" id="toMain"></button></div>
+<div id="heroPip" class="pipBig"></div>
+</div></section>
+<div class="view">
+<div class="card cont" id="contCard"></div>
+<div class="tiles" id="tiles"></div>
+</div>
+</main>
+
+<!-- BIBLE SHELF -->
+<style>
+.shelfH{display:flex;align-items:center;gap:10px;margin:22px 0 8px}
+.shelfH i{width:18px;height:18px;border-radius:50%;border:3px solid var(--line)}
+.shelfH h3{font-size:24px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:10px;padding:12px;border-radius:18px;background:light-dark(#d9a86a,#5a4128);border:4px solid var(--line);box-shadow:inset 0 -10px 0 #0002}
+.spine{position:relative;border:3px solid var(--line);border-radius:10px 10px 6px 6px;min-height:118px;padding:8px 6px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#23203a;font-weight:800;line-height:1.15;box-shadow:0 4px 0 var(--line)}
+.spine b{font:800 16px/1.1 "Baloo 2","PingFang SC",sans-serif;overflow-wrap:anywhere}
+.spine small{font-size:12px;font-weight:700;opacity:.8;margin-top:3px}
+.spine .pr{position:absolute;left:8px;right:8px;bottom:7px;height:8px;border-radius:8px;background:#ffffffaa;border:2px solid var(--line);overflow:hidden}
+.spine .pr i{display:block;height:100%;background:#2fb36a}
+.spine .bd{position:absolute;top:-10px;right:-8px;width:30px;height:30px}
+.intro{margin-top:6px}
+</style>
+<main id="v-bible" class="view" hidden>
+<h2 id="bibleT" style="font-size:34px"></h2>
+<p class="say" id="bibleSay" style="margin-top:10px"></p>
+<div id="shelves"></div>
+</main>
+
+<!-- BOOK INTRO -->
+<style>
+.bhead{padding:18px;color:#23203a;border-bottom:4px solid var(--line);display:flex;gap:14px;align-items:center}
+.bhead h2{font-size:clamp(30px,6vw,42px)}
+.bhead .tag{display:inline-block;background:#ffffffcc;border:2px solid var(--line);border-radius:99px;padding:1px 10px;font-weight:800;font-size:14px;margin-bottom:6px}
+.bbadge{width:84px;height:84px;flex:none}
+.bbody{padding:16px 18px 18px}
+.facts{display:grid;gap:10px}
+.fact{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border:3px solid var(--line);border-radius:16px;padding:10px 12px}
+.fact svg{width:36px;height:36px;flex:none}
+.fact b{display:block;font-family:"Baloo 2","PingFang SC",sans-serif;font-size:18px}
+.fact p{margin:0;font-weight:700}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;margin-top:12px}
+.chs button{border:3px solid var(--line);border-radius:14px;background:var(--card);font-weight:800;font-size:18px;box-shadow:0 3px 0 var(--line)}
+.chs button.rd{background:#8de08a}
+</style>
+<main id="v-book" class="view" hidden>
+<div class="row0"><button class="btn w" id="bookBack"></button></div>
+<div class="card intro" id="bookCard" style="margin-top:12px"></div>
+</main>
+
+<!-- READER -->
+<style>
+.rbar{position:sticky;top:66px;z-index:20;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--bg);padding:8px 0}
+.rbar h2{font-size:clamp(22px,5vw,32px);flex:1 1 200px}
+.rbar .sz{display:flex;gap:6px}
+.rbar .sz button{min-width:44px;border:3px solid var(--line);border-radius:12px;background:var(--card);font-weight:800}
+.page{padding:18px 18px 22px}
+.page h3.hd{font-size:20px;color:var(--sky);margin:16px 0 6px}
+.vs{font-size:var(--rf,21px);line-height:1.75;font-weight:600}
+.vs p{margin:0 0 4px;padding:3px 8px;border-radius:10px;transition:background .2s}
+.vs p.now{background:var(--hi);box-shadow:0 0 0 3px var(--sun)}
+.vs sup{color:var(--coral);font-weight:800;font-size:.6em;margin-inline-end:4px;vertical-align:.5em}
+.wd{border:0;background:none;padding:0;min-height:0;font:inherit;color:inherit;border-bottom:3px dotted var(--coral);cursor:pointer}
+.done{margin-top:18px;text-align:center}
+.done .btn{font-size:20px;padding:12px 22px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.loading{padding:30px;text-align:center;font-weight:800;color:var(--mute)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;padding:0 10px 96px;pointer-events:none}
+.sheet .card{max-width:560px;width:100%;padding:14px 16px;pointer-events:auto;animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h3{font-size:26px}
+.sheet .top2{display:flex;gap:10px;align-items:center}
+.sheet .top2 svg{width:56px;height:56px;flex:none}
+.sheet p{margin:8px 0 10px;font-weight:700;font-size:18px}
+</style>
+<main id="v-read" class="view" hidden>
+<div class="rbar"><button class="btn w" id="readBack" aria-label="Back to book"></button><h2 id="readT"></h2><div class="sz"><button id="fDn" aria-label="Smaller text">A−</button><button id="fUp" aria-label="Bigger text">A+</button></div><button class="btn b" id="readAll"></button></div>
+<div class="card page"><div class="vs" id="verses"></div><div class="done" id="doneBox"></div></div>
+<div class="nav2"><button class="btn w" id="prevCh"></button><button class="btn w" id="nextCh"></button></div>
+</main>
+<div class="sheet" id="sheet" hidden><div class="card" role="dialog" aria-modal="false" aria-labelledby="shT"><div class="top2"><span id="shPip"></span><h3 id="shT"></h3></div><p id="shP"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn b" id="shSay"></button><button class="btn w" id="shX"></button></div></div></div>
+
+<!-- STORIES -->
+<style>
+.trailWrap{background:var(--grass);border:4px solid var(--line);border-radius:24px;padding:20px 10px 30px;background-image:radial-gradient(circle,#ffffff22 2px,transparent 3px);background-size:26px 26px;margin-top:12px}
+.trailWrap h2{text-align:center;font-size:30px;color:#fff;text-shadow:0 3px 0 var(--line)}
+.trailWrap p.sub{text-align:center;color:#fff;font-weight:700;margin:4px 0 0}
+.trail{position:relative;max-width:620px;margin:10px auto 0}
+.trail svg.path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stop{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;width:150px;background:none;border:0;padding:0}
+.stop .disc{width:92px;height:92px;border-radius:50%;background:#fff;border:4px solid var(--line);box-shadow:0 5px 0 var(--line);display:grid;place-items:center;position:relative}
+.stop .disc svg{width:76px;height:76px}
+.stop.done .disc{background:var(--sun)}
+.stop .num{position:absolute;top:-8px;left:-8px;width:32px;height:32px;border-radius:50%;background:var(--coral);color:#fff;border:3px solid var(--line);font:800 15px/26px "Baloo 2",sans-serif;text-align:center}
+.stop .tick{position:absolute;bottom:-6px;right:-10px;background:#fff;border:3px solid var(--line);border-radius:99px;padding:0 6px;display:flex}
+.stop .tick svg{width:16px;height:16px}
+.stop .nm{background:#fff;color:#23203a;border:3px solid var(--line);border-radius:12px;padding:2px 10px;font-weight:800;font-size:15px;line-height:1.25;text-align:center}
+.vhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.vhead h2{font-size:clamp(24px,5vw,34px);flex:1}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:#fff}
+.dots i.on{background:var(--coral)}.dots i.past{background:var(--sun)}
+.scene{position:relative;aspect-ratio:4/3;background:#bde4ff;border-bottom:4px solid var(--line);touch-action:pan-y}
+.scene>svg{display:block;width:100%;height:100%}
+.scene.anim>svg{animation:popin .45s ease-out}
+@keyframes popin{from{transform:scale(1.06);opacity:.3}}
+.bub{position:absolute;max-width:56%;background:#fff;color:#23203a;border:3px solid var(--line);border-radius:18px;padding:6px 12px;font:800 clamp(14px,3.2vw,19px)/1.2 "Baloo 2","PingFang SC",sans-serif;animation:bubin2 .5s .2s both}
+.bub::after{content:"";position:absolute;left:18px;bottom:-15px;border:8px solid transparent;border-top-color:var(--line);border-top-width:12px}
+.bub.r::after{left:auto;right:18px}
+.bub.g{background:#fff6c2;box-shadow:0 0 0 6px #ffe68088}.bub.g::after{display:none}
+@keyframes bubin2{from{transform:scale(.4);opacity:0}}
+.cap{padding:14px 16px 6px;font-size:18px;font-weight:700}
+.ctl{display:flex;gap:10px;padding:10px 14px 16px;flex-wrap:wrap}
+.ctl .grow{flex:1}.ctl .spk{flex:1 1 100%;order:-1}.ctl .nx{margin-inline-start:auto}
+.btn.spk[aria-pressed=true]{background:#ffb4b4}
+.pipTip{display:flex;gap:10px;align-items:center;margin:16px 4px 0}
+.pipTip svg{width:64px;height:64px;flex:none}
+.pipTip p{margin:0;background:var(--soft);border:3px solid var(--line);border-radius:16px;padding:8px 12px;font-weight:700}
+.bible{padding:18px}.bible h3{font-size:28px}
+.ref{color:var(--mute);font-weight:800;margin:2px 0 10px}
+.vv{font-size:18px;margin:0 0 6px}.vv sup{color:var(--coral);font-weight:800;margin-inline-end:3px}
+.mem{background:var(--soft);border:3px dashed var(--line);border-radius:16px;padding:12px 14px;margin:14px 0 4px}
+.mem b{font-family:"Baloo 2","PingFang SC",sans-serif;font-size:20px;display:block}
+.mem q{font-size:19px;font-weight:800;quotes:none}
+.quiz{padding:18px}.quiz .qn{color:var(--mute);font-weight:800}
+.quiz h3{font-size:26px;margin:0}
+.ans{display:grid;gap:10px}
+.ans button{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:12px 14px;text-align:start;font-weight:800;font-size:18px;box-shadow:0 4px 0 var(--line)}
+.ans button.ok{background:#8de08a;color:#23203a}.ans button.no{background:#ff9d9d;color:#23203a;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{min-height:30px;font-weight:800;margin-top:12px;font-size:19px}
+.reward{padding:22px 18px;text-align:center}.reward h3{font-size:clamp(30px,6vw,42px)}
+.stk{width:180px;height:180px;margin:14px auto;animation:spin 1s cubic-bezier(.2,1.6,.5,1)}
+@keyframes spin{from{transform:scale(0) rotate(-200deg)}}
+.stars{display:flex;justify-content:center;gap:6px;margin:6px 0}.stars svg{width:40px;height:40px}
+.pray{background:#e8f4ff;color:#23203a;border:3px solid var(--line);border-radius:18px;padding:12px 16px;margin:16px 0;text-align:start}
+.pray b{font-family:"Baloo 2","PingFang SC",sans-serif;font-size:20px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+#confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<main id="v-stories" class="view" hidden>
+<div class="trailWrap"><h2 id="trailT"></h2><p class="sub" id="trailSub"></p><div class="trail" id="trail"></div></div>
+</main>
+<main id="v-story" class="view" hidden>
+<div class="vhead"><button class="btn w" id="storyBack" aria-label="Back to stories"></button><h2 id="stT"></h2></div>
+<div class="dots" id="dots"></div>
+<div id="stage"></div>
+</main>
+
+<!-- HEROES -->
+<style>
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:14px}
+.hcard{background:var(--card);border:4px solid var(--line);border-radius:20px;box-shadow:0 5px 0 var(--line);padding:0;overflow:hidden;text-align:center}
+.hcard svg{display:block;width:100%;aspect-ratio:4/3;border-bottom:3px solid var(--line)}
+.hcard b{display:block;padding:8px 6px 10px;font:800 18px/1.15 "Baloo 2","PingFang SC",sans-serif}
+.hcard.first{grid-column:1/-1}
+.hcard.first svg{aspect-ratio:16/7}
+.hbig svg.port{display:block;width:100%;aspect-ratio:4/3;border-bottom:4px solid var(--line)}
+.hbig .in{padding:16px 18px 18px}
+.hbig h2{font-size:clamp(30px,6vw,40px)}
+</style>
+<main id="v-heroes" class="view" hidden>
+<button class="btn w" id="heroesBack"></button>
+<h2 id="heroesT" style="font-size:34px;margin-top:12px"></h2>
+<p class="say" id="heroesSay" style="margin-top:10px"></p>
+<div class="hgrid" id="hgrid"></div>
+</main>
+<main id="v-hero" class="view" hidden>
+<button class="btn w" id="heroBack"></button>
+<div class="card hbig" id="heroCard" style="margin-top:12px"></div>
+</main>
+
+<!-- EXPLORE, MAPS, TREASURES -->
+<style>
+.xgrid{display:grid;gap:14px;margin-top:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.xgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.xt{border:4px solid var(--line);border-radius:24px;box-shadow:0 6px 0 var(--line);padding:0;overflow:hidden;text-align:start;color:#23203a}
+.xt svg{display:block;width:100%;aspect-ratio:16/9;border-bottom:4px solid var(--line)}
+.xt div{padding:10px 14px 14px}.xt b{font:800 24px/1.1 "Baloo 2","PingFang SC",sans-serif;display:block}.xt span{font-weight:700}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.mcard{background:var(--card);border:4px solid var(--line);border-radius:20px;box-shadow:0 5px 0 var(--line);padding:0;overflow:hidden;text-align:start}
+.mcard svg{display:block;width:100%;aspect-ratio:4/3;border-bottom:3px solid var(--line);background:#6cc4f5}
+.mcard b{display:block;padding:8px 12px 2px;font:800 19px/1.15 "Baloo 2","PingFang SC",sans-serif}.mcard small{display:block;padding:0 12px 10px;color:var(--mute);font-weight:700}
+.mapWrap{position:relative;border:4px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 0 var(--line);background:#6cc4f5;margin-top:10px}
+.mapWrap svg{display:block;width:100%;height:min(70vh,560px);touch-action:none;cursor:grab}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border:3px solid var(--line);border-radius:12px;background:#fff;color:#23203a;font:800 22px/1 "Baloo 2",sans-serif;box-shadow:0 3px 0 var(--line)}
+.rchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.rchips button{border:3px solid var(--line);border-radius:99px;background:var(--card);font-weight:800;padding:4px 14px;display:flex;align-items:center;gap:6px}
+.rchips i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
+.mcap{margin-top:12px;background:var(--soft);border:3px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:800;font-size:18px;display:flex;gap:10px;align-items:center}
+.mcap svg{width:52px;height:52px;flex:none}
+.pin{cursor:pointer}
+@keyframes dash{to{stroke-dashoffset:-60}}
+.rt{animation:dash 1.6s linear infinite}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:14px}
+.tcard{background:var(--card);border:4px solid var(--line);border-radius:20px;box-shadow:0 5px 0 var(--line);padding:0;overflow:hidden;text-align:center}
+.tcard svg{display:block;width:100%;aspect-ratio:4/3;border-bottom:3px solid var(--line)}
+.tcard b{display:block;padding:8px 6px 10px;font:800 17px/1.15 "Baloo 2","PingFang SC",sans-serif}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.meta div{background:var(--soft);border:3px solid var(--line);border-radius:14px;padding:8px 10px;font-weight:700;font-size:15px}
+.meta b{display:block;font-family:"Baloo 2","PingFang SC",sans-serif;font-size:16px}
+.story p{margin:0 0 10px;font-size:18px;font-weight:600}
+.moments{display:grid;gap:8px;margin-top:6px}
+.moments button{display:flex;gap:10px;align-items:center;text-align:start;border:3px solid var(--line);border-radius:14px;background:var(--card);padding:8px 12px;font-weight:700;box-shadow:0 3px 0 var(--line)}
+.moments button b{flex:none;background:var(--sun);color:#23203a;border:2px solid var(--line);border-radius:10px;padding:0 8px;font-size:14px;white-space:nowrap}
+.h3s{font-size:24px;margin:18px 0 8px}
+</style>
+<main id="v-explore" class="view" hidden><h2 id="exT" style="font-size:34px"></h2><p class="say" id="exSay" style="margin-top:10px"></p><div class="xgrid" id="xgrid"></div></main>
+<main id="v-maps" class="view" hidden><button class="btn w" id="mapsBack"></button><h2 id="mapsT" style="font-size:34px;margin-top:12px"></h2><div class="mlist" id="mlist"></div></main>
+<main id="v-map" class="view" hidden><button class="btn w" id="mapBack"></button><h2 id="mapT" style="font-size:clamp(26px,5vw,36px);margin-top:12px"></h2><p class="say" id="mapSay" style="margin-top:10px"></p>
+<div class="row" style="justify-content:flex-start"><button class="btn c" id="playJ"></button><button class="btn b spk" id="mapRead" aria-pressed="false"></button></div>
+<div class="mapWrap"><div id="mapBox"></div><div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zR" aria-label="Reset map" style="font-size:14px">1:1</button></div></div>
+<div class="mcap" id="mcap"></div><div class="rchips" id="rchips"></div></main>
+<main id="v-treasures" class="view" hidden><button class="btn w" id="trBack"></button><h2 id="trT" style="font-size:34px;margin-top:12px"></h2><p class="say" id="trSay" style="margin-top:10px"></p><div class="tgrid" id="tgrid"></div></main>
+<main id="v-treasure" class="view" hidden><button class="btn w" id="tBack"></button><div class="card hbig" id="tCard" style="margin-top:12px"></div></main>
+
+<!-- ME -->
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--card);border:4px solid var(--line);border-radius:18px;padding:10px;text-align:center;box-shadow:0 4px 0 var(--line)}
+.stat b{display:block;font:800 34px/1 "Baloo 2",sans-serif;color:var(--coral)}
+.stat span{font-weight:800;font-size:14px;line-height:1.2;display:block;margin-top:4px}
+.sec h3{font-size:26px;margin:22px 0 8px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.badges div{text-align:center;font-size:11px;font-weight:800;line-height:1.15}
+.badges svg{width:100%;max-width:62px;aspect-ratio:1}
+.badges .off svg{filter:grayscale(1);opacity:.25}
+.book2{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.slot{background:var(--card);border:4px solid var(--line);border-radius:18px;padding:8px;text-align:center}
+.slot svg{width:100%;max-width:90px;aspect-ratio:1}
+.slot.off svg{filter:grayscale(1);opacity:.25}
+.slot b{display:block;font-size:13px;line-height:1.2}
+.set{background:var(--card);border:4px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:12px}
+.set label{font-weight:800;display:grid;gap:4px}
+.set select{min-height:44px;border:3px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--bg);font-size:16px}
+.set input[type=range]{width:100%;accent-color:var(--coral);min-height:30px}
+.set .hint{font-size:15px;color:var(--mute);font-weight:700;margin:0}
+.foot{margin-top:24px;font-size:14px;color:var(--mute);display:grid;gap:6px}
+.foot b{color:var(--ink);font-family:"Baloo 2",sans-serif;font-size:18px}
+.reset{background:none;border:2px solid var(--mute);border-radius:12px;padding:4px 12px;justify-self:start;font-weight:800}
+</style>
+<main id="v-me" class="view" hidden>
+<h2 id="meT" style="font-size:34px"></h2>
+<div class="stats" id="stats"></div>
+<div class="sec"><h3 id="badgesT"></h3><div class="badges" id="badges"></div></div>
+<div class="sec"><h3 id="stickersT"></h3><div class="book2" id="stickers"></div></div>
+<div class="sec"><h3 id="voiceT"></h3><div class="set">
+<label><span id="vLbl"></span><select id="vSel"></select></label>
+<label><span id="rLbl"></span><input type="range" id="rate" min="0.7" max="1.2" step="0.05"></label>
+<button class="btn b" id="vTest" style="justify-self:start"></button>
+<p class="hint" id="vHint"></p>
+</div></div>
+<div class="foot">
+<b id="fBy">Compiled by Joseph</b>
+<span id="fDis"></span><span id="fSrc"></span>
+<span><button class="reset" id="resetBtn"></button> <span id="resetAsk" hidden><span id="resetQ"></span> <button class="reset" id="resetYes"></button> <button class="reset" id="resetNo"></button></span></span>
+</div>
+</main>
+
+<nav class="tabs" id="tabs"></nav>
+<div id="confetti"></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="kids/art.js"></script>
+<script src="kids/stories.js"></script>
+<script src="kids/books.js"></script>
+<script src="kids/words.js"></script>
+<script src="kids/heroes.js"></script>
+<script src="kids/heroes2a.js"></script>
+<script src="kids/heroes2b.js"></script>
+<script src="kids/heroes2c.js"></script>
+<script src="kids/maps.js"></script>
+<script src="kids/treasures.js"></script>
+<script>
+{
+/* ---------- words for the screens ---------- */
+const U={app:["Study Bible Kids","儿童研读圣经"],grown:["Grown-ups","大人版"],
+ tabHome:["Home","首页"],tabBible:["Bible","圣经"],tabStories:["Stories","故事"],tabHeroes:["Heroes","人物"],tabMe:["Me","我的"],
+ hero:["Hi, Bible explorer!","你好，圣经小探险家！"],
+ say:["I’m Pip the Lamb. The whole Bible is here: 66 books! Read a chapter, tap the dotted words, and collect badges.","我是小羊皮皮。整本圣经都在这里，共有六十六卷书！读一章，点一点有虚线的字，还能收集徽章。"],
+ contT:["Keep reading","继续阅读"],startT:["Start reading","开始阅读"],contGo:["Read now","现在就读"],
+ tBible:["The Bible","圣经书架"],tBibleS:["All 66 books","全部六十六卷"],tStories:["Comic stories","漫画故事"],tStoriesS:["Read, quiz, win stickers","读故事、答题、赢贴纸"],
+ tHeroes:["Bible Heroes","圣经人物"],tHeroesS:["Meet 44 heroes","认识四十四位人物"],tMe:["My badges","我的徽章"],tMeS:["Streaks, badges, voice","连读天数、徽章、声音"],
+ bibleT:["The Bible bookshelf","圣经书架"],bibleSay:["The Bible is like a library with 66 books. The Old Testament comes before Jesus, the New Testament tells about Jesus and His church. Tap a book!","圣经就像一个有六十六卷书的图书馆。旧约记载耶稣降生以前的事，新约讲到耶稣和祂的教会。点一卷书吧！"],
+ ot:["Old Testament","旧约"],nt:["New Testament","新约"],chN:["{n} chapters","{n} 章"],
+ back:["Back","返回"],shelf:["Bookshelf","书架"],who:["Who wrote it","谁写的"],about:["What it’s about","讲些什么"],fun:["Fun fact","趣味知识"],key:["Key verse","钥节"],
+ chapters:["Chapters","章节"],tapCh:["Tap a chapter to read. Green ones are done!","点一章来读。绿色表示已经读完！"],readBook:["Read chapter {c}","读第 {c} 章"],
+ read:["Read to me","读给我听"],stop:["Stop","停止"],finished:["I finished this chapter!","我读完这一章了！"],wellDone:["Well done! Chapter read.","真棒！这一章读完了。"],
+ prevCh:["Previous","上一章"],nextCh:["Next chapter","下一章"],loading:["Loading the Bible…","正在打开圣经……"],loadFail:["Sorry, this chapter could not load. Please check the internet and try again.","抱歉，这一章打不开，请检查网络后再试。"],
+ gotIt:["Got it!","明白了！"],sayIt:["Hear it","听一听"],badge:["You earned the {b} badge!","你得到了“{b}”徽章！"],
+ heroesT:["Bible Heroes","圣经人物"],heroesSay:["Real people who trusted God. Tap a card to meet them!","这些都是信靠神的真实人物。点一张卡片认识他们！"],
+ famous:["Famous for","最有名的事"],belike:["Be like them","向他们学习"],readStory:["Read their story: {r}","读他们的故事：{r}"],
+ trail:["The Adventure Trail","冒险小路"],trailSub:["12 comic stories with quizzes and stickers","十二个漫画故事，有问答和贴纸"],
+ next:["Next","下一页"],prev:["Back","上一页"],bible:["Read it in the Bible","在圣经里读一读"],mem:["Memory verse","背诵经文"],wholeCh:["Read the whole chapter","读完整的一章"],
+ quizGo:["Quiz time!","答题时间！"],q:["Question {i} of 3","第 {i} 题 / 共 3 题"],yes:["Yes! That’s right!","答对了！真棒！"],no:["Good try! The answer is: ","再接再厉！正确答案是："],
+ nextQ:["Next question","下一题"],finish:["See my sticker","看看我的贴纸"],won:["You won a sticker!","你赢得了一张贴纸！"],pipSays:["Pip says","皮皮说"],pray:["Let’s pray","一起祷告"],
+ nextStory:["Next story","下一个故事"],toMe:["My stickers","我的贴纸"],trailBtn:["Trail","冒险小路"],tapNext:["Swipe or tap Next","滑动或点“下一页”"],
+ meT:["My Bible adventure","我的圣经冒险"],sDays:["day streak","天连读"],sCh:["chapters read","章已读"],sBooks:["book badges","卷书徽章"],
+ badgesT:["Book badges","书卷徽章"],stickersT:["Story stickers","故事贴纸"],voiceT:["Reading voice","朗读声音"],
+ vLbl:["Voice","声音"],rLbl:["Speed","速度"],vTest:["Test the voice","试听"],vAuto:["Best voice (automatic)","最佳声音（自动）"],
+ vHint:["Tip: voices marked Natural, Neural, Enhanced or Premium sound the most human. On iPhone you can download better voices free in Settings → Accessibility → Spoken Content → Voices.","提示：标有 Natural、Neural、Enhanced 或 Premium 的声音最自然。iPhone 用户可以在“设置 → 辅助功能 → 朗读内容 → 声音”免费下载更好的声音。"],
+ vNone:["Read-aloud is not available in this browser.","这个浏览器不支持朗读功能。"],
+ vFail:["The voice didn’t start. Turn the volume up and check the phone isn’t on silent, then tap again. If it still won’t speak, open the app in Safari or Chrome.","声音没有开始。请调高音量，确认手机不是静音模式，然后再点一次。如果还是不行，请用 Safari 或 Chrome 打开。"],
+ vSample:["Hello! I’m Pip. Let’s read the Bible together.","你好！我是皮皮。我们一起读圣经吧。"],
+ by:["Compiled by Joseph","Joseph 编"],dis:["For personal use only. Not for wide sharing or commercial purposes.","仅供个人使用，请勿广泛传播或用于商业用途。"],
+ src:["Bible text: Berean Standard Bible (BSB) and Chinese Union Version (和合本, Simplified). Stories, intros and word meanings are written in simple words for children.","经文：伯里亚标准译本（BSB）及和合本（简体）。故事、书卷介绍和字词解释以简单的语言为儿童编写。"],
+ reset:["Start over","重新开始"],
+ tabExplore:["Explore","探索"],toMain:["Go to the grown-ups’ Study Bible","前往大人版研读本圣经"],mKids:["Study Bible Kids","儿童研读圣经"],mKidsS:["Bright and simple, for ages 7–11","活泼简单，适合七至十一岁"],mMain:["Study Bible","研读本圣经"],mMainS:["The grown-ups’ version","大人版"],exT:["Explore","探索"],exSay:["Meet Bible heroes, follow journeys on maps, and discover real treasures that people have dug up!","认识圣经人物，在地图上跟着他们旅行，还能发现人们挖出来的真实宝物！"],
+ xHeroes:["Meet 44 people who trusted God","认识四十四位信靠神的人"],xMaps:["Bible maps","圣经地图"],xMapsS:["7 maps with journeys to follow","七张地图，跟着旅程走"],xTre:["Treasure Hunt","寻宝探险"],xTreS:["Real discoveries from Bible times","圣经时代的真实发现"],
+ mapsT:["Bible maps","圣经地图"],explore:["Explore","探索"],play:["Play the journey","播放旅程"],playing:["Playing…","播放中……"],tapPin:["Tap a pin to find out what happened there.","点一点地图上的标记，看看那里发生了什么。"],
+ readCh:["Read about it","去读一读"],noRoute:["This map has no journey route. Tap the places to explore!","这张地图没有旅程路线，点一点各个地方来探索吧！"],
+ trT:["Bible Treasure Hunt","圣经寻宝探险"],trSay:["These are real things people have discovered by digging in Bible lands. Each one helps us understand the Bible’s story!","这些都是人们在圣经之地挖掘出来的真实物品。每一样都帮助我们明白圣经的故事！"],
+ when:["When","年代"],found:["Where it was found","在哪里发现"],now:["Where it is now","现在在哪里"],story:["The story","故事"],why:["Why it matters","为什么重要"],
+ wherewhen:["When and where","时间和地点"],family:["Family","家人"],moments:["Key moments","重要时刻"],didyou:["Did you know?","你知道吗？"],seeMap:["See the map","看看地图"],heroStory:["Their story","他们的故事"],resetQ:["Clear all badges, stickers and stars?","要清除所有徽章、贴纸和星星吗？"],yesClear:["Yes, clear","是的，清除"],no2:["No","不要"]};
+
+/* ---------- state ---------- */
+let S={lang:"en",done:{},read:{},days:[],font:21,rate:.95,voice:{},last:null};
+try{const s=JSON.parse(localStorage.getItem("sbkids.v2")||"null");if(s&&s.read)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem("sbkids.v2",JSON.stringify(S))}catch(e){}};
+const zh=()=>S.lang=="zh";
+const T=a=>a[zh()?1:0];
+const u=(k,r={})=>T(U[k]).replace(/\{(\w)\}/g,(m,x)=>r[x]);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const arrow=d=>svg(24,24,`<path d="${d>0?"M8,4 L17,12 L8,20":"M16,4 L7,12 L16,20"}" stroke="${L}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+const spkIco=()=>svg(24,24,`<path d="M3,9 H7 L12,5 V19 L7,15 H3Z" fill="${L}"/><path d="M15,9 Q18,12 15,15 M17,6 Q22,12 17,18" stroke="${L}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`);
+const fire=()=>svg(24,24,`<path d="M12,2 C14,7 19,9 19,15 A7,7 0 0 1 5,15 C5,11 8,9 9,6 C10,9 12,10 12,10 C12,7 11,5 12,2Z" fill="#ff7b2f" stroke="${L}" stroke-width="2"/><path d="M12,13 C13,15 15,16 15,18 A3,3 0 0 1 9,18 C9,16 11,15 12,13Z" fill="#ffd23f"/>`);
+const totalStars=()=>Object.values(S.done).reduce((a,b)=>a+b,0);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function streak(){const set=new Set(S.days);let d=new Date(),n=0;const k=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");if(!set.has(k(d)))d.setDate(d.getDate()-1);while(set.has(k(d))){n++;d.setDate(d.getDate()-1)}return n}
+function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+
+/* ---------- books ---------- */
+let BOOKS=[];const BI={};
+const ZHN={},ZHA={};
+const bn=c=>zh()?(ZHN[c]||c):(BI[c]?BI[c][1]:c);
+const sec=c=>KSEC[KB[c][0]];
+function bookBadge(c,i){const s=sec(c),nm=zh()?(ZHA[c]||(ZHN[c]||c).slice(0,1)):c;return svg(100,100,`<path d="M50,4 L62,14 L78,12 L82,28 L96,38 L88,52 L94,68 L80,76 L76,92 L60,90 L50,98 L40,90 L24,92 L20,76 L6,68 L12,52 L4,38 L18,28 L22,12 L38,14Z" fill="${s[2]}" stroke="${L}" stroke-width="3"/><circle cx="50" cy="52" r="30" fill="#fff" stroke="${L}" stroke-width="3"/><text x="50" y="${zh()?60:58}" text-anchor="middle" font-family="Baloo 2,PingFang SC,sans-serif" font-weight="800" font-size="${zh()?(nm.length>1?24:30):nm.length>3?19:22}" fill="${L}">${esc(nm)}</text>`)}
+const chRead=(c,n)=>!!S.read[c+"."+n];
+const bookDone=c=>BI[c]&&BI[c][2].every((_,i)=>chRead(c,i+1));
+const readCount=c=>BI[c]?BI[c][2].filter((_,i)=>chRead(c,i+1)).length:0;
+
+/* ---------- Bible text ---------- */
+const CACHE={};let HEAD=null;
+async function loadBook(c){const k=(zh()?"zhs/":"")+c;if(!CACHE[k]){const r=await fetch("data/"+k+".json");if(!r.ok)throw 0;CACHE[k]=await r.json()}return CACHE[k]}
+async function loadHead(){if(HEAD)return HEAD;try{HEAD=await (await fetch("data/headings.json")).json()}catch(e){HEAD={}}return HEAD}
+
+/* ---------- word helper ---------- */
+const WRX={};
+function wordRx(){const k=S.lang;if(WRX[k])return WRX[k];const map={},forms=[];
+ KW.forEach((w,i)=>{(zh()?w[1]:w[0]).split("|").forEach(f=>{const key=zh()?f:f.toLowerCase();if(!(key in map)){map[key]=i;forms.push(f)}})});
+ forms.sort((a,b)=>b.length-a.length);
+ const rx=new RegExp(zh()?"("+forms.join("|")+")":"\\b("+forms.join("|")+")\\b",zh()?"g":"gi");
+ return WRX[k]={rx,map}}
+function markWords(text,used){const {rx,map}=wordRx();
+ return esc(text).replace(rx,m=>{const i=map[zh()?m:m.toLowerCase()];if(i==null)return m;if(i==0&&!zh()&&m!=="LORD")return m;if(used.has(i))return m;used.add(i);return `<button class="wd" data-w="${i}">${m}</button>`})}
+function showWord(i){const w=KW[i];$("shPip").innerHTML=pip("wow");$("shT").textContent=zh()?w[3]:w[2];$("shP").textContent=zh()?w[5]:w[4];openSheetH();$("shSay").innerHTML=spkIco()+`<span>${u("sayIt")}</span>`;$("shX").textContent=u("gotIt");
+ $("shSay").onclick=e=>speakItems([{t:(zh()?w[3]:w[2])+"。"+(zh()?w[5]:w[4])}],e.currentTarget);$("shX").onclick=()=>closeSheet()}
+
+/* ---------- read-aloud: picks the most natural voice and reads sentence by sentence ---------- */
+const canSpeak="speechSynthesis" in window;
+let VOICES=[];
+function loadVoices(){try{VOICES=speechSynthesis.getVoices()||[]}catch(e){VOICES=[]}}
+if(canSpeak){loadVoices();try{speechSynthesis.onvoiceschanged=()=>{loadVoices();if(!$("v-me").hidden)fillVoices()}}catch(e){}}
+function vScore(v,lang){const l=(v.lang||"").toLowerCase().replace("_","-"),n=v.name||"";let s=0;
+ if(lang=="zh"){if(!l.startsWith("zh")&&!l.startsWith("cmn"))return -999;if(/hk|yue|canton/i.test(l+n))return -500;if(/tw/.test(l))s-=20;if(/cn|hans/.test(l))s+=20;if(/xiaoxiao|xiaoyi|yunxi|yunjian|xiaohan|tingting|lili|yu-shu|meijia/i.test(n))s+=15}
+ else{if(!l.startsWith("en"))return -999;if(/en-(gb|au|us|ie|nz|sg|in)/.test(l))s+=5;if(/sonia|libby|ryan|natasha|aria|jenny|guy|ava|samantha|daniel|serena|karen|kate/i.test(n))s+=8}
+ if(/natural|neural/i.test(n))s+=60;if(/online/i.test(n))s+=25;if(/premium/i.test(n))s+=50;if(/enhanced/i.test(n))s+=40;if(/siri/i.test(n))s+=35;if(/google/i.test(n))s+=30;
+ if(/compact|espeak|robot|novelty|bad news|bells|bubbles|cellos|whisper|zarvox|trinoids|boing|albert|jester|organ|superstar|wobble/i.test(n))s-=80;
+ return s}
+function pickVoice(){const lang=S.lang,want=S.voice[lang];if(want){const v=VOICES.find(v=>v.voiceURI==want);if(v)return v}
+ let best=null,bs=-998;VOICES.forEach(v=>{const s=vScore(v,lang);if(s>bs){bs=s;best=v}});return best}
+const sentences=t=>(t.replace(/（[^）]*）/g,"").replace(/\s+/g," ").match(zh()?/[^。！？；]+[。！？；」”]*|.+$/g:/[^.!?;]+[.!?;’”"]*\s*|.+$/g)||[t]).map(s=>s.trim()).filter(Boolean);
+let SPK={on:false,btn:null,id:0};
+function hush(){SPK.id++;SPK.on=false;try{canSpeak&&speechSynthesis.cancel()}catch(e){}if(SPK.btn){SPK.btn.setAttribute("aria-pressed","false");const s=SPK.btn.querySelector("span");if(s)s.textContent=SPK.btn.dataset.lbl||u("read")}SPK.btn=null;document.querySelectorAll(".vs p.now").forEach(p=>p.classList.remove("now"))}
+function speakItems(items,btn){
+ if(!canSpeak){toast(u("vNone"));return}
+ if(SPK.on&&btn&&SPK.btn===btn){hush();return}
+ /* only cancel when something is really playing: cancel() followed at once by speak() is silently dropped on some phones */
+ let busy=false;try{busy=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}
+ SPK.id++;const id=SPK.id;if(busy){try{speechSynthesis.cancel()}catch(e){}}
+ if(SPK.btn&&SPK.btn!==btn){SPK.btn.setAttribute("aria-pressed","false");const s0=SPK.btn.querySelector("span");if(s0)s0.textContent=SPK.btn.dataset.lbl||u("read")}
+ document.querySelectorAll(".vs p.now").forEach(p=>p.classList.remove("now"));
+ SPK.on=true;SPK.btn=btn||null;SPK.started=false;
+ if(btn){const s=btn.querySelector("span");btn.dataset.lbl=s?s.textContent:"";btn.setAttribute("aria-pressed","true");if(s)s.textContent=u("stop")}
+ const q=[];items.forEach(it=>sentences(it.t).forEach(t=>q.push({t,el:it.el})));
+ if(!VOICES.length)loadVoices();
+ const v=pickVoice();let i=0;
+ const step=()=>{if(id!==SPK.id)return;if(i>=q.length){hush();return}const it=q[i++];
+  document.querySelectorAll(".vs p.now").forEach(p=>{if(p!==it.el)p.classList.remove("now")});
+  if(it.el&&!it.el.classList.contains("now")){it.el.classList.add("now");const r=it.el.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-110)it.el.scrollIntoView({block:"center",behavior:"smooth"})}
+  const m=new SpeechSynthesisUtterance(it.t);SPK.utt=m;
+  m.lang=v?v.lang:(zh()?"zh-CN":"en-GB");if(v)m.voice=v;m.rate=Math.max(.6,Math.min(1.3,(+S.rate||.95)*(zh()?.95:1)));m.pitch=1;m.volume=1;
+  m.onstart=()=>{SPK.started=true};
+  m.onend=()=>{if(id===SPK.id)setTimeout(step,/[.!?。！？]$/.test(it.t)?220:90)};
+  m.onerror=e=>{if(id!==SPK.id)return;if(e&&(e.error=="interrupted"||e.error=="canceled"))return;setTimeout(step,60)};
+  try{speechSynthesis.resume();speechSynthesis.speak(m)}catch(e){hush();toast(u("vFail"))}};
+ step();
+ setTimeout(()=>{if(id===SPK.id&&SPK.on&&!SPK.started){let sp=false;try{sp=speechSynthesis.speaking}catch(e){}if(!sp){hush();toast(u("vFail"))}}},3500);
+}
+/* ---------- sounds & confetti ---------- */
+let ac=null;
+function tone(seq){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;seq.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.8})}catch(e){}}
+const ding=()=>tone([[660,.12],[880,.12],[1320,.25]]),boop=()=>tone([[300,.18],[220,.25]]),fanfare=()=>tone([[523,.15],[659,.15],[784,.15],[1047,.4]]);
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const box=$("confetti"),cs=["#ff5b5b","#ffcd38","#2f9ff0","#86cf63","#b48ad8","#ff9a3d"];let h="";for(let i=0;i<90;i++)h+=`<i style="left:${Math.random()*100}%;background:${cs[i%6]};animation-delay:${(Math.random()*.8).toFixed(2)}s;animation-duration:${(2+Math.random()*1.5).toFixed(2)}s"></i>`;box.innerHTML=h;setTimeout(()=>box.innerHTML="",4200)}
+
+/* ---------- navigation ---------- */
+const VIEWS=["home","bible","book","read","stories","story","heroes","hero","explore","maps","map","treasures","treasure","me"];
+const TABS=[["home","tabHome"],["bible","tabBible"],["stories","tabStories"],["explore","tabExplore"],["me","tabMe"]];
+const TABICO={home:()=>svg(40,40,`<path d="M6,20 L20,8 L34,20 V34 H6Z" fill="#ffcd38" stroke="${L}" stroke-width="3" stroke-linejoin="round"/><rect x="16" y="22" width="8" height="12" fill="#ff5b5b" stroke="${L}" stroke-width="2.5"/>`),
+ bible:()=>svg(40,40,`<path d="M6,9 Q13,6 20,10 Q27,6 34,9 V32 Q27,29 20,33 Q13,29 6,32Z" fill="#7cc8ff" stroke="${L}" stroke-width="3" stroke-linejoin="round"/><path d="M20,10 V33" stroke="${L}" stroke-width="2.5"/>`),
+ stories:()=>svg(40,40,`<rect x="5" y="8" width="30" height="24" rx="5" fill="#ff9a3d" stroke="${L}" stroke-width="3"/><path d="M5,20 H35 M20,8 V32" stroke="${L}" stroke-width="2.5"/>`),
+ explore:()=>svg(40,40,`<circle cx="20" cy="20" r="15" fill="#7cc8ff" stroke="${L}" stroke-width="3"/><path d="M20,8 L24,20 L20,32 L16,20Z" fill="#ff5b5b" stroke="${L}" stroke-width="2"/><circle cx="20" cy="20" r="2.5" fill="#fff"/>`),
+ me:()=>svg(40,40,`<path d="M13,4 L20,14 L27,4" stroke="#2f9ff0" stroke-width="5" fill="none"/>`+star(20,24,13))};
+let VIEW="home",ARG=null;const TABOF={book:"bible",read:"bible",story:"stories",heroes:"explore",hero:"explore",maps:"explore",map:"explore",treasures:"explore",treasure:"explore"};
+function show(v){hush();if(SHEET_OPEN())$("sheet").hidden=true;$("confetti").innerHTML="";VIEWS.forEach(k=>$("v-"+k).hidden=k!=v);VIEW=v;
+ const tab=TABOF[v]||v;
+ document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.v==tab?"page":"false"));scrollTo(0,0)}
+function go(h){if(SHEET_OPEN()){closeSheet(true)}if(location.hash!="#"+h)location.hash=h;else route()}
+/* Back button: every screen is a history entry (#name), and pop-up sheets add one too, so Back closes them first */
+const SHEET_OPEN=()=>!$("sheet").hidden;
+function openSheetH(){$("sheet").hidden=false;try{if(!(history.state&&history.state.kSheet))history.pushState({kSheet:1},"",location.href)}catch(e){}}
+function closeSheet(silent){$("sheet").hidden=true;hush();if(!silent&&history.state&&history.state.kSheet){try{history.back()}catch(e){}}}
+addEventListener("popstate",()=>{if(SHEET_OPEN()){$("sheet").hidden=true;hush()}});
+function route(){const h=location.hash.slice(1)||"home",[v,a,b]=h.split("-");
+ if(v=="book"&&KB[a])openBook(a);else if(v=="read"&&KB[a])openRead(a,+b||1);else if(v=="story"){const i=ST.findIndex(s=>s.id==a);if(i<0)openStories();else if(b=="done"){if(!(VIEW=="story"&&cur&&cur.i==i))openStory(i,0)}else{const np=ST[i].panels.length,stp=b=="q"?np+1:Math.max(0,Math.min(np,+b||0));if(VIEW=="story"&&cur&&cur.i==i&&cur.step!==stp){stepTo(stp)}else openStory(i,stp)}}
+ else if(v=="hero"){const i=KH.findIndex(x=>x[0]==a);i>=0?openHero(i):openHeroes()}
+ else if(v=="map"&&a)openMap(a);else if(v=="treasure"){const i=KT.findIndex(x=>x[0]==a);i>=0?openTreasure(i):openTreasures()}
+ else if(v=="explore")openExplore();else if(v=="maps")openMaps();else if(v=="treasures")openTreasures();
+ else if(v=="bible")openBible();else if(v=="stories")openStories();else if(v=="heroes")openHeroes();else if(v=="me")openMe();else openHome()}
+
+/* ---------- chrome ---------- */
+function chrome(){document.documentElement.lang=zh()?"zh-CN":"en";
+ $("appName").textContent=u("app");$("langBtn").textContent=zh()?"English":"中文";
+ $("starN").textContent=totalStars();$("streakN").textContent=streak();
+ $("tabs").innerHTML=TABS.map(([v,k])=>`<button data-v="${v}" aria-current="${VIEW==v}">${TABICO[v]()}${u(k)}</button>`).join("");
+ $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+ const tab=TABOF[VIEW]||VIEW;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.v==tab?"page":"false"));
+}
+
+/* ---------- home ---------- */
+function openHome(){show("home");
+ $("heroT").textContent=u("hero");$("heroSay").textContent=u("say");
+ $("toMain").innerHTML=svg(24,24,`<path d="M4,6 Q9,4 12,7 Q15,4 20,6 V19 Q15,17 12,20 Q9,17 4,19Z" fill="#fff"/><path d="M12,7 V20" stroke="#4b1c46" stroke-width="2"/>`)+u("toMain");$("toMain").onclick=toMain;
+ const L0=S.last||{b:"Gen",c:1};
+ $("contCard").innerHTML=bookBadge(L0.b)+`<div><h3>${esc(u(S.last?"contT":"startT"))}</h3><p>${esc(bn(L0.b))} ${L0.c}</p><button class="btn c" id="contGo">${u("contGo")}${arrow(1)}</button></div>`;
+ $("contGo").onclick=()=>go(`read-${L0.b}-${L0.c}`);
+ const tl=[["bible","#7cc8ff",ICON.creation(),"tBible","tBibleS"],["stories","#ffcd38",ICON.noah(),"tStories","tStoriesS"],["heroes","#ff9d9d",svg(100,100,`<circle cx="50" cy="50" r="47" fill="#fff" stroke="${L}" stroke-width="3"/>`+man(50,92,.55,P.david)),"tHeroes","tHeroesS"],["maps","#9fd8ff",svg(100,100,`<circle cx="50" cy="50" r="47" fill="#6cc4f5" stroke="${L}" stroke-width="3"/><path d="M24,70 Q20,40 42,30 Q60,22 70,40 Q82,60 64,76 Q44,86 24,70Z" fill="#f6dfa4" stroke="${L}" stroke-width="3"/><path d="M34,62 Q48,40 64,48" stroke="#ff5b5b" stroke-width="4" fill="none" stroke-dasharray="6 4"/><circle cx="64" cy="48" r="6" fill="#ff5b5b" stroke="${L}" stroke-width="2"/>`),"xMaps","xMapsS"],["treasures","#ffe27a",svg(100,100,`<circle cx="50" cy="50" r="47" fill="#fff" stroke="${L}" stroke-width="3"/><path d="M30,50 h40 v28 h-40Z" fill="#c98b50" stroke="${L}" stroke-width="3"/><path d="M28,50 Q50,24 72,50Z" fill="#a9652f" stroke="${L}" stroke-width="3"/><rect x="45" y="48" width="10" height="12" fill="#ffd23f" stroke="${L}" stroke-width="2"/>`+star(74,30,8)),"xTre","xTreS"],["me","#8de08a",svg(100,100,`<circle cx="50" cy="50" r="47" fill="#fff" stroke="${L}" stroke-width="3"/>`+star(50,52,32)),"tMe","tMeS"]];
+ $("tiles").innerHTML=tl.map(([v,c,ic,a,b])=>`<button class="tile" data-v="${v}" style="background:${c}">${ic}<b>${u(a)}</b><span>${u(b)}</span></button>`).join("");
+ $("tiles").querySelectorAll(".tile").forEach(b=>b.onclick=()=>go(b.dataset.v));
+}
+
+/* ---------- bookshelf ---------- */
+function openBible(){show("bible");
+ $("bibleT").textContent=u("bibleT");$("bibleSay").textContent=u("bibleSay");
+ let h="",cur=null,open=false;
+ BOOKS.forEach(([c],i)=>{const sk=KB[c][0];
+  if(i==0||i==39||sk!==cur){if(open)h+=`</div>`;open=false}
+  if(i==0)h+=`<h2 style="font-size:28px;margin-top:18px">${u("ot")}</h2>`;if(i==39)h+=`<h2 style="font-size:28px;margin-top:26px">${u("nt")}</h2>`;
+  if(!open){cur=sk;open=true;h+=`<div class="shelfH"><i style="background:${KSEC[sk][2]}"></i><h3>${T(KSEC[sk])}</h3></div><div class="shelf">`}
+  const n=BI[c][2].length,r=readCount(c);
+  h+=`<button class="spine" data-b="${c}" style="background:${KSEC[sk][2]}"><b>${esc(bn(c))}</b><small>${u("chN",{n})}</small><span class="pr"><i style="width:${r/n*100}%"></i></span>${r==n?`<span class="bd">${svg(30,30,star(15,15,13))}</span>`:""}</button>`});
+ h+=`</div>`;$("shelves").innerHTML=h;
+ $("shelves").querySelectorAll(".spine").forEach(b=>b.onclick=()=>go("book-"+b.dataset.b));
+}
+
+/* ---------- book intro ---------- */
+async function openBook(c){show("book");
+ $("bookBack").innerHTML=arrow(-1)+u("shelf");$("bookBack").onclick=()=>go("bible");
+ const k=KB[c],s=sec(c),n=BI[c][2].length;
+ const ic=(col,inner)=>svg(36,36,`<circle cx="18" cy="18" r="16" fill="${col}" stroke="${L}" stroke-width="2.5"/>${inner}`);
+ const first=BI[c][2].findIndex((_,i)=>!chRead(c,i+1))+1||1;
+ $("bookCard").innerHTML=`<div class="bhead" style="background:${s[2]}">${bookBadge(c).replace("<svg ",'<svg class="bbadge" ')}<div><span class="tag">${T(s)}</span><h2>${esc(bn(c))}</h2></div></div><div class="bbody"><div class="facts">
+ <div class="fact">${ic("#ffcd38",`<path d="M11,24 L24,11 L27,14 L14,27 L10,28Z" fill="#fff" stroke="${L}" stroke-width="2"/>`)}<div><b>${u("who")}</b><p>${esc(zh()?k[2]:k[1])}</p></div></div>
+ <div class="fact">${ic("#7cc8ff",`<path d="M9,12 Q14,10 18,13 Q22,10 27,12 V26 Q22,24 18,27 Q14,24 9,26Z" fill="#fff" stroke="${L}" stroke-width="2"/>`)}<div><b>${u("about")}</b><p>${esc(zh()?k[4]:k[3])}</p></div></div>
+ <div class="fact">${ic("#ff9d9d",star(18,18,10,"#fff"))}<div><b>${u("fun")}</b><p>${esc(zh()?k[6]:k[5])}</p></div></div>
+ <div class="fact">${ic("#8de08a",`<path d="M12,14 H24 M12,19 H24 M12,24 H20" stroke="${L}" stroke-width="2.5"/>`)}<div><b>${u("key")}: ${esc(bn(c))} ${k[7]}</b><p id="keyV">…</p></div></div>
+ </div>
+ <div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn c" id="readGo">${u("readBook",{c:first})}${arrow(1)}</button></div>
+ <h3 style="font-size:24px;margin-top:18px">${u("chapters")}</h3><p style="margin:2px 0 0;font-weight:700;color:var(--mute)">${u("tapCh")}</p>
+ <div class="chs">${BI[c][2].map((_,i)=>`<button class="${chRead(c,i+1)?"rd":""}" data-c="${i+1}">${i+1}</button>`).join("")}</div></div>`;
+ $("readGo").onclick=()=>go(`read-${c}-${first}`);
+ $("bookCard").querySelectorAll(".chs button").forEach(b=>b.onclick=()=>go(`read-${c}-${b.dataset.c}`));
+ try{const d=await loadBook(c),[cc,vv]=k[7].split(":").map(Number);$("keyV").textContent=d[cc-1][vv-1]}catch(e){$("keyV").textContent=""}
+}
+
+/* ---------- reader ---------- */
+let RD=null;
+async function openRead(c,n){show("read");n=Math.max(1,Math.min(n,BI[c][2].length));RD={c,n};
+ S.last={b:c,c:n};save();
+ $("readBack").innerHTML=arrow(-1);$("readBack").onclick=()=>go("book-"+c);
+ $("readT").textContent=`${bn(c)} ${n}`;
+ $("readAll").innerHTML=spkIco()+`<span>${u("read")}</span>`;$("readAll").className="btn b spk";$("readAll").setAttribute("aria-pressed","false");
+ document.documentElement.style.setProperty("--rf",S.font+"px");
+ $("verses").innerHTML=`<p class="loading">${u("loading")}</p>`;$("doneBox").innerHTML="";
+ $("prevCh").innerHTML=arrow(-1)+u("prevCh");$("nextCh").innerHTML=u("nextCh")+arrow(1);
+ const bi=BOOKS.findIndex(b=>b[0]==c);
+ const prev=n>1?[c,n-1]:bi>0?[BOOKS[bi-1][0],BOOKS[bi-1][2].length]:null,next=n<BI[c][2].length?[c,n+1]:bi<65?[BOOKS[bi+1][0],1]:null;
+ $("prevCh").style.visibility=prev?"visible":"hidden";$("nextCh").style.visibility=next?"visible":"hidden";
+ if(prev)$("prevCh").onclick=()=>go(`read-${prev[0]}-${prev[1]}`);if(next)$("nextCh").onclick=()=>go(`read-${next[0]}-${next[1]}`);
+ let d,hd={};try{d=await loadBook(c);if(!zh())hd=((await loadHead())[c]||{})[n]||{}}catch(e){$("verses").innerHTML=`<p class="loading">${u("loadFail")}</p>`;return}
+ if(!RD||RD.c!==c||RD.n!==n)return;
+ const used=new Set(),ch=d[n-1]||[];
+ $("verses").innerHTML=ch.map((t,i)=>(hd[i+1]?`<h3 class="hd">${esc(hd[i+1])}</h3>`:"")+`<p data-i="${i}"><sup>${i+1}</sup>${markWords(t,used)}</p>`).join("");
+ $("verses").querySelectorAll(".wd").forEach(b=>b.onclick=()=>showWord(+b.dataset.w));
+ const items=[...$("verses").querySelectorAll("p")].map((p,i)=>({t:ch[i],el:p}));
+ $("readAll").onclick=e=>speakItems([{t:`${bn(c)} ${zh()?"第"+n+"章":"chapter "+n}.`}].concat(items),e.currentTarget);
+ const isDone=chRead(c,n);
+ $("doneBox").innerHTML=`<button class="btn ${isDone?"g":"c"}" id="doneBtn">${isDone?svg(24,24,`<path d="M4,13 L10,19 L20,5" stroke="${L}" stroke-width="4" fill="none" stroke-linecap="round"/>`)+u("wellDone"):u("finished")}</button>`;
+ $("doneBtn").onclick=()=>{if(chRead(c,n)){next&&go(`read-${next[0]}-${next[1]}`);return}
+  S.read[c+"."+n]=1;const t=today();if(!S.days.includes(t))S.days.push(t);if(S.days.length>400)S.days=S.days.slice(-400);save();chrome();ding();
+  if(bookDone(c)){fanfare();confetti();toast(u("badge",{b:bn(c)}))}else toast(u("wellDone"));
+  $("doneBtn").className="btn g";$("doneBtn").innerHTML=svg(24,24,`<path d="M4,13 L10,19 L20,5" stroke="${L}" stroke-width="4" fill="none" stroke-linecap="round"/>`)+(next?u("nextCh"):u("wellDone"))};
+}
+$("fUp").onclick=()=>{S.font=Math.min(30,S.font+2);save();document.documentElement.style.setProperty("--rf",S.font+"px")};
+$("fDn").onclick=()=>{S.font=Math.max(16,S.font-2);save();document.documentElement.style.setProperty("--rf",S.font+"px")};
+
+/* ---------- comic stories ---------- */
+let cur=null;
+function openStories(){show("stories");
+ $("trailT").textContent=u("trail");$("trailSub").textContent=u("trailSub");
+ const X=[24,62,78,42,20,56,80,46,22,58,78,40],H=150,tr=$("trail");tr.style.height=(ST.length*H+30)+"px";
+ let d=`M${X[0]},${H/2}`;for(let i=1;i<ST.length;i++){const y0=(i-1)*H+H/2,y1=i*H+H/2;d+=` C${X[i-1]},${y0+H/2} ${X[i]},${y1-H/2} ${X[i]},${y1}`}
+ tr.innerHTML=`<svg class="path" viewBox="0 0 100 ${ST.length*H+30}" preserveAspectRatio="none"><path d="${d}" stroke="#fff6c2" stroke-width="16" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="${d}" stroke="#e0b55c" stroke-width="4" fill="none" stroke-dasharray="4 10" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>`+
+ ST.map((s,i)=>{const dn=s.id in S.done;return `<button class="stop${dn?" done":""}" data-i="${i}" style="left:${X[i]}%;top:${i*H+H/2}px"><span class="disc">${ICON[s.id]()}<span class="num">${i+1}</span>${dn?`<span class="tick">${[0,1,2].map(k=>starIcon(k<S.done[s.id])).join("")}</span>`:""}</span><span class="nm">${T(s.t)}</span></button>`}).join("");
+ tr.querySelectorAll(".stop").forEach(b=>b.onclick=()=>go("story-"+ST[+b.dataset.i].id));
+}
+function openStory(i,step=0){show("story");cur={i,step,qi:0,score:0,answered:false};if(step==ST[i].panels.length+1)cur.qi=0;$("storyBack").innerHTML=arrow(-1)+u("trailBtn");$("storyBack").onclick=()=>go("stories");renderStory(true)}
+function renderStory(anim){
+ const s=ST[cur.i],np=s.panels.length,total=np+3;
+ $("stT").textContent=T(s.t);
+ $("dots").innerHTML=[...Array(total)].map((_,k)=>`<i class="${k==cur.step?"on":k<cur.step?"past":""}"></i>`).join("");
+ const st=$("stage"),rd=canSpeak?`<button class="btn b spk" id="rd" aria-pressed="false">${spkIco()}<span>${u("read")}</span></button>`:"";
+ if(cur.step<np){const pn=s.panels[cur.step],sy=pn.say;
+  st.innerHTML=`<div class="card"><div class="scene${anim?" anim":""}" id="scene">${svg(400,300,BG[pn.bg]()+pn.art())}${sy?`<div class="bub ${sy[4]||""}" style="left:${sy[0]}%;top:${sy[1]}%">${zh()?sy[3]:sy[2]}</div>`:""}</div><p class="cap">${T(pn.c)}</p><div class="ctl">${cur.step?`<button class="btn w" id="pv">${arrow(-1)}${u("prev")}</button>`:""}${rd}<button class="btn nx" id="nx">${u("next")}${arrow(1)}</button></div></div>`+(cur.step==0?`<div class="pipTip">${pip()}<p>${u("tapNext")}</p></div>`:"");
+  const txt=(sy?(zh()?sy[3]:sy[2])+" ":"")+T(pn.c);if($("rd"))$("rd").onclick=e=>speakItems([{t:txt}],e.currentTarget);
+  $("nx").onclick=()=>step(1);if($("pv"))$("pv").onclick=()=>step(-1);swipe($("scene"));
+ }else if(cur.step==np){const v=V[s.id],[b,c,a,z]=v.p;
+  st.innerHTML=`<div class="card bible"><h3>${u("bible")}</h3><p class="ref">${esc(bn(b))} ${c}:${a}–${z} · ${zh()?"和合本":"BSB"}</p>${(zh()?v.pz:v.pe).map((t,k)=>`<p class="vv"><sup>${a+k}</sup>${esc(t)}</p>`).join("")}<div class="mem"><b>${u("mem")}: ${esc(bn(v.k[0]))} ${v.k[1]}:${v.k[2]}</b><q>${esc(zh()?v.kz:v.ke)}</q></div><button class="btn w" id="whole" style="margin-top:12px">${u("wholeCh")}</button><div class="ctl" style="padding:14px 0 0"><button class="btn w" id="pv">${arrow(-1)}${u("prev")}</button>${rd}<button class="btn c nx" id="nx">${u("quizGo")}${arrow(1)}</button></div></div>`;
+  if($("rd"))$("rd").onclick=e=>speakItems([{t:zh()?v.kz:v.ke}],e.currentTarget);$("whole").onclick=()=>go(`read-${b}-${c}`);
+  $("nx").onclick=()=>step(1);$("pv").onclick=()=>step(-1);
+ }else if(cur.step==np+1)renderQuiz();else renderReward();
+}
+function step(dx){hush();const s=ST[cur.i],np=s.panels.length,n=cur.step+dx;if(n<0||n>=np+3)return;if(n==np+2&&!cur.answered)return;
+ if(n==np+2){history.replaceState(null,"","#story-"+s.id+"-done");stepTo(n);return}
+ go(`story-${s.id}${n?"-"+(n==np+1?"q":n):""}`)}
+function stepTo(n){const s=ST[cur.i];cur.step=n;if(n==s.panels.length+1){cur.qi=0;cur.score=0;cur.answered=false}renderStory(true);scrollTo({top:0,behavior:"smooth"})}
+function swipe(el){let x0=null;el.addEventListener("pointerdown",e=>x0=e.clientX);el.addEventListener("pointerup",e=>{if(x0==null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50)step(d<0?1:-1)})}
+function renderQuiz(){const s=ST[cur.i],q=s.quiz[cur.qi];if(!q.order)q.order=[0,1,2].sort(()=>Math.random()-.5);
+ $("stage").innerHTML=`<div class="card quiz"><div class="qn">${u("q",{i:cur.qi+1})}</div><div class="pipTip" style="margin:4px 0 12px">${pip("wow")}<h3>${zh()?q[1]:q[0]}</h3></div><div class="ans">${q.order.map(k=>`<button data-k="${k}">${T(q[2][k])}</button>`).join("")}</div><div class="fb" id="fb" aria-live="polite"></div><div class="ctl" style="padding:6px 0 0"><span class="grow"></span><button class="btn c" id="nq" hidden></button></div></div>`;
+ document.querySelectorAll(".ans button").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k==q[3];
+  document.querySelectorAll(".ans button").forEach(x=>{x.disabled=true;if(+x.dataset.k==q[3])x.classList.add("ok")});
+  if(ok){cur.score++;ding();$("fb").textContent=u("yes")}else{b.classList.add("no");boop();$("fb").textContent=u("no")+T(q[2][q[3]])}
+  const last=cur.qi==2,nq=$("nq");nq.hidden=false;nq.innerHTML=(last?u("finish"):u("nextQ"))+arrow(1);
+  nq.onclick=()=>{if(last){cur.answered=true;step(1)}else{delete q.order;cur.qi++;renderQuiz()}};nq.focus()});
+}
+function renderReward(){const s=ST[cur.i],sc=Math.max(cur.score,1);S.done[s.id]=Math.max(S.done[s.id]||0,sc);const t=today();if(!S.days.includes(t))S.days.push(t);save();chrome();
+ const nx=ST[(cur.i+1)%ST.length];
+ $("stage").innerHTML=`<div class="card reward"><h3>${u("won")}</h3><div class="stk">${ICON[s.id]()}</div><div class="stars">${[0,1,2].map(k=>starIcon(k<cur.score)).join("")}</div><div class="pipTip" style="text-align:start">${pip()}<p><b>${u("pipSays")}:</b> ${T(s.lesson)}</p></div><div class="pray"><b>${u("pray")}</b><p style="margin:4px 0 8px">${T(s.prayer)}</p>${canSpeak?`<button class="btn b spk" id="rd" aria-pressed="false">${spkIco()}<span>${u("read")}</span></button>`:""}</div><div class="row"><button class="btn c" id="ns">${u("nextStory")}${arrow(1)}</button><button class="btn" id="tb">${u("toMe")}</button><button class="btn w" id="th">${u("trailBtn")}</button></div></div>`;
+ if($("rd"))$("rd").onclick=e=>speakItems([{t:T(s.prayer)}],e.currentTarget);
+ $("ns").onclick=()=>go("story-"+nx.id);$("tb").onclick=()=>go("me");$("th").onclick=()=>go("stories");fanfare();confetti();
+}
+
+/* ---------- heroes ---------- */
+const HPROP={ark:()=>ark(330,250,.45),sheep:()=>sheep(330,286,.8)+sheep(70,290,.7,{flip:1}),lion:()=>lion(320,288,.7,{sleep:1})};
+const heroArt=h=>BG[h[4]]()+(HPROP[h[11]]?HPROP[h[11]]():"")+man(200,292,1.55,Object.assign({face:"happy"},h[3]));
+function openHeroes(){show("heroes");$("heroesBack")&&($("heroesBack").innerHTML=arrow(-1)+u("explore"),$("heroesBack").onclick=()=>go("explore"));$("heroesT").textContent=u("heroesT");$("heroesSay").textContent=u("heroesSay");
+ $("hgrid").innerHTML=KH.map((h,i)=>`<button class="hcard${i==0?" first":""}" data-i="${i}">${i==0?svg(400,175,`<g transform="translate(0 -70)">${heroArt(h)}</g>`):svg(400,300,heroArt(h))}<b>${esc(zh()?h[2]:h[1])}</b></button>`).join("");
+ $("hgrid").querySelectorAll(".hcard").forEach(b=>b.onclick=()=>go("hero-"+KH[+b.dataset.i][0]));
+}
+function openHero(i){show("hero");const h=KH[i],x=KHX[h[0]]||{};$("heroBack").innerHTML=arrow(-1)+u("heroesT");$("heroBack").onclick=()=>go("heroes");
+ const Z=a=>a?(zh()?a[1]:a[0]):"",nm=zh()?h[2]:h[1];
+ const refLabel=r=>{const [b,c]=r.split(" ");return `${bn(b)} ${c}`};
+ const sec=(t,body)=>`<h3 class="h3s">${t}</h3>${body}`;
+ $("heroCard").innerHTML=svg(400,300,heroArt(h),"port")+`<div class="in"><h2>${esc(nm)}</h2>
+ <div class="fact" style="margin-top:12px">${svg(36,36,star(18,18,15))}<div><b>${u("famous")}</b><p>${esc(zh()?h[8]:h[7])}</p></div></div>
+ <div class="meta"><div><b>${u("wherewhen")}</b>${esc(Z(x.w))}</div><div><b>${u("family")}</b>${esc(Z(x.f))}</div></div>
+ <div class="row" style="justify-content:flex-start">${canSpeak?`<button class="btn b spk" id="hrd" aria-pressed="false">${spkIco()}<span>${u("read")}</span></button>`:""}${x.map?`<button class="btn" id="hmap">${TABICO.explore()}${u("seeMap")}</button>`:""}</div>
+ ${sec(u("heroStory"),`<div class="story">${(x.s||[]).map(p=>`<p>${esc(Z(p))}</p>`).join("")}</div>`)}
+ ${sec(u("moments"),`<div class="moments">${(x.m||[]).map(m=>`<button data-r="${esc(m[0])}"><b>${esc(refLabel(m[0]))}</b><span>${esc(zh()?m[2]:m[1])}</span></button>`).join("")}</div>`)}
+ <div class="fact" style="margin-top:16px">${svg(36,36,`<circle cx="18" cy="18" r="15" fill="#ffcd38" stroke="${L}" stroke-width="2.5"/><path d="M18,10 V20 M18,25 V27" stroke="${L}" stroke-width="3.5" stroke-linecap="round"/>`)}<div><b>${u("didyou")}</b><p>${esc(Z(x.d))}</p></div></div>
+ <div class="fact" style="margin-top:10px">${svg(36,36,`<path d="M18,31 C4,22 8,8 18,14 C28,8 32,22 18,31Z" fill="#ff5b5b" stroke="${L}" stroke-width="2.5"/>`)}<div><b>${u("belike")}</b><p>${esc(zh()?h[10]:h[9])}</p></div></div>
+ </div>`;
+ $("heroCard").querySelectorAll(".moments button").forEach(b=>b.onclick=()=>{const [bk,c]=b.dataset.r.split(" ");go(`read-${bk}-${c}`)});
+ if($("hmap"))$("hmap").onclick=()=>go("map-"+x.map);
+ if($("hrd"))$("hrd").onclick=e=>speakItems([{t:nm+"。"},{t:zh()?h[8]:h[7]}].concat((x.s||[]).map(p=>({t:Z(p)}))).concat([{t:u("didyou")+" "+Z(x.d)}]),e.currentTarget);
+}
+
+/* ---------- explore ---------- */
+async function openExplore(){show("explore");await loadMaps();if(VIEW!="explore")return;$("exT").textContent=u("exT");$("exSay").textContent=u("exSay");
+ const sample=MAPS.find(m=>m.id=="exodus");
+ const t=[["heroes","#ff9d9d",svg(400,225,`<g transform="translate(0 -40)">${heroArt(KH[20])}</g>`),"heroesT","xHeroes"],["maps","#7cc8ff",sample?mapSvg(sample,{mini:1}):svg(400,225,""),"xMaps","xMapsS"],["treasures","#ffcd38",svg(400,225,`<g transform="translate(0 -40)">${TDRAW.gate()}</g>`),"xTre","xTreS"]];
+ $("xgrid").innerHTML=t.map(([v,c,art,a,b])=>`<button class="xt" data-v="${v}" style="background:${c}">${art}<div><b>${u(a)}</b><span>${u(b)}</span></div></button>`).join("");
+ $("xgrid").querySelectorAll(".xt").forEach(b=>b.onclick=()=>go(b.dataset.v));
+}
+
+/* ---------- maps ---------- */
+let MAPS=[],MV=null;
+const mapName=p=>zh()?((KMAP.PL[p.id]||[])[0]||p.n):p.n;
+const lbT=t=>zh()?(KMAP.LB[t]||t):t;
+function mapSvg(m,o={}){const vb=o.vb||[0,0,m.w,m.h],k=o.k||(vb[2]/400);
+ const routes=(m.routes||[]).map((r,i)=>`<path d="${r.d}" fill="none" stroke="#fff" stroke-width="${k*9}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path class="${o.mini?"":"rt"}" data-ri="${i}" d="${r.d}" fill="none" stroke="${r.c}" stroke-width="${k*5}" stroke-dasharray="${k*12} ${k*8}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+ const labels=o.mini?"":(m.labels||[]).map(l=>{const sea=l.s<0,fs=Math.abs(l.s)*(sea?16:20)*Math.max(1,k*.9);return `<text x="${l.x}" y="${l.y}" text-anchor="middle" font-family="Baloo 2,PingFang SC,sans-serif" font-weight="800" font-size="${fs}" fill="${sea?"#ffffff":"#9a7440"}" ${sea?'font-style="italic"':`letter-spacing="${zh()?0:2}"`} opacity=".9" pointer-events="none">${esc(lbT(l.t))}</text>`}).join("");
+ const pins=o.mini?(m.places||[]).filter(p=>p.lv==1).map(p=>`<circle cx="${p.x}" cy="${p.y}" r="${k*6}" fill="#ff5b5b" stroke="${L}" stroke-width="${k*1.5}"/>`).join(""):(m.places||[]).filter(p=>p.lv<=(o.zoom>1.6?3:2)).map(p=>{const r=k*(p.lv==1?13:10),dx=p.a=="l"?-1:p.a=="r"?1:0,dy=p.a=="t"?-1:p.a=="b"?1:0,tx=p.x+(dx?dx*(r+k*6):0),ty=p.y+(dy?dy*(r+k*14):0)+(dx?k*5:0),fs=k*(p.lv==1?16:13);
+  return `<g class="pin" data-p="${p.id}"><circle cx="${p.x}" cy="${p.y}" r="${r*2.2}" fill="transparent"/><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="#fff" stroke="${L}" stroke-width="${k*3}"/><circle cx="${p.x}" cy="${p.y}" r="${r*.5}" fill="${p.lv==1?"#ff5b5b":"#2f9ff0"}"/><text x="${tx}" y="${dx?ty:ty+(dy>0?k*2:0)}" text-anchor="${dx<0?"end":dx>0?"start":"middle"}" font-family="Baloo 2,PingFang SC,sans-serif" font-weight="800" font-size="${fs}" fill="${L}" stroke="#fff" stroke-width="${k*4}" paint-order="stroke" pointer-events="none">${esc(mapName(p))}</text></g>`}).join("");
+ return `<svg viewBox="${vb.join(" ")}" preserveAspectRatio="xMidYMid meet" aria-hidden="${o.mini?"true":"false"}"><defs><pattern id="wv" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0,15 Q15,5 30,15 T60,15" stroke="#ffffff55" stroke-width="3" fill="none"/></pattern></defs><rect x="-3000" y="-3000" width="7000" height="7000" fill="#6cc4f5"/><rect x="-3000" y="-3000" width="7000" height="7000" fill="url(#wv)"/><path d="${m.land}" fill="#f6dfa4" stroke="${L}" stroke-width="${k*2.5}" stroke-linejoin="round"/>${(m.lakes||[]).map(d=>`<path d="${d}" fill="#6cc4f5" stroke="${L}" stroke-width="${k*2}"/>`).join("")}${(m.rivers||[]).map(d=>`<path d="${d}" fill="none" stroke="#3d9be0" stroke-width="${k*4}" stroke-linecap="round"/>`).join("")}${m.border?`<path d="${m.border}" fill="none" stroke="#9a5a8a" stroke-width="${k*3}" stroke-dasharray="${k*10} ${k*6}"/>`:""}${labels}${routes}${pins}<g id="walker"></g></svg>`}
+async function loadMaps(){if(MAPS.length)return MAPS;try{MAPS=await (await fetch("data/maps.json")).json()}catch(e){MAPS=[]}return MAPS}
+async function openMaps(){show("maps");$("mapsBack").innerHTML=arrow(-1)+u("explore");$("mapsBack").onclick=()=>go("explore");$("mapsT").textContent=u("mapsT");
+ await loadMaps();if(VIEW!="maps")return;
+ $("mlist").innerHTML=MAPS.map(m=>{const t=KMAP.M[m.id]||[m.t,m.t];return `<button class="mcard" data-m="${m.id}">${mapSvg(m,{mini:1})}<b>${esc(zh()?t[1]:t[0])}</b><small>${esc(m.s)}</small></button>`}).join("");
+ $("mlist").querySelectorAll(".mcard").forEach(b=>b.onclick=()=>go("map-"+b.dataset.m));
+}
+async function openMap(id){show("map");$("mapBack").innerHTML=arrow(-1)+u("mapsT");$("mapBack").onclick=()=>go("maps");
+ await loadMaps();if(VIEW!="map")return;const m=MAPS.find(x=>x.id==id);if(!m){go("maps");return}
+ const t=KMAP.M[id]||[m.t,m.t,"","",[]];$("mapT").textContent=zh()?t[1]:t[0];$("mapSay").textContent=zh()?t[3]:t[2];
+ MV={m,vb:[0,0,m.w,m.h],steps:t[4]||[],anim:0};
+ const has=(m.routes||[]).length>0;
+ $("playJ").innerHTML=svg(24,24,`<path d="M7,4 L20,12 L7,20Z" fill="#fff" stroke="${L}" stroke-width="2"/>`)+u("play");$("playJ").hidden=!has;$("playJ").onclick=()=>playJourney(0,true);
+ $("mapRead").innerHTML=spkIco()+`<span>${u("read")}</span>`;$("mapRead").hidden=!canSpeak;$("mapRead").onclick=e=>speakItems([{t:$("mapT").textContent+"。"},{t:$("mapSay").textContent}].concat(MV.steps.map(s=>({t:zh()?s[1]:s[0]}))),e.currentTarget);
+ $("rchips").innerHTML=(m.routes||[]).map((r,i)=>`<button data-i="${i}"><i style="background:${r.c}"></i>${esc(zh()?"第"+(i+1)+"段旅程":(i+1)+". "+r.n)}</button>`).join("");
+ $("rchips").querySelectorAll("button").forEach(b=>b.onclick=()=>playJourney(+b.dataset.i,false));
+ cap(pip(),has?u("tapPin"):u("noRoute"));drawMap();
+}
+function cap(ic,t){$("mcap").innerHTML=ic+`<span>${esc(t)}</span>`}
+function drawMap(){if(!MV)return;const box=$("mapBox"),w=box.clientWidth||360,vb=MV.vb,k=vb[2]/w*(400/400);
+ const zoom=MV.m.w/vb[2];box.innerHTML=mapSvg(MV.m,{vb,k:Math.max(k,vb[2]/700),zoom});
+ const sv=box.querySelector("svg");
+ sv.querySelectorAll(".pin").forEach(g=>g.onclick=e=>{e.stopPropagation();showPlace(g.dataset.p)});
+ let drag=null;
+ sv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,vb:MV.vb.slice(),moved:false};sv.setPointerCapture(e.pointerId)};
+ sv.onpointermove=e=>{if(!drag)return;const s=MV.vb[2]/sv.clientWidth,dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;if(drag.moved){MV.vb=[drag.vb[0]-dx*s,drag.vb[1]-dy*s,drag.vb[2],drag.vb[3]];sv.setAttribute("viewBox",MV.vb.join(" "))}};
+ sv.onpointerup=e=>{if(drag&&drag.moved)drawMap();else if(drag){const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&el.closest&&el.closest(".pin");if(g)showPlace(g.dataset.p)}drag=null};
+}
+function zoomBy(f){if(!MV)return;const [x,y,w,hh]=MV.vb,nw=Math.min(MV.m.w*1.2,Math.max(MV.m.w/6,w*f)),nh=hh*nw/w;MV.vb=[x+(w-nw)/2,y+(hh-nh)/2,nw,nh];drawMap()}
+$("zIn").onclick=()=>zoomBy(.6);$("zOut").onclick=()=>zoomBy(1/.6);$("zR").onclick=()=>{if(MV){MV.vb=[0,0,MV.m.w,MV.m.h];drawMap()}};
+function showPlace(id){const p=MV.m.places.find(x=>x.id==id);if(!p)return;const k=KMAP.PL[id]||[p.n,p.d,p.d];
+ const refs=(p.r||"").split("|").filter(Boolean).map(r=>{const [b,c]=r.split(".");return [b,+c]}).filter(([b])=>KB[b]);
+ const seen=new Set(),uniq=refs.filter(([b,c])=>{const s=b+c;if(seen.has(s))return false;seen.add(s);return true}).slice(0,4);
+ $("shPip").innerHTML=pip("wow");$("shT").textContent=mapName(p);$("shP").innerHTML=esc(zh()?k[2]:k[1])+(uniq.length?`<span style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${uniq.map(([b,c])=>`<button class="btn w" data-go="read-${b}-${c}" style="min-height:40px;padding:4px 12px">${esc(bn(b))} ${c}</button>`).join("")}</span>`:"");
+ openSheetH();$("shSay").innerHTML=spkIco()+`<span>${u("sayIt")}</span>`;$("shX").textContent=u("gotIt");
+ $("shP").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{closeSheet(true);history.replaceState(null,"","#"+b.dataset.go);route()});
+ $("shSay").onclick=e=>speakItems([{t:mapName(p)+"。"+(zh()?k[2]:k[1])}],e.currentTarget);$("shX").onclick=()=>closeSheet()}
+function playJourney(i,all){if(!MV)return;const sv=$("mapBox").querySelector("svg"),path=sv&&sv.querySelector(`path[data-ri="${i}"]`);if(!path)return;
+ const id=++MV.anim,len=path.getTotalLength(),dur=Math.max(2500,Math.min(6000,len*6)),t0=performance.now(),w=sv.querySelector("#walker"),k=MV.vb[2]/(sv.clientWidth||360);
+ const st=MV.steps[i],txt=st?(zh()?st[1]:st[0]):MV.m.routes[i].n;cap(pip(),`${i+1}. ${txt}`);
+ if(canSpeak&&$("mapRead"))speakItems([{t:txt}],null);
+ const pipG=`<g transform="scale(${k*.35}) translate(-100 -170)">${pip().replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")}</g>`;
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const fr=now=>{if(id!==MV.anim||VIEW!="map")return;const f=reduce?1:Math.min(1,(now-t0)/dur),pt=path.getPointAtLength(f*len);w.innerHTML=`<g transform="translate(${pt.x} ${pt.y})">${pipG}</g>`;
+  if(f<1)requestAnimationFrame(fr);else if(all&&i+1<MV.m.routes.length)setTimeout(()=>{if(id===MV.anim)playJourney(i+1,true)},900)};
+ requestAnimationFrame(fr);
+}
+addEventListener("resize",()=>{if(VIEW=="map")drawMap()});
+
+/* ---------- treasure hunt ---------- */
+function openTreasures(){show("treasures");$("trBack").innerHTML=arrow(-1)+u("explore");$("trBack").onclick=()=>go("explore");$("trT").textContent=u("trT");$("trSay").textContent=u("trSay");
+ $("tgrid").innerHTML=KT.map((t,i)=>`<button class="tcard" data-i="${i}">${svg(400,300,TDRAW[t[3]](t[0]))}<b>${esc(zh()?t[2]:t[1])}</b></button>`).join("");
+ $("tgrid").querySelectorAll(".tcard").forEach(b=>b.onclick=()=>go("treasure-"+KT[+b.dataset.i][0]));
+}
+function openTreasure(i){show("treasure");const t=KT[i],Z=a=>zh()?a[1]:a[0];$("tBack").innerHTML=arrow(-1)+u("trT");$("tBack").onclick=()=>go("treasures");
+ const [b,c]=t[9].split(" ");
+ $("tCard").innerHTML=svg(400,300,TDRAW[t[3]](t[0]),"port")+`<div class="in"><h2>${esc(zh()?t[2]:t[1])}</h2>
+ <div class="meta"><div><b>${u("when")}</b>${esc(Z(t[4]))}</div><div><b>${u("found")}</b>${esc(Z(t[5]))}</div><div><b>${u("now")}</b>${esc(Z(t[6]))}</div></div>
+ <h3 class="h3s">${u("story")}</h3><div class="story"><p>${esc(Z(t[7]))}</p></div>
+ <div class="fact">${svg(36,36,star(18,18,15))}<div><b>${u("why")}</b><p>${esc(Z(t[8]))}</p></div></div>
+ <div class="row" style="justify-content:flex-start;margin-top:14px">${canSpeak?`<button class="btn b spk" id="trd" aria-pressed="false">${spkIco()}<span>${u("read")}</span></button>`:""}<button class="btn c" id="tgo">${esc(u("readCh"))}: ${esc(bn(b))} ${c}${arrow(1)}</button></div></div>`;
+ if($("trd"))$("trd").onclick=e=>speakItems([{t:(zh()?t[2]:t[1])+"。"},{t:Z(t[7])},{t:Z(t[8])}],e.currentTarget);
+ $("tgo").onclick=()=>go(`read-${b}-${c}`);
+}
+
+/* ---------- me ---------- */
+function fillVoices(){const sel=$("vSel");if(!canSpeak){sel.disabled=true;sel.innerHTML=`<option>${u("vNone")}</option>`;return}
+ const list=VOICES.filter(v=>vScore(v,S.lang)>-900).sort((a,b)=>vScore(b,S.lang)-vScore(a,S.lang));
+ sel.innerHTML=`<option value="">${u("vAuto")}${list[0]?" – "+esc(list[0].name):""}</option>`+list.map(v=>`<option value="${esc(v.voiceURI)}"${S.voice[S.lang]==v.voiceURI?" selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("");
+ sel.onchange=()=>{S.voice[S.lang]=sel.value;save()}}
+function openMe(){show("me");
+ $("meT").textContent=u("meT");const nCh=Object.keys(S.read).length,nB=BOOKS.filter(b=>bookDone(b[0])).length;
+ $("stats").innerHTML=[[streak(),"sDays"],[nCh,"sCh"],[nB,"sBooks"]].map(([n,k])=>`<div class="stat"><b>${n}</b><span>${u(k)}</span></div>`).join("");
+ $("badgesT").textContent=u("badgesT")+` (${nB}/66)`;
+ $("badges").innerHTML=BOOKS.map(([c])=>`<div class="${bookDone(c)?"":"off"}">${bookBadge(c)}<br>${esc(bn(c))}</div>`).join("");
+ $("stickersT").textContent=u("stickersT")+` (${Object.keys(S.done).length}/12)`;
+ $("stickers").innerHTML=ST.map(s=>`<div class="slot${s.id in S.done?"":" off"}">${ICON[s.id]()}<b>${T(s.t)}</b></div>`).join("");
+ $("voiceT").textContent=u("voiceT");$("vLbl").textContent=u("vLbl");$("rLbl").textContent=u("rLbl");$("vHint").textContent=u("vHint");
+ $("vTest").innerHTML=spkIco()+`<span>${u("vTest")}</span>`;$("vTest").className="btn b spk";$("vTest").onclick=e=>speakItems([{t:u("vSample")}],e.currentTarget);
+ $("rate").value=S.rate;$("rate").oninput=()=>{S.rate=+$("rate").value;save()};
+ fillVoices();
+ $("fBy").textContent=u("by");$("fDis").textContent=u("dis");$("fSrc").textContent=u("src");
+ $("resetBtn").textContent=u("reset");$("resetQ").textContent=u("resetQ");$("resetYes").textContent=u("yesClear");$("resetNo").textContent=u("no2");
+}
+$("resetBtn").onclick=()=>$("resetAsk").hidden=false;$("resetNo").onclick=()=>$("resetAsk").hidden=true;
+$("resetYes").onclick=()=>{S.done={};S.read={};S.days=[];S.last=null;save();$("resetAsk").hidden=true;chrome();openMe()};
+
+/* ---------- top buttons ---------- */
+$("starChip").onclick=()=>go("me");$("streakChip").onclick=()=>go("me");
+$("langBtn").onclick=()=>{hush();S.lang=zh()?"en":"zh";save();chrome();route()};
+function renderMode(){$("modeM").innerHTML=`<button role="menuitemradio" aria-checked="true" data-mode="kids">${pip()}<span><b>${u("mKids")}</b><small>${u("mKidsS")}</small></span></button><button role="menuitemradio" aria-checked="false" data-mode="main">${svg(40,40,`<rect x="4" y="4" width="32" height="32" rx="9" fill="#4b1c46"/><path d="M11,12 Q16,10 20,13 Q24,10 29,12 V28 Q24,26 20,29 Q16,26 11,28Z" fill="#fff"/><path d="M20,13 V29" stroke="#4b1c46" stroke-width="2"/>`)}<span><b>${u("mMain")}</b><small>${u("mMainS")}</small></span></button>`;
+ $("modeM").querySelector('[data-mode=kids]').onclick=()=>modeMenu(false);
+ $("modeM").querySelector('[data-mode=main]').onclick=toMain}
+function toMain(){hush();try{localStorage.setItem("sb.kids","0")}catch(e){}location.href="index.html#read"}
+const modeMenu=o=>{$("modeM").hidden=!o;$("modeB").setAttribute("aria-expanded",String(!!o));if(o){renderMode();$("modeM").querySelector("button").focus()}};
+$("modeB").onclick=e=>{e.stopPropagation();modeMenu($("modeM").hidden)};
+document.addEventListener("click",e=>{if(!$("modeM").hidden&&!e.target.closest(".modesw"))modeMenu(false)});
+addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("modeM").hidden){modeMenu(false);$("modeB").focus()}});
+addEventListener("hashchange",()=>modeMenu(false));
+addEventListener("keydown",e=>{if(VIEW=="story"&&cur&&cur.step<=ST[cur.i].panels.length){if(e.key=="ArrowRight")step(1);if(e.key=="ArrowLeft")step(-1)}if(e.key=="Escape"&&SHEET_OPEN())closeSheet()});
+addEventListener("hashchange",route);
+addEventListener("message",e=>{if(e.data&&e.data.sbKids=="lang"&&(e.data.lang=="zh"||e.data.lang=="en")&&e.data.lang!==S.lang){S.lang=e.data.lang;save();chrome();route()}});
+
+/* ---------- start ---------- */
+try{localStorage.setItem("sb.kids","1")}catch(e){}
+$("logoPip").innerHTML=pip();$("heroPip").innerHTML=pip();$("starIco").innerHTML=starIcon();$("fireIco").innerHTML=fire();
+
+(async()=>{
+ try{const [b,z]=await Promise.all([fetch("data/books.json").then(r=>r.json()),fetch("data/zhnames.json").then(r=>r.json()).catch(()=>[])]);BOOKS=b;b.forEach(x=>BI[x[0]]=x);z.forEach(r=>{ZHN[r[0]]=r[2];ZHA[r[0]]=r[4]})}catch(e){BOOKS=Object.keys(KB).map(c=>[c,c,[1]]);BOOKS.forEach(x=>BI[x[0]]=x)}
+ const hot=window.claude?.hot;hot?.snapshot?.(()=>({h:location.hash}));
+ const start=d=>{if(d&&d.h&&!location.hash)history.replaceState(null,"",d.h);chrome();route()};
+ hot?.ready?hot.ready(start):start(hot?.data??{});
+})();
+}
+</script>
+</body>
+</html>

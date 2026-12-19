@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Study Bible</title>
-<meta name="claude:search" content="A study Bible app with the full Berean Standard Bible in paragraphs and section headings, a book, chapter and verse picker, reading history, highlights, notes and forgiving search, with NKJV and NIV links. It adds book introductions, chapter summaries, study notes, a timeline and chart of kings and prophets, terrain and drawn maps, a Gospel harmony, archaeology, a Bible dictionary with Easton’s, and people profiles. Purple cover page, light and dark themes.">
+<meta name="claude:search" content="A study Bible app with the full Berean Standard Bible in paragraphs and section headings, a book, chapter and verse picker, reading history, highlights, notes and forgiving search, with NKJV and NIV links. It adds book introductions, chapter summaries, study notes, a timeline and chart of kings and prophets, terrain and drawn maps, a Gospel harmony, archaeology, a Bible dictionary with Easton’s, and people profiles. Purple cover page, light and dark themes. A Kids mode button opens a bright, cartoon children’s version with a lamb guide, kids’ book cards, read-aloud and comic stories.">
 <meta name="theme-color" content="#4b1c46">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
@@ -47,7 +47,8 @@ a{color:var(--lap)}
 </style>
 <header class="top">
   <div class="wrap">
-    <button class="homeb" id="homeB" aria-label="Study Bible cover page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/></svg><span>Study Bible</span></button>
+    <button class="homeb" id="homeB" aria-label="Study Bible cover page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/></svg></button>
+    <div class="modesw"><button id="modeB" aria-haspopup="menu" aria-expanded="false" aria-controls="modeM">Study Bible<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="modem" id="modeM" role="menu" hidden><button role="menuitemradio" aria-checked="true" data-mode="main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Study Bible</b><small>For grown-ups and older readers</small></span></button><button role="menuitemradio" aria-checked="false" data-mode="kids" data-kids><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="8" cy="11" r="4"/><circle cx="12" cy="8.5" r="4.5"/><circle cx="16" cy="11" r="4"/><circle cx="12" cy="14" r="5"/></g><ellipse cx="12" cy="12.5" rx="3.6" ry="4" fill="#4b1c46"/><circle cx="10.7" cy="12" r=".9" fill="#fff"/><circle cx="13.3" cy="12" r=".9" fill="#fff"/></svg><span><b>Study Bible Kids</b><small>Bright and simple, for ages 7–11</small></span></button></div></div>
     <div class="cur" id="curWrap"><button id="cur" aria-haspopup="dialog" aria-label="Choose book and chapter"><span id="curTxt">John 3</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
     <div class="cur" id="vtWrap" hidden><span class="vt" id="vt"></span></div>
     <button class="shb" data-share aria-label="Share this app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button><div class="aa" id="aa"><button id="aaB" aria-label="Text size, theme and layout" aria-haspopup="dialog"><span style="font:600 20px 'EB Garamond',serif">A</span><span style="font-size:14px">a</span></button></div>
@@ -156,13 +157,23 @@ a{color:var(--lap)}
 .shb{width:44px;height:44px;border-radius:22px;color:#fff;flex:none;display:flex;align-items:center;justify-content:center}
 .shb svg{width:21px;height:21px}
 @media (max-width:480px){.reading .homeb span{display:none}}
+.modesw{position:relative;flex:none}
+#modeB{display:flex;align-items:center;gap:5px;min-height:44px;padding:0 8px;border-radius:22px;color:#fff;font:600 15px "Source Sans 3",sans-serif;white-space:nowrap}
+#modeB:hover,#modeB[aria-expanded=true]{background:rgba(255,255,255,.14)}#modeB svg{width:11px;height:11px}
+.modem{position:absolute;left:0;top:calc(100% + 6px);z-index:60;min-width:250px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #0004;padding:6px;display:grid;gap:4px}
+.modem button{display:flex;gap:10px;align-items:center;text-align:left;min-height:52px;padding:8px 10px;border-radius:10px}
+.modem button:hover{background:var(--sand)}.modem svg{width:22px;height:22px;flex:none;color:var(--pur)}
+.modem button[data-mode=kids] svg{color:#e0a800}.modem button[aria-checked=false][data-mode=main] svg{visibility:hidden}
+.modem b{display:block;font-size:16px}.modem small{display:block;font-size:13px;color:var(--mut)}
+@media (max-width:420px){#modeB{font-size:14px;padding:0 6px}}
+.hero .go2.kidgo{background:#ffcd38;color:#23203a}
 </style>
 <div class="hero"><div class="wrap">
   <p class="kick">A companion for reading the whole Bible</p>
   <h1>Study Bible</h1>
   <p class="vs">“Your word is a lamp to my feet and a light to my path.”</p>
   <p class="vr">Psalm 119:105</p>
-  <div class="btns"><button class="go1" data-wgo="read">Open the Bible</button><button class="go2" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Share this app</button></div>
+  <div class="btns"><button class="go1" data-wgo="read">Open the Bible</button><button class="go2 kidgo" data-kids><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="8" cy="11" r="4"/><circle cx="12" cy="8.5" r="4.5"/><circle cx="16" cy="11" r="4"/><circle cx="12" cy="14" r="5"/></g><ellipse cx="12" cy="12.5" rx="3.6" ry="4" fill="#4b1c46"/><circle cx="10.7" cy="12" r=".9" fill="#fff"/><circle cx="13.3" cy="12" r=".9" fill="#fff"/></svg>Kids mode</button><button class="go2" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Share this app</button></div>
 </div></div>
 <div class="wrap wl">
   <h2>What it is for</h2>
@@ -1525,6 +1536,13 @@ async function start(d){
 const SHARE_URL='https://josephyctay-cooolguy.github.io/Study-Bible-Claude/';
 $('#v-welcome').addEventListener('click',e=>{const b=e.target.closest('[data-wgo]');if(b){LS.set('seen',1);go(b.dataset.wgo);if(b.dataset.wgo==='read')openPicker()}});
 $('#homeB').onclick=()=>go('welcome');
+/* Mode switch at top left: Study Bible or Study Bible Kids */
+const modeMenu=o=>{$('#modeM').hidden=!o;$('#modeB').setAttribute('aria-expanded',String(!!o));if(o)$('#modeM button').focus()};
+$('#modeB').onclick=e=>{e.stopPropagation();modeMenu($('#modeM').hidden)};
+$('#modeM').querySelector('[data-mode=main]').onclick=()=>modeMenu(false);
+document.addEventListener('click',e=>{if(!$('#modeM').hidden&&!e.target.closest('.modesw'))modeMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modeM').hidden){modeMenu(false);$('#modeB').focus()}});
+addEventListener('popstate',()=>modeMenu(false));addEventListener('hashchange',()=>modeMenu(false));
 function shareSheet(){
   $('#isT').textContent='Share Study Bible';
   const txt='Study Bible: read the Bible with study notes, a timeline, maps and more. '+SHARE_URL;
@@ -1538,6 +1556,10 @@ function shareSheet(){
   $('#shC').onclick=async()=>{const i=$('#shU');try{await navigator.clipboard.writeText(SHARE_URL);toast('Link copied')}catch(e){i.focus();i.select();try{document.execCommand('copy')?toast('Link copied'):toast('Press and hold the link to copy it')}catch(_){toast('Press and hold the link to copy it')}}};
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-share]'))shareSheet()});
+/* Kids mode: the children's Study Bible (kids.html) opens as its own page; the app remembers which mode was used last */
+const kidsOpen=()=>{try{localStorage.setItem('sb.kids','1')}catch(_){}location.href='kids.html'};
+document.addEventListener('click',e=>{if(e.target.closest('[data-kids]'))kidsOpen()});
+try{if(localStorage.getItem('sb.kids')=='1'||location.hash=='#kids')location.replace('kids.html')}catch(_){}
 
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 window.claude?.hot?.snapshot?.(()=>({q:$('#q').value}));
