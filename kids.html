@@ -338,6 +338,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:4px solid var(
 .set .hint{font-size:15px;color:var(--mute);font-weight:700;margin:0}
 .foot{margin-top:24px;font-size:14px;color:var(--mute);display:grid;gap:6px}
 .foot b{color:var(--ink);font-family:"Baloo 2",sans-serif;font-size:18px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{flex:1;min-width:90px;border:3px solid var(--line);border-radius:14px;background:var(--bg);font-weight:800;padding:6px 10px;display:flex;gap:6px;align-items:center;justify-content:center}.seg button[aria-pressed=true]{background:var(--sun);color:#23203a}.seg svg{width:22px;height:22px}
 .reset{background:none;border:2px solid var(--mute);border-radius:12px;padding:4px 12px;justify-self:start;font-weight:800}
 </style>
 <main id="v-me" class="view" hidden>
@@ -345,6 +346,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:4px solid var(
 <div class="stats" id="stats"></div>
 <div class="sec"><h3 id="badgesT"></h3><div class="badges" id="badges"></div></div>
 <div class="sec"><h3 id="stickersT"></h3><div class="book2" id="stickers"></div></div>
+<div class="sec"><h3 id="themeT"></h3><div class="set"><div class="seg" id="thSeg" role="group"></div><p class="hint" id="thHint"></p></div></div>
 <div class="sec"><h3 id="voiceT"></h3><div class="set">
 <label><span id="vLbl"></span><select id="vSel"></select></label>
 <label><span id="rLbl"></span><input type="range" id="rate" min="0.7" max="1.2" step="0.05"></label>
@@ -406,7 +408,7 @@ const U={app:["Study Bible Kids","儿童研读圣经"],grown:["Grown-ups","大�
  by:["Compiled by Joseph","Joseph 编"],dis:["For personal use only. Not for wide sharing or commercial purposes.","仅供个人使用，请勿广泛传播或用于商业用途。"],
  src:["Bible text: Berean Standard Bible (BSB) and Chinese Union Version (和合本, Simplified). Stories, intros and word meanings are written in simple words for children.","经文：伯里亚标准译本（BSB）及和合本（简体）。故事、书卷介绍和字词解释以简单的语言为儿童编写。"],
  reset:["Start over","重新开始"],
- tabExplore:["Explore","探索"],jvOn:["Journey voice: on","旅程朗读：开"],jvOff:["Journey voice: off","旅程朗读：关"],photo:["Photo","照片"],toMain:["Go to the grown-ups’ Study Bible","前往大人版研读本圣经"],mKids:["Study Bible Kids","儿童研读圣经"],mKidsS:["Bright and simple, for ages 7–11","活泼简单，适合七至十一岁"],mMain:["Study Bible","研读本圣经"],mMainS:["The grown-ups’ version","大人版"],exT:["Explore","探索"],exSay:["Meet Bible heroes, follow journeys on maps, and discover real treasures that people have dug up!","认识圣经人物，在地图上跟着他们旅行，还能发现人们挖出来的真实宝物！"],
+ tabExplore:["Explore","探索"],themeT:["Light or dark","浅色或深色"],thAuto:["Auto","自动"],thLight:["Light","浅色"],thDark:["Dark","深色"],thHint:["Auto follows your phone. This setting is shared with the grown-ups’ Study Bible.","“自动”会跟随手机的设置。这个设置与大人版研读本圣经共用。"],jvOn:["Journey voice: on","旅程朗读：开"],jvOff:["Journey voice: off","旅程朗读：关"],photo:["Photo","照片"],toMain:["Go to the grown-ups’ Study Bible","前往大人版研读本圣经"],mKids:["Study Bible Kids","儿童研读圣经"],mKidsS:["Bright and simple, for ages 7–11","活泼简单，适合七至十一岁"],mMain:["Study Bible","研读本圣经"],mMainS:["The grown-ups’ version","大人版"],exT:["Explore","探索"],exSay:["Meet Bible heroes, follow journeys on maps, and discover real treasures that people have dug up!","认识圣经人物，在地图上跟着他们旅行，还能发现人们挖出来的真实宝物！"],
  xHeroes:["Meet 44 people who trusted God","认识四十四位信靠神的人"],xMaps:["Bible maps","圣经地图"],xMapsS:["7 maps with journeys to follow","七张地图，跟着旅程走"],xTre:["Treasure Hunt","寻宝探险"],xTreS:["Real discoveries from Bible times","圣经时代的真实发现"],
  mapsT:["Bible maps","圣经地图"],explore:["Explore","探索"],play:["Play the journey","播放旅程"],playing:["Playing…","播放中……"],tapPin:["Tap a pin to find out what happened there.","点一点地图上的标记，看看那里发生了什么。"],
  readCh:["Read about it","去读一读"],noRoute:["This map has no journey route. Tap the places to explore!","这张地图没有旅程路线，点一点各个地方来探索吧！"],
@@ -418,6 +420,11 @@ const U={app:["Study Bible Kids","儿童研读圣经"],grown:["Grown-ups","大�
 let S={lang:"en",done:{},read:{},days:[],font:21,rate:.95,voice:{},last:null};
 try{const s=JSON.parse(localStorage.getItem("sbkids.v2")||"null");if(s&&s.read)S=Object.assign(S,s)}catch(e){}
 const save=()=>{try{localStorage.setItem("sbkids.v2",JSON.stringify(S))}catch(e){}};
+/* Light / dark / auto: shared with the main app through its own "sb.theme" setting */
+const getTheme=()=>{try{const v=JSON.parse(localStorage.getItem("sb.theme")||'"auto"');return v=="light"||v=="dark"?v:"auto"}catch(e){return "auto"}};
+function applyTheme(t,init){const r=document.documentElement;if(t=="light"||t=="dark")r.dataset.theme=t;else if(!init)delete r.dataset.theme}
+applyTheme(getTheme(),true);
+addEventListener("storage",e=>{if(e.key=="sb.theme")applyTheme(getTheme())});
 const zh=()=>S.lang=="zh";
 const T=a=>a[zh()?1:0];
 const u=(k,r={})=>T(U[k]).replace(/\{(\w)\}/g,(m,x)=>r[x]);
@@ -813,6 +820,10 @@ function openMe(){show("me");
  $("vTest").innerHTML=spkIco()+`<span>${u("vTest")}</span>`;$("vTest").className="btn b spk";$("vTest").onclick=e=>speakItems([{t:u("vSample")}],e.currentTarget);
  $("rate").value=S.rate;$("rate").oninput=()=>{S.rate=+$("rate").value;save()};
  fillVoices();
+ $("themeT").textContent=u("themeT");$("thHint").textContent=u("thHint");
+ const TI={auto:svg(24,24,`<circle cx="12" cy="12" r="8" fill="#fff" stroke="${L}" stroke-width="2"/><path d="M12,4 A8,8 0 0 1 12,20Z" fill="${L}"/>`),light:svg(24,24,`<circle cx="12" cy="12" r="5" fill="#ffcd38" stroke="${L}" stroke-width="2"/><path d="M12,2v3M12,19v3M2,12h3M19,12h3M5,5l2,2M17,17l2,2M19,5l-2,2M7,17l-2,2" stroke="${L}" stroke-width="2" stroke-linecap="round"/>`),dark:svg(24,24,`<path d="M15,3 A9,9 0 1 0 21,15 A7,7 0 0 1 15,3Z" fill="#3d4c8f" stroke="${L}" stroke-width="2"/>`)};
+ const th=getTheme();$("thSeg").innerHTML=["auto","light","dark"].map(k=>`<button data-th="${k}" aria-pressed="${th==k}">${TI[k]}${u("th"+k[0].toUpperCase()+k.slice(1))}</button>`).join("");
+ $("thSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{try{localStorage.setItem("sb.theme",JSON.stringify(b.dataset.th))}catch(e){}applyTheme(b.dataset.th);$("thSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
  $("fBy").textContent=u("by");$("fDis").textContent=u("dis");$("fSrc").textContent=u("src");
  $("resetBtn").textContent=u("reset");$("resetQ").textContent=u("resetQ");$("resetYes").textContent=u("yesClear");$("resetNo").textContent=u("no2");
 }
