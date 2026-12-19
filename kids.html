@@ -66,7 +66,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:4px solid var(
 <div class="modesw"><button class="logo" id="modeB" aria-haspopup="menu" aria-expanded="false" aria-controls="modeM"><span id="logoPip"></span><b id="appName">Study Bible Kids</b><svg class="car" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="#fff" stroke-width="2.4"/></svg></button><div class="modem" id="modeM" role="menu" hidden></div></div>
 <button class="chip" id="streakChip" aria-label="Reading streak"><span id="fireIco"></span><span id="streakN">0</span></button>
 <button class="chip" id="starChip" aria-label="Stars"><span id="starIco"></span><span id="starN">0</span></button>
-<button class="chip" id="langBtn" aria-label="Switch language">中文</button>
+<button class="chip aa" id="langBtn" aria-haspopup="dialog" aria-label="Text size, theme, language and layout"><span class="aaA">A</span><span class="aaa">a</span></button>
 </div></header>
 
 <!-- HOME -->
@@ -153,13 +153,27 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:4px solid var(
 .page h3.hd{font-size:20px;color:var(--sky);margin:16px 0 6px}
 .vs{font-size:var(--rf,21px);line-height:1.75;font-weight:600}
 .vs p{margin:0 0 4px;padding:3px 8px;border-radius:10px;transition:background .2s}
-.vs p.now{background:var(--hi);box-shadow:0 0 0 3px var(--sun)}
+.vs p.now,.vs .kv.now{background:var(--hi);box-shadow:0 0 0 3px var(--sun)}
+.vs.para p.pp{margin:0 0 .8em;padding:0}.vs.para .pp .kv{display:inline;padding:2px 3px;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .2s}
+.vs.para .pq{margin:0 0 .8em;padding-inline-start:1.2em}.vs.para .pq .kv{display:block;padding:1px 4px 1px 1.2em;text-indent:-1.2em;border-radius:8px}
 .vs sup{color:var(--coral);font-weight:800;font-size:.6em;margin-inline-end:4px;vertical-align:.5em}
 .wd{border:0;background:none;padding:0;min-height:0;font:inherit;color:inherit;border-bottom:3px dotted var(--coral);cursor:pointer}
 .done{margin-top:18px;text-align:center}
 .done .btn{font-size:20px;padding:12px 22px}
 .nav2{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
 .loading{padding:30px;text-align:center;font-weight:800;color:var(--mute)}
+.dscrim{position:fixed;inset:0;z-index:70;background:#0007;display:flex;align-items:flex-end;justify-content:center;padding:10px}
+.dscrim[hidden]{display:none}
+.dsbox{max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:12px 16px 18px;animation:up .25s}
+.dsh{display:flex;align-items:center;justify-content:space-between}.dsh h3{margin:0;font-size:24px}
+.dsbox .x{font-size:30px;line-height:1;background:none;border:0;color:var(--ink);padding:0 6px;font-weight:800}
+.dsbox .grp{font-weight:800;margin:16px 0 8px;color:var(--mute);font-size:15px}
+.dsbox .hint{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.fsrow{display:flex;align-items:center;gap:10px}.fsrow button{flex:none;width:52px;height:46px;border:3px solid var(--line);border-radius:14px;background:var(--bg);font-weight:800;font-size:18px}
+.fsrow span{flex:1;font-weight:600;line-height:1.5;text-align:center}
+.dsbox .seg{display:flex;gap:8px;flex-wrap:wrap}.dsbox .seg button{flex:1;min-width:84px;border:3px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-weight:800;padding:7px 10px;display:flex;gap:6px;align-items:center;justify-content:center}
+.dsbox .seg button[aria-pressed=true]{background:var(--sun);color:#23203a}.dsbox .seg svg{width:22px;height:22px}
+.chip.aa{padding:2px 12px;gap:0;align-items:baseline}.aaA{font:800 21px "Baloo 2",serif}.aaa{font:800 15px "Baloo 2",serif}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;padding:0 10px 96px;pointer-events:none}
 .sheet .card{max-width:560px;width:100%;padding:14px 16px;pointer-events:auto;animation:up .25s}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
@@ -173,6 +187,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:4px solid var(
 <div class="card page"><div class="vs" id="verses"></div><div class="done" id="doneBox"></div></div>
 <div class="nav2"><button class="btn w" id="prevCh"></button><button class="btn w" id="nextCh"></button></div>
 </main>
+<div class="dscrim" id="dsheet" hidden><div class="dsbox card" role="dialog" aria-modal="true" aria-labelledby="dsT" id="dsBody"></div></div>
 <div class="sheet" id="sheet" hidden><div class="card" role="dialog" aria-modal="false" aria-labelledby="shT"><div class="top2"><span id="shPip"></span><h3 id="shT"></h3></div><p id="shP"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn b" id="shSay"></button><button class="btn w" id="shX"></button></div></div></div>
 
 <!-- STORIES -->
@@ -346,7 +361,6 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:4px solid var(
 <div class="stats" id="stats"></div>
 <div class="sec"><h3 id="badgesT"></h3><div class="badges" id="badges"></div></div>
 <div class="sec"><h3 id="stickersT"></h3><div class="book2" id="stickers"></div></div>
-<div class="sec"><h3 id="themeT"></h3><div class="set"><div class="seg" id="thSeg" role="group"></div><p class="hint" id="thHint"></p></div></div>
 <div class="sec"><h3 id="voiceT"></h3><div class="set">
 <label><span id="vLbl"></span><select id="vSel"></select></label>
 <label><span id="rLbl"></span><input type="range" id="rate" min="0.7" max="1.2" step="0.05"></label>
@@ -408,7 +422,7 @@ const U={app:["Study Bible Kids","儿童研读圣经"],grown:["Grown-ups","大�
  by:["Compiled by Joseph","Joseph 编"],dis:["For personal use only. Not for wide sharing or commercial purposes.","仅供个人使用，请勿广泛传播或用于商业用途。"],
  src:["Bible text: Berean Standard Bible (BSB) and Chinese Union Version (和合本, Simplified). Stories, intros and word meanings are written in simple words for children.","经文：伯里亚标准译本（BSB）及和合本（简体）。故事、书卷介绍和字词解释以简单的语言为儿童编写。"],
  reset:["Start over","重新开始"],
- tabExplore:["Explore","探索"],themeT:["Light or dark","浅色或深色"],thAuto:["Auto","自动"],thLight:["Light","浅色"],thDark:["Dark","深色"],thHint:["Auto follows your phone. This setting is shared with the grown-ups’ Study Bible.","“自动”会跟随手机的设置。这个设置与大人版研读本圣经共用。"],jvOn:["Journey voice: on","旅程朗读：开"],jvOff:["Journey voice: off","旅程朗读：关"],photo:["Photo","照片"],toMain:["Go to the grown-ups’ Study Bible","前往大人版研读本圣经"],mKids:["Study Bible Kids","儿童研读圣经"],mKidsS:["Bright and simple, for ages 7–11","活泼简单，适合七至十一岁"],mMain:["Study Bible","研读本圣经"],mMainS:["The grown-ups’ version","大人版"],exT:["Explore","探索"],exSay:["Meet Bible heroes, follow journeys on maps, and discover real treasures that people have dug up!","认识圣经人物，在地图上跟着他们旅行，还能发现人们挖出来的真实宝物！"],
+ tabExplore:["Explore","探索"],dsT:["Text size, theme and language","字体大小、主题和语言"],close:["Close","关闭"],dsSize:["Text size","字体大小"],dsSmaller:["Smaller text","缩小字体"],dsBigger:["Bigger text","放大字体"],dsLang:["Language · 语言","语言 · Language"],dsLay:["Bible text layout","经文排版"],dsPara:["Paragraphs","分段"],dsVerse:["Verse by verse","逐节"],themeT:["Light or dark","浅色或深色"],thAuto:["Auto","自动"],thLight:["Light","浅色"],thDark:["Dark","深色"],thHint:["Auto follows your phone. This setting is shared with the grown-ups’ Study Bible.","“自动”会跟随手机的设置。这个设置与大人版研读本圣经共用。"],jvOn:["Journey voice: on","旅程朗读：开"],jvOff:["Journey voice: off","旅程朗读：关"],photo:["Photo","照片"],toMain:["Go to the grown-ups’ Study Bible","前往大人版研读本圣经"],mKids:["Study Bible Kids","儿童研读圣经"],mKidsS:["Bright and simple, for ages 7–11","活泼简单，适合七至十一岁"],mMain:["Study Bible","研读本圣经"],mMainS:["The grown-ups’ version","大人版"],exT:["Explore","探索"],exSay:["Meet Bible heroes, follow journeys on maps, and discover real treasures that people have dug up!","认识圣经人物，在地图上跟着他们旅行，还能发现人们挖出来的真实宝物！"],
  xHeroes:["Meet 44 people who trusted God","认识四十四位信靠神的人"],xMaps:["Bible maps","圣经地图"],xMapsS:["7 maps with journeys to follow","七张地图，跟着旅程走"],xTre:["Treasure Hunt","寻宝探险"],xTreS:["Real discoveries from Bible times","圣经时代的真实发现"],
  mapsT:["Bible maps","圣经地图"],explore:["Explore","探索"],play:["Play the journey","播放旅程"],playing:["Playing…","播放中……"],tapPin:["Tap a pin to find out what happened there.","点一点地图上的标记，看看那里发生了什么。"],
  readCh:["Read about it","去读一读"],noRoute:["This map has no journey route. Tap the places to explore!","这张地图没有旅程路线，点一点各个地方来探索吧！"],
@@ -480,7 +494,7 @@ function pickVoice(){const lang=S.lang,want=S.voice[lang];if(want){const v=VOICE
  let best=null,bs=-998;VOICES.forEach(v=>{const s=vScore(v,lang);if(s>bs){bs=s;best=v}});return best}
 const sentences=t=>(t.replace(/（[^）]*）/g,"").replace(/\s+/g," ").match(zh()?/[^。！？；]+[。！？；」”]*|.+$/g:/[^.!?;]+[.!?;’”"]*\s*|.+$/g)||[t]).map(s=>s.trim()).filter(Boolean);
 let SPK={on:false,btn:null,id:0};
-function hush(){SPK.id++;SPK.on=false;try{canSpeak&&speechSynthesis.cancel()}catch(e){}if(SPK.btn){SPK.btn.setAttribute("aria-pressed","false");const s=SPK.btn.querySelector("span");if(s)s.textContent=SPK.btn.dataset.lbl||u("read")}SPK.btn=null;document.querySelectorAll(".vs p.now").forEach(p=>p.classList.remove("now"))}
+function hush(){SPK.id++;SPK.on=false;try{canSpeak&&speechSynthesis.cancel()}catch(e){}if(SPK.btn){SPK.btn.setAttribute("aria-pressed","false");const s=SPK.btn.querySelector("span");if(s)s.textContent=SPK.btn.dataset.lbl||u("read")}SPK.btn=null;document.querySelectorAll(".vs .now").forEach(p=>p.classList.remove("now"))}
 function speakItems(items,btn){
  if(!canSpeak){toast(u("vNone"));return}
  if(SPK.on&&btn&&SPK.btn===btn){hush();return}
@@ -488,14 +502,14 @@ function speakItems(items,btn){
  let busy=false;try{busy=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}
  SPK.id++;const id=SPK.id;if(busy){try{speechSynthesis.cancel()}catch(e){}}
  if(SPK.btn&&SPK.btn!==btn){SPK.btn.setAttribute("aria-pressed","false");const s0=SPK.btn.querySelector("span");if(s0)s0.textContent=SPK.btn.dataset.lbl||u("read")}
- document.querySelectorAll(".vs p.now").forEach(p=>p.classList.remove("now"));
+ document.querySelectorAll(".vs .now").forEach(p=>p.classList.remove("now"));
  SPK.on=true;SPK.btn=btn||null;SPK.started=false;
  if(btn){const s=btn.querySelector("span");btn.dataset.lbl=s?s.textContent:"";btn.setAttribute("aria-pressed","true");if(s)s.textContent=u("stop")}
  const q=[];items.forEach(it=>sentences(it.t).forEach(t=>q.push({t,el:it.el})));
  if(!VOICES.length)loadVoices();
  const v=pickVoice();let i=0;
  const step=()=>{if(id!==SPK.id)return;if(i>=q.length){hush();return}const it=q[i++];
-  document.querySelectorAll(".vs p.now").forEach(p=>{if(p!==it.el)p.classList.remove("now")});
+  document.querySelectorAll(".vs .now").forEach(p=>{if(p!==it.el)p.classList.remove("now")});
   if(it.el&&!it.el.classList.contains("now")){it.el.classList.add("now");const r=it.el.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-110)it.el.scrollIntoView({block:"center",behavior:"smooth"})}
   const m=new SpeechSynthesisUtterance(it.t);SPK.utt=m;
   m.lang=v?v.lang:(zh()?"zh-CN":"en-GB");if(v)m.voice=v;m.rate=Math.max(.6,Math.min(1.3,(+S.rate||.95)*(zh()?.95:1)));m.pitch=1;m.volume=1;
@@ -537,9 +551,32 @@ function route(){const h=location.hash.slice(1)||"home",[v,a,b]=h.split("-");
  else if(v=="explore")openExplore();else if(v=="maps")openMaps();else if(v=="treasures")openTreasures();
  else if(v=="bible")openBible();else if(v=="stories")openStories();else if(v=="heroes")openHeroes();else if(v=="me")openMe();else openHome()}
 
+/* ---------- display sheet (Aa): text size, theme, language, layout ---------- */
+let LAYP=null;const loadLay=()=>LAYP||(LAYP=fetch("data/layout.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{LAYP=null;return {}}));
+const DS_OPEN=()=>!$("dsheet").hidden;
+function openDisp(){renderDisp();$("dsheet").hidden=false;try{if(!(history.state&&history.state.kSheet))history.pushState({kSheet:1},"",location.href)}catch(e){}setTimeout(()=>{const b=$("dsX");if(b)b.focus()},50)}
+function closeDisp(){$("dsheet").hidden=true;if(history.state&&history.state.kSheet){try{history.back()}catch(e){}}$("langBtn").focus()}
+function renderDisp(){const th=getTheme(),seg=(id,k,opts,on)=>`<div class="seg" id="${id}" role="group">${opts.map(([v,l,ic])=>`<button data-${k}="${v}" aria-pressed="${on==v}">${ic||""}${l}</button>`).join("")}</div>`;
+ const TI={auto:svg(24,24,`<circle cx="12" cy="12" r="8" fill="#fff" stroke="${L}" stroke-width="2"/><path d="M12,4 A8,8 0 0 1 12,20Z" fill="${L}"/>`),light:svg(24,24,`<circle cx="12" cy="12" r="5" fill="#ffcd38" stroke="${L}" stroke-width="2"/><path d="M12,2v3M12,19v3M2,12h3M19,12h3M5,5l2,2M17,17l2,2M19,5l-2,2M7,17l-2,2" stroke="${L}" stroke-width="2" stroke-linecap="round"/>`),dark:svg(24,24,`<path d="M15,3 A9,9 0 1 0 21,15 A7,7 0 0 1 15,3Z" fill="#3d4c8f" stroke="${L}" stroke-width="2"/>`)};
+ $("dsBody").innerHTML=`<div class="dsh"><h3 id="dsT">${u("dsT")}</h3><button class="x" id="dsX" aria-label="${u("close")}">×</button></div>
+ <p class="grp">${u("dsSize")}</p><div class="fsrow"><button id="dFdn" aria-label="${u("dsSmaller")}">A−</button><span id="fsPrev">${zh()?"起初，神创造天地。":"In the beginning God created the heavens and the earth."}</span><button id="dFup" aria-label="${u("dsBigger")}">A+</button></div>
+ <p class="grp">${u("themeT")}</p>${seg("thSeg","th",[["light",u("thLight"),TI.light],["dark",u("thDark"),TI.dark],["auto",u("thAuto"),TI.auto]],th)}<p class="hint">${u("thHint")}</p>
+ <p class="grp">${u("dsLang")}</p>${seg("lgSeg","lg",[["en","English"],["zh","中文"]],S.lang=="zh"?"zh":"en")}
+ <p class="grp">${u("dsLay")}</p>${seg("laySeg","lay",[["1",u("dsPara")],["0",u("dsVerse")]],S.para?"1":"0")}`;
+ $("fsPrev").style.fontSize=S.font+"px";
+ $("dsX").onclick=closeDisp;
+ const fs=d=>{S.font=Math.max(16,Math.min(30,S.font+d));save();document.documentElement.style.setProperty("--rf",S.font+"px");$("fsPrev").style.fontSize=S.font+"px"};
+ $("dFdn").onclick=()=>fs(-2);$("dFup").onclick=()=>fs(2);
+ $("thSeg").onclick=e=>{const b=e.target.closest("[data-th]");if(!b)return;try{localStorage.setItem("sb.theme",JSON.stringify(b.dataset.th))}catch(x){}applyTheme(b.dataset.th);renderDisp()};
+ $("lgSeg").onclick=e=>{const b=e.target.closest("[data-lg]");if(!b||b.dataset.lg==S.lang)return;hush();S.lang=b.dataset.lg;save();chrome();route();renderDisp()};
+ $("laySeg").onclick=e=>{const b=e.target.closest("[data-lay]");if(!b)return;const p=b.dataset.lay=="1";if(p==!!S.para)return;S.para=p;save();renderDisp();if(VIEW=="read"&&RD){hush();openRead(RD.c,RD.n)}};
+}
+addEventListener("popstate",()=>{if(DS_OPEN())$("dsheet").hidden=true});
+addEventListener("keydown",e=>{if(e.key=="Escape"&&DS_OPEN())closeDisp()});
+
 /* ---------- chrome ---------- */
 function chrome(){document.documentElement.lang=zh()?"zh-CN":"en";
- $("appName").textContent=u("app");$("langBtn").textContent=zh()?"English":"中文";
+ $("appName").textContent=u("app");$("langBtn").setAttribute("aria-label",u("dsT"));
  $("starN").textContent=totalStars();$("streakN").textContent=streak();
  $("tabs").innerHTML=TABS.map(([v,k])=>`<button data-v="${v}" aria-current="${VIEW==v}">${TABICO[v]()}${u(k)}</button>`).join("");
  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.v));
@@ -609,9 +646,15 @@ async function openRead(c,n){show("read");n=Math.max(1,Math.min(n,BI[c][2].lengt
  let d,hd={};try{d=await loadBook(c);if(!zh())hd=((await loadHead())[c]||{})[n]||{}}catch(e){$("verses").innerHTML=`<p class="loading">${u("loadFail")}</p>`;return}
  if(!RD||RD.c!==c||RD.n!==n)return;
  const used=new Set(),ch=d[n-1]||[];
- $("verses").innerHTML=ch.map((t,i)=>(hd[i+1]?`<h3 class="hd">${esc(hd[i+1])}</h3>`:"")+`<p data-i="${i}"><sup>${i+1}</sup>${markWords(t,used)}</p>`).join("");
+ let lay="";if(S.para){try{lay=((await loadLay())[c]||[])[n-1]||""}catch(e){}if(!RD||RD.c!==c||RD.n!==n)return}
+ $("verses").classList.toggle("para",!!S.para);
+ if(!S.para)$("verses").innerHTML=ch.map((t,i)=>(hd[i+1]?`<h3 class="hd">${esc(hd[i+1])}</h3>`:"")+`<p class="kv" data-i="${i}"><sup>${i+1}</sup>${markWords(t,used)}</p>`).join("");
+ else{let out="",open=null;const close=()=>{if(open)out+=open=="q"?"</div>":"</p>";open=null};
+  ch.forEach((t,i)=>{let m=lay[i]||(i?"p":"P");if(hd[i+1]){close();out+=`<h3 class="hd">${esc(hd[i+1])}</h3>`;m=(m=="q"||m=="S")?"S":"P"}
+   if(m=="P"||m=="S"||!open||(open=="q")!=(m=="q"||m=="S")){close();open=(m=="S"||m=="q")?"q":"p";out+=open=="q"?'<div class="pq">':'<p class="pp">'}
+   out+=`<span class="kv" data-i="${i}"><sup>${i+1}</sup>${markWords(t,used)}</span> `});close();$("verses").innerHTML=out}
  $("verses").querySelectorAll(".wd").forEach(b=>b.onclick=()=>showWord(+b.dataset.w));
- const items=[...$("verses").querySelectorAll("p")].map((p,i)=>({t:ch[i],el:p}));
+ const items=[...$("verses").querySelectorAll(".kv")].map((p,i)=>({t:ch[i],el:p}));
  $("readAll").onclick=e=>speakItems([{t:`${bn(c)} ${zh()?"第"+n+"章":"chapter "+n}.`}].concat(items),e.currentTarget);
  const isDone=chRead(c,n);
  $("doneBox").innerHTML=`<button class="btn ${isDone?"g":"c"}" id="doneBtn">${isDone?svg(24,24,`<path d="M4,13 L10,19 L20,5" stroke="${L}" stroke-width="4" fill="none" stroke-linecap="round"/>`)+u("wellDone"):u("finished")}</button>`;
@@ -820,10 +863,6 @@ function openMe(){show("me");
  $("vTest").innerHTML=spkIco()+`<span>${u("vTest")}</span>`;$("vTest").className="btn b spk";$("vTest").onclick=e=>speakItems([{t:u("vSample")}],e.currentTarget);
  $("rate").value=S.rate;$("rate").oninput=()=>{S.rate=+$("rate").value;save()};
  fillVoices();
- $("themeT").textContent=u("themeT");$("thHint").textContent=u("thHint");
- const TI={auto:svg(24,24,`<circle cx="12" cy="12" r="8" fill="#fff" stroke="${L}" stroke-width="2"/><path d="M12,4 A8,8 0 0 1 12,20Z" fill="${L}"/>`),light:svg(24,24,`<circle cx="12" cy="12" r="5" fill="#ffcd38" stroke="${L}" stroke-width="2"/><path d="M12,2v3M12,19v3M2,12h3M19,12h3M5,5l2,2M17,17l2,2M19,5l-2,2M7,17l-2,2" stroke="${L}" stroke-width="2" stroke-linecap="round"/>`),dark:svg(24,24,`<path d="M15,3 A9,9 0 1 0 21,15 A7,7 0 0 1 15,3Z" fill="#3d4c8f" stroke="${L}" stroke-width="2"/>`)};
- const th=getTheme();$("thSeg").innerHTML=["auto","light","dark"].map(k=>`<button data-th="${k}" aria-pressed="${th==k}">${TI[k]}${u("th"+k[0].toUpperCase()+k.slice(1))}</button>`).join("");
- $("thSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{try{localStorage.setItem("sb.theme",JSON.stringify(b.dataset.th))}catch(e){}applyTheme(b.dataset.th);$("thSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
  $("fBy").textContent=u("by");$("fDis").textContent=u("dis");$("fSrc").textContent=u("src");
  $("resetBtn").textContent=u("reset");$("resetQ").textContent=u("resetQ");$("resetYes").textContent=u("yesClear");$("resetNo").textContent=u("no2");
 }
@@ -832,7 +871,7 @@ $("resetYes").onclick=()=>{S.done={};S.read={};S.days=[];S.last=null;save();$("r
 
 /* ---------- top buttons ---------- */
 $("starChip").onclick=()=>go("me");$("streakChip").onclick=()=>go("me");
-$("langBtn").onclick=()=>{hush();S.lang=zh()?"en":"zh";save();chrome();route()};
+$("langBtn").onclick=openDisp;
 function renderMode(){$("modeM").innerHTML=`<button role="menuitemradio" aria-checked="true" data-mode="kids">${pip()}<span><b>${u("mKids")}</b><small>${u("mKidsS")}</small></span></button><button role="menuitemradio" aria-checked="false" data-mode="main">${svg(40,40,`<rect x="4" y="4" width="32" height="32" rx="9" fill="#4b1c46"/><path d="M11,12 Q16,10 20,13 Q24,10 29,12 V28 Q24,26 20,29 Q16,26 11,28Z" fill="#fff"/><path d="M20,13 V29" stroke="#4b1c46" stroke-width="2"/>`)}<span><b>${u("mMain")}</b><small>${u("mMainS")}</small></span></button>`;
  $("modeM").querySelector('[data-mode=kids]').onclick=()=>modeMenu(false);
  $("modeM").querySelector('[data-mode=main]').onclick=toMain}
