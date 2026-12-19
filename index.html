@@ -1116,7 +1116,11 @@ $("#czOut").onclick=()=>{if(cz>0){const y=centerYear();cz--;LS.set('cz',cz);draw
 $('#cjump').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('#cscroll').scrollTo({left:(+b.dataset.y-Y0)*CZ[cz]-16,behavior:'smooth'})});
 $('#cin').addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(!b)return;const it=CHR.items[+b.dataset.ci];
   const dt=it.d||(it.a===it.b?'c. '+fy(it.a):fy(it.a)+' – '+fy(it.b));const v=it.x?' '+({good:'He did what was right.',evil:'He did evil.',mixed:'A mixed verdict.'})[it.x]:'';
-  infoSheet(it.n,dt+'. '+(it.s||'')+v,it.r)});
+  const j=+b.dataset.ci,pp=PEOPLE.find(x=>x.a!=null&&findBar(x)===j)||null;
+  focusOn(it.n,it.a,it.b,j,pp,true);
+  infoSheet(it.n,dt+'. '+(it.s||'')+v,it.r);
+  const co=it.g==='eras'||it.g==='events'?coNow(it.a,it.b,it.n,pp):coNow(it.a,it.b,it.n,pp);
+  $('#isB').insertAdjacentHTML('beforeend',(co.length?`<p class="grp">${it.g==='eras'||it.g==='events'?'People living then':'Living at the same time'}</p><div class="wchips">${co.map(q=>`<button data-cfp="${esc(q.id)}">${esc(q.n)}</button>`).join('')}</div>`:'')+(pp?`<p style="margin-top:14px"><button class="about" data-pid="${esc(pp.id)}">About ${esc(pp.n)} ›</button></p>`:''))});
 $('#cin').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.ci!=null){e.preventDefault();e.target.click()}});
 {let dn=null;const sc=$('#cscroll');sc.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')dn={x:e.clientX,l:sc.scrollLeft}});addEventListener('pointermove',e=>{if(dn)sc.scrollLeft=dn.l-(e.clientX-dn.x)});addEventListener('pointerup',()=>dn=null)}
 function setTlMode(m){LS.set('tlm',m);for(const b of document.querySelectorAll('#tlmode button'))b.setAttribute('aria-pressed',b.dataset.m===m);$('#chartBox').hidden=m!=='chart';$('#listBox').hidden=m==='chart';
@@ -1322,12 +1326,13 @@ function findBar(p){if(!CHR)return -1;const nm=norm2(p.n),al=p.k.map(norm2);
   const ok=it=>p.a==null||it.a==null||(it.a<=(p.b??p.a)+60&&it.b>=p.a-60);
   let i=CHR.items.findIndex(it=>norm2(it.n)===nm&&ok(it));if(i<0)i=CHR.items.findIndex(it=>al.includes(norm2(it.n))&&ok(it));return i}
 let FOCUS=null;
-function focusOn(n,a,b,i,p){
+function coNow(a,b,n,p){return PEOPLE.filter(q=>q.a!=null&&q!==p&&q.n!==n&&q.a<=b&&(q.b??q.a)>=a).map(q=>[q,Math.min(b,q.b??q.a)-Math.max(a,q.a)]).sort((x,y)=>y[1]-x[1]).slice(0,14).map(x=>x[0])}
+function focusOn(n,a,b,i,p,stay){
   b=b==null?a:b;if(a>b)[a,b]=[b,a];FOCUS={n,a,b,i,p};const sc=$('#cscroll'),vw=sc.clientWidth||300;
-  let z=CZ.length-1;while(z>0&&(b-a)*CZ[z]>vw*0.55)z--;cz=Math.max(z,Math.min(cz,1),1);LS.set('cz',cz);
-  drawChrono();sc.scrollLeft=((a+b)/2-Y0)*CZ[cz]-vw/2;
+  if(stay){const sl=sc.scrollLeft;drawChrono();sc.scrollLeft=sl}else{let z=CZ.length-1;while(z>0&&(b-a)*CZ[z]>vw*0.55)z--;cz=Math.max(z,1);LS.set('cz',cz);
+  drawChrono();sc.scrollLeft=((a+b)/2-Y0)*CZ[cz]-vw/2}
   const span=a===b?'c. '+fy(a):fy(a)+' – '+fy(b);
-  const co=PEOPLE.filter(q=>q.a!=null&&q!==p&&q.n!==n&&q.a<=b&&(q.b??q.a)>=a).map(q=>[q,Math.min(b,q.b??q.a)-Math.max(a,q.a)]).sort((x,y)=>y[1]-x[1]).slice(0,14).map(x=>x[0]);
+  const co=coNow(a,b,n,p);
   const box=$('#cfoc');box.hidden=false;
   box.innerHTML=`<div class="cft"><div><small>On the timeline</small><b>${esc(n)}</b><span>${esc(span)}</span></div><button class="x" id="cfX" aria-label="Clear">×</button></div>`+
     (co.length?`<p class="cfl">Living at the same time</p><div class="wchips">${co.map(q=>`<button data-cf="${esc(q.id)}">${esc(q.n)}</button>`).join('')}</div>`:'')+
@@ -1336,6 +1341,7 @@ function focusOn(n,a,b,i,p){
   $('#cpill').hidden=false;$('#cpUp').innerHTML=`<b>${esc(n)}</b> · ${esc(span)} <span>Who else lived then? ↑</span>`;
   $('#cpUp').onclick=()=>{const t=box.getBoundingClientRect().top+scrollY-($('.top')?.offsetHeight||58)-8;scrollTo({top:t,behavior:'smooth'})};
   if(p)$('#cfP').onclick=()=>personSheet(p);
+  if(stay){const el=i>=0?$('#cin').querySelector(`[data-ci="${i}"]`):null;if(el){el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')}return}
   requestAnimationFrame(()=>{const el=i>=0?$('#cin').querySelector(`[data-ci="${i}"]`):null;const r=(el||$('#chartBox')).getBoundingClientRect(),hb=($('.top')?.offsetHeight||58);
     const want=box.getBoundingClientRect().top+scrollY-hb-8;const need=el?r.bottom+scrollY-(innerHeight-160):want;scrollTo({top:Math.max(want,need),behavior:'smooth'});
     if(el){el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')}});
@@ -1359,6 +1365,7 @@ function dictSheet(i){const e=DICT[i];if(!e)return;$('#isT').textContent=e.w;
   ensureEaston().then(()=>{const j=EIDX&&EIDX.get(e.w.toLowerCase());const sl=$('#eslot');if(sl&&j!=null&&$('#isT').textContent===e.w)sl.innerHTML='<details class="edet"><summary>More detail from Easton’s Bible Dictionary</summary>'+eastonHTML(EAST[j],true)+'</details>'})}
 $('#isB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.pid){const p=PEOPLE.find(x=>x.id===b.dataset.pid);if(p)personSheet(p)}
+  else if(b.dataset.cfp){const p=PEOPLE.find(x=>x.id===b.dataset.cfp);if(p)showOnTimeline(p)}
   else if(b.dataset.dw!=null)dictSheet(+b.dataset.dw);
   else if(b.dataset.tlp){const p=PEOPLE.find(x=>x.id===b.dataset.tlp);if(p)showOnTimeline(p)}});
 $('#vsW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pn)openPerson(b.dataset.pn,pos.b);else if(b.dataset.dw!=null)dictSheet(+b.dataset.dw)});
