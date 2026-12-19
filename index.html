@@ -778,13 +778,14 @@ function show(v){
   view=v;
   for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+v;
   {const cp=$('#cdock');if(cp)cp.hidden=!(v==='timeline'&&typeof FOCUS!=='undefined'&&FOCUS)}
+  if(v!=='timeline'&&typeof NAV!=='undefined'&&NAV.dockD&&!NAV.busy){NAV.dockD=0;FOCUS=null;const cp=$('#cdock');if(cp)cp.hidden=true}
   for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-current',b.dataset.go===v?'page':'false');
   $('#curWrap').hidden=v!=='read';$('#vtWrap').hidden=v==='read';$('#vt').textContent=TITLES[v]||'';
   if(v==='saved')renderSaved();
   if(v==='timeline'&&!$('#tl').childElementCount){renderTL();setTlMode(LS.get('tlm','list'))}
   if(v==='maps'){if(sub)routeExplore(sub);else if(typeof backToList==='function'&&(cur||['#hview','#aview','#dview','#pview'].some(id=>!$(id).hidden)))backToList();else renderMapList()}
 }
-function go(v){if(location.hash!=='#'+v)location.hash=v;else show(v);window.scrollTo(0,0)}
+function go(v){if(typeof NAV!=='undefined'&&NAV.busy){NAV.q.push(()=>go(v));return}if(location.hash!=='#'+v)location.hash=v;else show(v);window.scrollTo(0,0)}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go(b.dataset.go);if(b.dataset.go==='read')openPicker()});
 
@@ -892,9 +893,34 @@ $('#cpBtn').onclick=()=>{const[o,c,v]=selKey.split('.');const t=cache[o][c-1][v-
 function refreshVerse(){const[o,c,v]=selKey.split('.');const el=document.querySelector(`#text .v[data-v="${v}"]`);if(!el||pos.b!==o||pos.c!=c)return;
   el.className='v'+(hl[selKey]?' hl-'+hl[selKey]:'');const sup=el.querySelector('sup');sup.innerHTML=v+(bm.includes(selKey)?'<b class="rib" aria-label="bookmarked"></b>':'')}
 
+
+/* ---------- Back button: every panel and every picker step is one step back ---------- */
+const NAV={sid:0,d:0,dockD:0,busy:false,q:[],snap:{},restoring:false};
+function navPush(tag){if(NAV.busy){NAV.q.push(()=>navPush(tag));return}if(NAV.restoring)return;
+  if(!NAV.d)NAV.sid=Date.now();NAV.d++;
+  if(tag==='sheet:#isheet')NAV.snap[NAV.d]={t:$('#isT').textContent,b:$('#isB').innerHTML};
+  try{history.pushState({sb:NAV.sid,t:tag,d:NAV.d},'')}catch(e){}}
+function navUnwindTo(k){k=Math.max(0,k||0);const n=NAV.d-k;if(n<=0)return;
+  if(history.state&&history.state.sb===NAV.sid){NAV.busy=true;NAV.d=k;try{history.go(-n)}catch(e){NAV.busy=false}
+    setTimeout(()=>{if(NAV.busy){NAV.busy=false;navFlush()}},700)}else NAV.d=k}
+function navFlush(){const q=NAV.q.splice(0);q.forEach(f=>f())}
+function afterNav(f){if(NAV.busy)NAV.q.push(f);else f()}
+function hideScrims(){for(const x of document.querySelectorAll('.scrim'))x.hidden=true;document.querySelectorAll('.v.sel').forEach(x=>x.classList.remove('sel'))}
+function navRestore(t,d){NAV.restoring=true;try{
+  if(t==='dock'){hideScrims()}
+  else if(t.startsWith('sheet:')){const id=t.slice(6);hideScrims();if(id==='#isheet'&&NAV.snap[d]){$('#isT').textContent=NAV.snap[d].t;$('#isB').innerHTML=NAV.snap[d].b}$(id).hidden=false}
+  else if(t.startsWith('pick:')){const[,st,o,c]=t.split(':');hideScrims();$('#pick').hidden=false;if(st==='ch')renderChapters(o);else if(st==='vs')renderVerses(o,+c);else renderBooks()}
+}finally{NAV.restoring=false}}
+addEventListener('popstate',e=>{const st=e.state;
+  if(NAV.busy){if(!st||!st.sb||st.sb!==NAV.sid||st.d<=NAV.d){NAV.busy=false;navFlush()}return}
+  if(st&&st.sb){if(st.sb===NAV.sid&&st.d<=NAV.d){NAV.d=st.d;if(NAV.dockD>NAV.d){NAV.dockD=0;dropDock()}navRestore(st.t,st.d)}else{try{history.back()}catch(_){}}return}
+  if(NAV.d){NAV.d=0;hideScrims()}
+  if(NAV.dockD){NAV.dockD=0;dropDock()}
+});
+function dropDock(){if(typeof FOCUS!=='undefined'&&FOCUS){FOCUS=null;$('#cdock').hidden=true;try{drawChrono(centerYear())}catch(e){}}}
 /* ---------- sheets ---------- */
-function openSheet(id){$(id).hidden=false;const f=$(id).querySelector('[data-close]');f&&f.focus({preventScroll:true})}
-function closeSheets(){for(const s of document.querySelectorAll('.scrim'))s.hidden=true;document.querySelectorAll('.v.sel').forEach(x=>x.classList.remove('sel'))}
+function openSheet(id){$(id).hidden=false;const f=$(id).querySelector('[data-close]');f&&f.focus({preventScroll:true});if(id!=='#pick')navPush('sheet:'+id)}
+function closeSheets(){hideScrims();navUnwindTo(NAV.dockD)}
 for(const s of document.querySelectorAll('.scrim'))s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))closeSheets()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
 
@@ -925,11 +951,13 @@ function renderBooks(){
 function renderChapters(o){
   pickStep='chapters';pickBook=o;const n=BOOKS[BI[o]][2].length;
   if(n===1){renderVerses(o,1);return}
+  navPush('pick:ch:'+o);
   $('#pickBack').hidden=false;$('#pickT').textContent=bname(o);$('#pickTop').hidden=true;
   $('#pickBody').innerHTML='<p class="grp">Choose a chapter</p><div class="chs">'+Array.from({length:n},(_,i)=>`<button data-c="${i+1}" class="${o===pos.b&&i+1===pos.c?'on':''}">${i+1}</button>`).join('')+'</div>';
   $('#pick .sheet').scrollTop=0;
 }
 function renderVerses(o,c){
+  navPush('pick:vs:'+o+':'+c);
   pickStep='verses';pickBook=o;pickCh=c;const n=BOOKS[BI[o]][2][c-1];
   $('#pickBack').hidden=false;$('#pickT').textContent=refLabel(o,c);$('#pickTop').hidden=true;
   $('#pickBody').innerHTML=`<button class="whole" data-whole="1">Read the whole chapter</button><p class="grp">Or go to a verse</p><div class="chs">`+Array.from({length:n},(_,i)=>`<button data-v="${i+1}">${i+1}</button>`).join('')+'</div>';
@@ -957,10 +985,10 @@ function renderSug(){
     :`<p class="hint">No book matches “${esc(q)}”. Try the first few letters, such as “gen”, “1 cor” or “rev 21”.</p>`;
 }
 function jumpTo(s){const[o,c,v]=s.split('.');closeSheets();$('#pickQ').value='';openChapter(o,+c,+v>1?+v:null)}
-function openPicker(){testa=testa==='az'?'az':(BI[pos.b]<39?'ot':'nt');$('#pickQ').value='';$('#pickClr').hidden=true;renderBooks();openSheet('#pick')}
+function openPicker(){testa=testa==='az'?'az':(BI[pos.b]<39?'ot':'nt');$('#pickQ').value='';$('#pickClr').hidden=true;renderBooks();openSheet('#pick');navPush('pick:books')}
 $('#cur').onclick=openPicker;
 $('#testa').addEventListener('click',e=>{const b=e.target.closest('button');if(b){testa=b.dataset.t;LS.set('paz',testa==='az');renderBooks()}});
-$('#pickBack').onclick=()=>{if(pickStep==='verses'&&BOOKS[BI[pickBook]][2].length>1)renderChapters(pickBook);else renderBooks()};
+$('#pickBack').onclick=()=>{if(NAV.d>1&&history.state&&history.state.sb===NAV.sid&&String(history.state.t).startsWith('pick:')){history.back();return}if(pickStep==='verses'&&BOOKS[BI[pickBook]][2].length>1)renderChapters(pickBook);else renderBooks()};
 $('#pickQ').addEventListener('input',renderSug);
 $('#pickQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const f=$('#pickBody .sug button');if(f)f.click()}});
 $('#pickClr').onclick=()=>{$('#pickQ').value='';$('#pickClr').hidden=true;renderBooks();$('#pickQ').focus()};
@@ -1186,7 +1214,7 @@ async function renderMapList(){
     '<h3>Study tools</h3><button data-tool="dict"><b>Bible dictionary</b><span>${DICT.length} words explained, plus 3,961 Easton’s entries</span></button><button class="pic" data-tool="people"><b>People of the Bible</b><span>${PEOPLE.length} profiles with timeline links</span></button><button data-tool="harmony"><b>A harmony of the Gospels</b><span>161 events in the life of Jesus, side by side</span></button><button class="pic" data-tool="arch"><b>Archaeology and ancient texts</b><span>45 finds that shed light on the Bible</span></button>';
 }
 let subPushed=false;
-function pushSub(key){subPushed=true;location.hash='explore-'+key}
+function pushSub(key){afterNav(()=>{subPushed=true;location.hash='explore-'+key})}
 async function routeExplore(sub){if(!MAPS){try{await loadMaps()}catch(e){}}
   const[k,id]=[sub.split('-')[0],sub.split('-').slice(1).join('-')];
   if(k==='map'){const m=(MAPS||[]).find(x=>x.id===id);if(m&&!(cur&&cur.m===m))openMap(m,'map')}
@@ -1385,7 +1413,7 @@ function focusOn(n,a,b,i,p,stay,info){
   const span=info&&info.dt?info.dt:(a===b?'c. '+fy(a):fy(a)+' – '+fy(b));
   const co=coNow(a,b,n,p),lab=r=>refLabel(...r.split('.').map((x,j)=>j?+x:x));
   const text=info?info.text:(p?p.t:''),R=(info?info.refs:(p?p.r:[]))||[],refs=Array.isArray(R)?R:String(R).split('|').filter(Boolean);
-  const dock=$('#cdock');dock.hidden=false;dock.classList.remove('min');$('#cdT').setAttribute('aria-expanded','true');
+  const dock=$('#cdock');if(dock.hidden||!NAV.dockD){navPush('dock');NAV.dockD=NAV.busy?NAV.d+1:NAV.d}dock.hidden=false;dock.classList.remove('min');$('#cdT').setAttribute('aria-expanded','true');
   $('#cdT').innerHTML=`<b>${esc(n)}</b><span>${esc(span)}${p&&p.ro?' · '+esc(p.ro):''}</span><i aria-hidden="true">⌄</i>`;
   $('#cdB').innerHTML=(text?`<p class="cdtx">${fmt(text)}</p>`:'')+
     (refs.length?`<div class="xr">${refs.filter(r=>BI[String(r).split('.')[0]]!=null).map(r=>`<button data-r="${esc(r)}">${esc(lab(r))}</button>`).join('')}</div>`:'')+
@@ -1399,7 +1427,7 @@ function focusOn(n,a,b,i,p,stay,info){
     const lo=hb+12,hi=innerHeight-tabs-dh-14;
     if(r.top<lo||r.bottom>hi){const mid=(lo+hi)/2;scrollTo({top:Math.max(0,scrollY+r.top-mid+r.height/2),behavior:'smooth'})}});
 }
-function clearFocus(){FOCUS=null;$('#cdock').hidden=true;drawChrono(centerYear())}
+function clearFocus(){FOCUS=null;$('#cdock').hidden=true;drawChrono(centerYear());const k=NAV.dockD;NAV.dockD=0;navUnwindTo(k-1)}
 $('#cdX').onclick=clearFocus;
 $('#cdT').onclick=()=>{const d=$('#cdock'),m=d.classList.toggle('min');$('#cdT').setAttribute('aria-expanded',String(!m))};
 $('#cdB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
