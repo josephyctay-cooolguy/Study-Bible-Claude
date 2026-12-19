@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Study Bible">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#1d1a1f,#ece6ee);--mut:light-dark(#6b6370,#a79fab);--pur:light-dark(#4b1c46,#d39bcb);--band:light-dark(#4b1c46,#2c1229);--sand:light-dark(#f4ecdd,#211c1a);--line:light-dark(#e6dccb,#352d37);--lap:light-dark(#1f4fa8,#8fb0f0);--red:light-dark(#a2321f,#ef927f);--grn:light-dark(#2f6d3a,#8acb98);--gold:light-dark(#9a6a00,#e5bf62)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -59,14 +59,14 @@ a{color:var(--lap)}
 #text h1{font-size:44px;display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
 #text h1 small{font-size:20px;color:var(--mut);font-weight:400}
 .sect{font-size:14px;color:var(--mut);margin:0 0 18px}
-.verses{font-family:"EB Garamond",Georgia,serif;font-size:var(--fs,20px);line-height:1.6}
+.verses{font-family:"EB Garamond",Georgia,serif;font-size:var(--fs,20px);line-height:1.6;font-weight:500;-webkit-font-smoothing:auto}
 .v{display:block;padding:3px 8px;margin:0 -8px;border-radius:6px;cursor:pointer}
 .v:hover{background:var(--sand)}
 .east{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.elab{font:700 12.5px "Source Sans 3",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}.etx{font-size:16px;line-height:1.55}.etx.clip{max-height:16em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.emore{margin-top:8px}
 .eref{color:var(--lap);font:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;padding:0}
 .edet{margin-top:16px}.edet summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--pur);cursor:pointer}.edet .east{border-top:0;margin-top:0;padding-top:0}
 .shd{font:700 15px/1.3 "Source Sans 3",sans-serif;color:var(--pur);margin:1.3em 0 .45em;letter-spacing:.01em}.verses>.shd:first-child{margin-top:.2em}
-.fsrow{display:flex;align-items:center;gap:10px}.fsrow button{flex:none;width:52px;height:48px;border-radius:12px;background:var(--sand);font-weight:700;font-size:17px}.fsrow span{flex:1;font-family:"EB Garamond",serif;line-height:1.35;text-align:center}
+.fsrow{display:flex;align-items:center;gap:10px}.fsrow button{flex:none;width:52px;height:48px;border-radius:12px;background:var(--sand);font-weight:700;font-size:17px}.fsrow span{flex:1;font-family:"EB Garamond",serif;font-weight:500;line-height:1.35;text-align:center}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;background:var(--sand);padding:4px;border-radius:14px}.seg button{min-height:44px;border-radius:10px;font-weight:700;font-size:15px}.seg button[aria-pressed=true]{background:var(--bg);color:var(--pur);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 #dsheet .grp{margin-top:16px}
 .lmap{height:min(66vh,560px);border-radius:14px;overflow:hidden;position:relative;z-index:0;isolation:isolate;border:1px solid var(--line);margin-top:6px}.mseg{margin:8px 0 4px}
