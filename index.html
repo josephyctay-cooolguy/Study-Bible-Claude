@@ -137,6 +137,9 @@ a{color:var(--lap)}
 :root[data-t] .hero .go1,.hero .go1{color:#4b1c46}
 .hero .go2{background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
 .hero .go2 svg{width:20px;height:20px}
+.hero .rel{max-width:340px;margin:24px auto 0;padding:14px 16px;border-left:4px solid #ffcd38;border-radius:10px;background:rgba(255,255,255,.1);text-align:left}
+.hero .rel b{display:block;font:600 20px/1.25 "EB Garamond",serif}.hero .rel p{margin:6px 0 0;font-size:15.5px;line-height:1.45}.hero .rel .zh{font-size:14.5px;opacity:.85}
+.hero .rref{margin-top:8px;padding:4px 0;min-height:0;background:none;border:0;color:#ffcd38;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-align:left}
 .wl h2{font-size:28px;margin:28px 0 8px}
 .wl .lead{font-size:17px;line-height:1.55;margin:0}
 .feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}
@@ -174,6 +177,7 @@ a{color:var(--lap)}
   <p class="vs">“Your word is a lamp to my feet and a light to my path.”</p>
   <p class="vr">Psalm 119:105</p>
   <div class="btns"><button class="go1" data-wgo="read">Open the Bible</button><button class="go2 kidgo" data-kids><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="8" cy="11" r="4"/><circle cx="12" cy="8.5" r="4.5"/><circle cx="16" cy="11" r="4"/><circle cx="12" cy="14" r="5"/></g><ellipse cx="12" cy="12.5" rx="3.6" ry="4" fill="#4b1c46"/><circle cx="10.7" cy="12" r=".9" fill="#fff"/><circle cx="13.3" cy="12" r=".9" fill="#fff"/></svg>Kids mode</button><button class="go2" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Share this app</button></div>
+<div class="rel"><b>Knowing about Jesus is not the same as knowing Jesus.</b><p>This app gives you knowledge. Only He gives life — spend time with Him.</p><p class="zh">认识关于耶稣的知识，不等于认识耶稣。这个应用给你知识，唯有祂赐人生命——花时间亲近祂。</p><button class="rref" id="relRef">See John 5:39–40 · 参看 约翰福音 5:39–40</button></div>
 </div></div>
 <div class="wrap wl">
   <h2>What it is for</h2>
@@ -861,7 +865,9 @@ async function openChapter(o,c,v,stay){
   if($('#aboutB'))$('#aboutB').onclick=()=>openIntro(o);
   if(p)$('#prevC').onclick=()=>openChapter(p[0],p[1]);
   if(nx)$('#nextC').onclick=()=>openChapter(nx[0],nx[1]);
-  if(v){const el=box.querySelector(`.v[data-v="${v}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}}
+  if(v){const toV=()=>{const el=box.querySelector(`.v[data-v="${v}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}};toV();
+    /* closing the picker steps the history back; the browser then restores the old scroll position, so go to the verse again once that has finished */
+    if(NAV.busy)NAV.q.push(()=>setTimeout(()=>{if(pos.b===o&&pos.c===c)toV()},60));}
   else if(!stay)window.scrollTo(0,0);
 }
 $('#text').addEventListener('click',e=>{const pn=e.target.closest('.pn');if(pn){openPerson(pn.dataset.pn,pos.b);return}const s=e.target.closest('.v');if(s)openVerse(+s.dataset.v,s)});
@@ -1536,6 +1542,7 @@ async function start(d){
 const SHARE_URL='https://josephyctay-cooolguy.github.io/Study-Bible-Claude/';
 $('#v-welcome').addEventListener('click',e=>{const b=e.target.closest('[data-wgo]');if(b){LS.set('seen',1);go(b.dataset.wgo);if(b.dataset.wgo==='read')openPicker()}});
 $('#homeB').onclick=()=>go('welcome');
+$('#relRef').onclick=()=>{LS.set('seen',1);const f=()=>openChapter('John',5,39);if(location.hash!=='#read'){addEventListener('hashchange',()=>setTimeout(f,0),{once:true});go('read')}else f()};
 /* Mode switch at top left: Study Bible or Study Bible Kids */
 const modeMenu=o=>{$('#modeM').hidden=!o;$('#modeB').setAttribute('aria-expanded',String(!!o));if(o)$('#modeM button').focus()};
 $('#modeB').onclick=e=>{e.stopPropagation();modeMenu($('#modeM').hidden)};
