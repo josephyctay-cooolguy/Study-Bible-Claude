@@ -865,7 +865,7 @@ async function openChapter(o,c,v,stay){
   if(BI[o]==null)return;
   c=Math.max(1,Math.min(c,BOOKS[BI[o]][2].length));
   pos={b:o,c};LS.set('pos',pos);{const r=LS.get('rec',[]).filter(x=>!(x.b===o&&x.c===c));r.unshift({b:o,c,v:v||1,t:Date.now()});LS.set('rec',r.slice(0,12))}
-  if(!stay&&view!=='read')go('read');
+  const switched=!stay&&view!=='read';if(switched)go('read');
   $('#curTxt').textContent=refLabel(o,c);
   const box=$('#text');box.innerHTML='<p class="load">Loading '+esc(refLabel(o,c))+'…</p>';$('#cfoot').innerHTML='';
   let data;
@@ -889,7 +889,9 @@ async function openChapter(o,c,v,stay){
   if(nx)$('#nextC').onclick=()=>openChapter(nx[0],nx[1]);
   if(v){const toV=()=>{const el=box.querySelector(`.v[data-v="${v}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}};toV();
     /* closing the picker steps the history back; the browser then restores the old scroll position, so go to the verse again once that has finished */
-    if(NAV.busy)NAV.q.push(()=>setTimeout(()=>{if(pos.b===o&&pos.c===c)toV()},60));}
+    if(NAV.busy)NAV.q.push(()=>setTimeout(()=>{if(pos.b===o&&pos.c===c)toV()},60));
+    /* coming from another tab (search results, a situation, a study note): switching to the reader scrolls the page to the top once the tab change finishes, so go to the verse again after it */
+    else if(switched){const again=()=>{if(pos.b===o&&pos.c===c&&view==='read')toV()};setTimeout(again,80);setTimeout(again,350)}}
   else if(!stay)window.scrollTo(0,0);
 }
 $('#text').addEventListener('click',e=>{const pn=e.target.closest('.pn');if(pn){openPerson(pn.dataset.pn,pos.b);return}const s=e.target.closest('.v');if(s)openVerse(+s.dataset.v,s)});
