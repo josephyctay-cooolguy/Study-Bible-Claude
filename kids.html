@@ -289,7 +289,14 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:4px solid var(
 <!-- EXPLORE, MAPS, TREASURES -->
 <style>
 .xgrid{display:grid;gap:14px;margin-top:14px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:700px){.xgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:700px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:14px}
+.fbtn{background:var(--card);border:4px solid var(--line);border-radius:22px;box-shadow:0 5px 0 var(--line);padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink)}
+.fbtn svg{width:64px;height:64px}.fbtn b{font:800 18px/1.15 "Baloo 2","PingFang SC",sans-serif;text-align:center}
+.f1h{display:flex;align-items:center;gap:12px}.f1h svg{width:72px;height:72px;flex:none}.f1h h2{font-size:clamp(28px,6vw,38px);margin:0}
+.f1vs{margin-top:14px}.f1v{border-top:3px dashed var(--line);padding:12px 0}.f1v p{margin:0;font-size:var(--rf,21px);line-height:1.55;font-weight:600;padding:3px 6px;border-radius:10px}
+.f1ref{margin-top:6px;background:none;border:0;padding:4px 0;min-height:0;font-weight:800;color:var(--sky);display:inline-flex;align-items:center;gap:2px}.f1ref svg{width:18px;height:18px}
+.f1v p.now{background:var(--hi);box-shadow:0 0 0 3px var(--sun)}
 .xt{border:4px solid var(--line);border-radius:24px;box-shadow:0 6px 0 var(--line);padding:0;overflow:hidden;text-align:start;color:#23203a}
 .xt svg{display:block;width:100%;aspect-ratio:16/9;border-bottom:4px solid var(--line)}
 .xt div{padding:10px 14px 14px}.xt b{font:800 24px/1.1 "Baloo 2","PingFang SC",sans-serif;display:block}.xt span{font-weight:700}
@@ -332,6 +339,8 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:4px solid var(
 <div class="mapWrap"><div id="mapBox"></div><div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zR" aria-label="Reset map" style="font-size:14px">1:1</button></div></div>
 <div class="mcap" id="mcap"></div><div class="rchips" id="rchips"></div></main>
 <main id="v-treasures" class="view" hidden><button class="btn w" id="trBack"></button><h2 id="trT" style="font-size:34px;margin-top:12px"></h2><p class="say" id="trSay" style="margin-top:10px"></p><div class="tgrid" id="tgrid"></div></main>
+<main id="v-feel" class="view" hidden><button class="btn w" id="feelBack"></button><h2 id="feelT" style="font-size:34px;margin-top:12px"></h2><p class="say" id="feelSay" style="margin-top:10px"></p><div class="fgrid" id="fgrid"></div></main>
+<main id="v-feelone" class="view" hidden><button class="btn w" id="f1Back"></button><div class="card" id="f1Card" style="margin-top:12px;padding:16px 18px 18px"></div></main>
 <main id="v-treasure" class="view" hidden><button class="btn w" id="tBack"></button><div class="card hbig" id="tCard" style="margin-top:12px"></div></main>
 
 <!-- ME -->
@@ -427,7 +436,7 @@ const U={app:["Study Bible Kids","儿童研读圣经"],grown:["Grown-ups","大�
  src:["Bible text: Berean Standard Bible (BSB) and Chinese Union Version (和合本, Simplified). Stories, intros and word meanings are written in simple words for children.","经文：伯里亚标准译本（BSB）及和合本（简体）。故事、书卷介绍和字词解释以简单的语言为儿童编写。"],
  reset:["Start over","重新开始"],
  tabExplore:["Explore","探索"],dsT:["Text size, theme and language","字体大小、主题和语言"],close:["Close","关闭"],dsSize:["Text size","字体大小"],dsSmaller:["Smaller text","缩小字体"],dsBigger:["Bigger text","放大字体"],dsLang:["Language · 语言","语言 · Language"],dsLay:["Bible text layout","经文排版"],dsPara:["Paragraphs","分段"],dsVerse:["Verse by verse","逐节"],themeT:["Light or dark","浅色或深色"],thAuto:["Auto","自动"],thLight:["Light","浅色"],thDark:["Dark","深色"],thHint:["Auto follows your phone. This setting is shared with the grown-ups’ Study Bible.","“自动”会跟随手机的设置。这个设置与大人版研读本圣经共用。"],jvOn:["Journey voice: on","旅程朗读：开"],jvOff:["Journey voice: off","旅程朗读：关"],photo:["Photo","照片"],toMain:["Go to the grown-ups’ Study Bible","前往大人版研读本圣经"],mKids:["Study Bible Kids","儿童研读圣经"],mKidsS:["Bright and simple, for ages 7–11","活泼简单，适合七至十一岁"],mMain:["Study Bible","研读本圣经"],mMainS:["The grown-ups’ version","大人版"],exT:["Explore","探索"],exSay:["Meet Bible heroes, follow journeys on maps, and discover real treasures that people have dug up!","认识圣经人物，在地图上跟着他们旅行，还能发现人们挖出来的真实宝物！"],
- xHeroes:["Meet 44 people who trusted God","认识四十四位信靠神的人"],xMaps:["Bible maps","圣经地图"],xMapsS:["7 maps with journeys to follow","七张地图，跟着旅程走"],xTre:["Treasure Hunt","寻宝探险"],xTreS:["Real discoveries from Bible times","圣经时代的真实发现"],
+ xHeroes:["Meet 44 people who trusted God","认识四十四位信靠神的人"],xMaps:["Bible maps","圣经地图"],xMapsS:["7 maps with journeys to follow","七张地图，跟着旅程走"],xTre:["Treasure Hunt","寻宝探险"],xFeel:["When I feel…","当我觉得……"],xFeelS:["Bible verses for how you feel","适合你心情的经文"],feelT:["When I feel…","当我觉得……"],feelSay:["How do you feel today? Pick one, and hear what God says to you.","你今天觉得怎样？选一个，听听神对你说什么。"],f1Say:["God knows how you feel. Here is what He says:","神知道你的感受。祂这样说："],f1Pray:["Now tell Jesus how you feel. He is listening!","现在把你的感觉告诉耶稣，祂正在听！"],xTreS:["Real discoveries from Bible times","圣经时代的真实发现"],
  mapsT:["Bible maps","圣经地图"],explore:["Explore","探索"],play:["Play the journey","播放旅程"],playing:["Playing…","播放中……"],tapPin:["Tap a pin to find out what happened there.","点一点地图上的标记，看看那里发生了什么。"],
  readCh:["Read about it","去读一读"],noRoute:["This map has no journey route. Tap the places to explore!","这张地图没有旅程路线，点一点各个地方来探索吧！"],
  trT:["Bible Treasure Hunt","圣经寻宝探险"],trSay:["These are real things people have discovered by digging in Bible lands. Each one helps us understand the Bible’s story!","这些都是人们在圣经之地挖掘出来的真实物品。每一样都帮助我们明白圣经的故事！"],
@@ -531,14 +540,14 @@ const ding=()=>tone([[660,.12],[880,.12],[1320,.25]]),boop=()=>tone([[300,.18],[
 function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const box=$("confetti"),cs=["#ff5b5b","#ffcd38","#2f9ff0","#86cf63","#b48ad8","#ff9a3d"];let h="";for(let i=0;i<90;i++)h+=`<i style="left:${Math.random()*100}%;background:${cs[i%6]};animation-delay:${(Math.random()*.8).toFixed(2)}s;animation-duration:${(2+Math.random()*1.5).toFixed(2)}s"></i>`;box.innerHTML=h;setTimeout(()=>box.innerHTML="",4200)}
 
 /* ---------- navigation ---------- */
-const VIEWS=["home","bible","book","read","stories","story","heroes","hero","explore","maps","map","treasures","treasure","me"];
+const VIEWS=["home","bible","book","read","stories","story","heroes","hero","explore","maps","map","treasures","treasure","feel","feelone","me"];
 const TABS=[["home","tabHome"],["bible","tabBible"],["stories","tabStories"],["explore","tabExplore"],["me","tabMe"]];
 const TABICO={home:()=>svg(40,40,`<path d="M6,20 L20,8 L34,20 V34 H6Z" fill="#ffcd38" stroke="${L}" stroke-width="3" stroke-linejoin="round"/><rect x="16" y="22" width="8" height="12" fill="#ff5b5b" stroke="${L}" stroke-width="2.5"/>`),
  bible:()=>svg(40,40,`<path d="M6,9 Q13,6 20,10 Q27,6 34,9 V32 Q27,29 20,33 Q13,29 6,32Z" fill="#7cc8ff" stroke="${L}" stroke-width="3" stroke-linejoin="round"/><path d="M20,10 V33" stroke="${L}" stroke-width="2.5"/>`),
  stories:()=>svg(40,40,`<rect x="5" y="8" width="30" height="24" rx="5" fill="#ff9a3d" stroke="${L}" stroke-width="3"/><path d="M5,20 H35 M20,8 V32" stroke="${L}" stroke-width="2.5"/>`),
  explore:()=>svg(40,40,`<circle cx="20" cy="20" r="15" fill="#7cc8ff" stroke="${L}" stroke-width="3"/><path d="M20,8 L24,20 L20,32 L16,20Z" fill="#ff5b5b" stroke="${L}" stroke-width="2"/><circle cx="20" cy="20" r="2.5" fill="#fff"/>`),
  me:()=>svg(40,40,`<path d="M13,4 L20,14 L27,4" stroke="#2f9ff0" stroke-width="5" fill="none"/>`+star(20,24,13))};
-let VIEW="home",ARG=null;const TABOF={book:"bible",read:"bible",story:"stories",heroes:"explore",hero:"explore",maps:"explore",map:"explore",treasures:"explore",treasure:"explore"};
+let VIEW="home",ARG=null;const TABOF={book:"bible",read:"bible",story:"stories",heroes:"explore",hero:"explore",maps:"explore",map:"explore",treasures:"explore",treasure:"explore",feel:"explore",feelone:"explore"};
 function show(v){hush();if(SHEET_OPEN())$("sheet").hidden=true;$("confetti").innerHTML="";VIEWS.forEach(k=>$("v-"+k).hidden=k!=v);VIEW=v;
  const tab=TABOF[v]||v;
  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.v==tab?"page":"false"));scrollTo(0,0)}
@@ -552,7 +561,7 @@ function route(){const h=location.hash.slice(1)||"home",[v,a,b]=h.split("-");
  if(v=="book"&&KB[a])openBook(a);else if(v=="read"&&KB[a])openRead(a,+b||1);else if(v=="story"){const i=ST.findIndex(s=>s.id==a);if(i<0)openStories();else if(b=="done"){if(!(VIEW=="story"&&cur&&cur.i==i))openStory(i,0)}else{const np=ST[i].panels.length,stp=b=="q"?np+1:Math.max(0,Math.min(np,+b||0));if(VIEW=="story"&&cur&&cur.i==i&&cur.step!==stp){stepTo(stp)}else openStory(i,stp)}}
  else if(v=="hero"){const i=KH.findIndex(x=>x[0]==a);i>=0?openHero(i):openHeroes()}
  else if(v=="map"&&a)openMap(a);else if(v=="treasure"){const i=KT.findIndex(x=>x[0]==a);i>=0?openTreasure(i):openTreasures()}
- else if(v=="explore")openExplore();else if(v=="maps")openMaps();else if(v=="treasures")openTreasures();
+ else if(v=="feel")a?openFeelOne(a):openFeel();else if(v=="explore")openExplore();else if(v=="maps")openMaps();else if(v=="treasures")openTreasures();
  else if(v=="bible")openBible();else if(v=="stories")openStories();else if(v=="heroes")openHeroes();else if(v=="me")openMe();else openHome()}
 
 /* ---------- display sheet (Aa): text size, theme, language, layout ---------- */
@@ -744,10 +753,35 @@ function openHero(i){show("hero");const h=KH[i],x=KHX[h[0]]||{};$("heroBack").in
  if($("hrd"))$("hrd").onclick=e=>speakItems([{t:nm+"。"},{t:zh()?h[8]:h[7]}].concat((x.s||[]).map(p=>({t:Z(p)}))).concat([{t:u("didyou")+" "+Z(x.d)}]),e.currentTarget);
 }
 
+/* ---------- When I feel… (data/moments.json, "k" list) ---------- */
+let FEEL=null,FEELP=null;
+const loadFeel=()=>FEELP||(FEELP=fetch("data/moments.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>FEEL=d.k).catch(e=>{FEELP=null;throw e}));
+const FACE={scared:["#ffd36e","o","worry"],worried:["#ffd36e","wob","worry"],sad:["#9fd0ff","frown","",1],angry:["#ff8a7a","frown","angry"],happy:["#ffd36e","big",""],thankful:["#ffd36e","smile","",0,1],lonely:["#c9b8ff","frown","worry"],sorry:["#ffc2a8","flat","worry"],jealous:["#a8e6a1","flat","side"],mean:["#9fd0ff","frown","worry",1],exam:["#ffd36e","flat","worry"],newschool:["#ffd36e","smile",""],sick:["#b8e6c9","wob","",0,0,1],missing:["#9fd0ff","frown","",1]};
+function face(id,s=64){const[f,m,b,tear,closed,therm]=FACE[id]||["#ffd36e","smile",""];
+ const eyes=closed?`<path d="M20,28 Q24,24 28,28 M36,28 Q40,24 44,28" stroke="${L}" stroke-width="3" fill="none" stroke-linecap="round"/>`:b=="side"?`<circle cx="26" cy="28" r="3.6" fill="${L}"/><circle cx="42" cy="28" r="3.6" fill="${L}"/>`:`<circle cx="24" cy="28" r="3.6" fill="${L}"/><circle cx="40" cy="28" r="3.6" fill="${L}"/>`;
+ const br=b=="angry"?`<path d="M17,19 L28,23 M47,19 L36,23" stroke="${L}" stroke-width="3.2" stroke-linecap="round"/>`:b=="worry"?`<path d="M18,21 L27,18 M46,21 L37,18" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`:"";
+ const mo={o:`<ellipse cx="32" cy="45" rx="5" ry="6" fill="${L}"/>`,wob:`<path d="M21,46 Q25,42 29,46 Q33,50 37,46 Q41,42 44,46" stroke="${L}" stroke-width="3" fill="none" stroke-linecap="round"/>`,frown:`<path d="M22,48 Q32,39 42,48" stroke="${L}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`,big:`<path d="M19,39 Q32,56 45,39 Z" fill="#fff" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>`,smile:`<path d="M21,41 Q32,51 43,41" stroke="${L}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`,flat:`<path d="M23,45 H41" stroke="${L}" stroke-width="3.4" stroke-linecap="round"/>`}[m];
+ return svg(64,64,`<circle cx="32" cy="32" r="28" fill="${f}" stroke="${L}" stroke-width="3.5"/>${br}${eyes}${mo}${tear?`<path d="M44,32 Q47,38 44,41 Q41,38 44,32Z" fill="#5fb6ff" stroke="${L}" stroke-width="1.6"/>`:""}${therm?`<rect x="38" y="40" width="16" height="5" rx="2.5" fill="#fff" stroke="${L}" stroke-width="2" transform="rotate(-20 46 42)"/>`:""}`)}
+async function openFeel(){show("feel");$("feelBack").innerHTML=arrow(-1)+u("explore");$("feelBack").onclick=()=>go("explore");$("feelT").textContent=u("feelT");$("feelSay").textContent=u("feelSay");
+ $("fgrid").innerHTML=`<p class="loading">${u("loading")}</p>`;try{await loadFeel()}catch(e){$("fgrid").innerHTML=`<p class="loading">${u("loadFail")}</p>`;return}if(VIEW!="feel")return;
+ $("fgrid").innerHTML=FEEL.map(f=>`<button class="fbtn" data-f="${f[0]}">${face(f[0])}<b>${esc(zh()?f[2]:f[1])}</b></button>`).join("");
+ $("fgrid").querySelectorAll(".fbtn").forEach(b=>b.onclick=()=>go("feel-"+b.dataset.f))}
+async function openFeelOne(id){show("feelone");$("f1Back").innerHTML=arrow(-1)+u("feelT");$("f1Back").onclick=()=>go("feel");const card=$("f1Card");card.innerHTML=`<p class="loading">${u("loading")}</p>`;
+ try{await loadFeel()}catch(e){card.innerHTML=`<p class="loading">${u("loadFail")}</p>`;return}const f=FEEL.find(x=>x[0]==id);if(!f){go("feel");return}
+ const refs=f[3].map(r=>{const[c,ch,v]=r.split(".");const[a,b]=v.split("-").map(Number);return[c,+ch,a,b||a]});
+ try{await Promise.all([...new Set(refs.map(r=>r[0]))].map(loadBook))}catch(e){card.innerHTML=`<p class="loading">${u("loadFail")}</p>`;return}
+ if(VIEW!="feelone"||location.hash!="#feel-"+id)return;
+ const vs=refs.map(([c,ch,a,b])=>{const d=CACHE[(zh()?"zhs/":"")+c]||[];let t="";for(let v=a;v<=b;v++)t+=((d[ch-1]||[])[v-1]||"")+(zh()?"":" ");return{lab:`${bn(c)} ${ch}:${a}${b!=a?"–"+b:""}`,t:t.trim(),c,ch}});
+ card.innerHTML=`<div class="f1h">${face(id,80)}<h2>${esc(zh()?f[2]:f[1])}</h2></div><p class="say">${u("f1Say")}</p><button class="btn b spk" id="f1Read" aria-pressed="false">${spkIco()}<span>${u("read")}</span></button>
+  <div class="vs f1vs">${vs.map((x,i)=>`<div class="f1v"><p class="kv" data-i="${i}">${esc(x.t)}</p><button class="f1ref" data-c="${x.c}" data-n="${x.ch}">${esc(x.lab)} ${arrow(1)}</button></div>`).join("")}</div>
+  <p class="kpray">${heartIco()}${esc(u("f1Pray"))}</p>`;
+ const items=[...card.querySelectorAll(".kv")].map((p,i)=>({t:vs[i].t,el:p}));
+ $("f1Read").hidden=!canSpeak;$("f1Read").onclick=e=>speakItems([{t:(zh()?f[2]:f[1])+"。"}].concat(items),e.currentTarget);
+ card.querySelectorAll(".f1ref").forEach(b=>b.onclick=()=>go("read-"+b.dataset.c+"-"+b.dataset.n))}
 /* ---------- explore ---------- */
 async function openExplore(){show("explore");await loadMaps();if(VIEW!="explore")return;$("exT").textContent=u("exT");$("exSay").textContent=u("exSay");
  const sample=MAPS.find(m=>m.id=="exodus");
- const t=[["heroes","#ff9d9d",svg(400,225,`<g transform="translate(0 -40)">${heroArt(KH[20])}</g>`),"heroesT","xHeroes"],["maps","#7cc8ff",sample?mapSvg(sample,{mini:1}):svg(400,225,""),"xMaps","xMapsS"],["treasures","#ffcd38",svg(400,225,`<g transform="translate(0 -40)">${TDRAW.gate()}</g>`),"xTre","xTreS"]];
+ const t=[["heroes","#ff9d9d",svg(400,225,`<g transform="translate(0 -40)">${heroArt(KH[20])}</g>`),"heroesT","xHeroes"],["maps","#7cc8ff",sample?mapSvg(sample,{mini:1}):svg(400,225,""),"xMaps","xMapsS"],["treasures","#ffcd38",svg(400,225,`<g transform="translate(0 -40)">${TDRAW.gate()}</g>`),"xTre","xTreS"],["feel","#a8e6a1",svg(400,225,`<rect width="400" height="225" fill="#e9f9e4"/><g transform="translate(40 64) scale(1.5)">${face("happy").replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g><g transform="translate(152 64) scale(1.5)">${face("scared").replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g><g transform="translate(264 64) scale(1.5)">${face("sad").replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g>`),"xFeel","xFeelS"]];
  $("xgrid").innerHTML=t.map(([v,c,art,a,b])=>`<button class="xt" data-v="${v}" style="background:${c}">${art}<div><b>${u(a)}</b><span>${u(b)}</span></div></button>`).join("");
  $("xgrid").querySelectorAll(".xt").forEach(b=>b.onclick=()=>go(b.dataset.v));
 }
