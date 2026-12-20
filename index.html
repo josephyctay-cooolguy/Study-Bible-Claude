@@ -304,7 +304,12 @@ a{color:var(--lap)}
 .res{list-style:none;margin:0;padding:0 0 30px}
 #sf:empty{padding:0}#sstat:empty{margin:0}#res:empty{padding:0}
 #lm{padding:4px 0 34px}#lm>h3{font-size:24px;margin:10px 0 2px}#lm>p{margin:0 0 6px;color:var(--mut);font-size:14.5px}
-.lmg{margin:16px 0 0}.lmg h4{margin:0 0 8px;font-size:15px;letter-spacing:.02em;color:var(--pur)}
+.lmg{margin:10px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.lmg>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;font-weight:700;font-size:16px;color:var(--pur)}
+.lmg>summary::-webkit-details-marker{display:none}.lmg>summary small{display:block;font-size:13.5px;font-weight:500;color:var(--mut);margin-top:1px}.lmg>summary .n{margin-left:auto;font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}
+.lmg>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}
+.lmg[open]>summary::after{transform:rotate(-135deg);margin-top:4px}.lmg>.lmc{padding:2px 12px 14px}
+.lmall{display:flex;justify-content:flex-end;margin:6px 0 0}.lmall button{min-height:36px;padding:4px 10px;font-size:14px;font-weight:600;color:var(--pur);text-decoration:underline;text-underline-offset:3px}
 .lmc{display:flex;flex-wrap:wrap;gap:7px}.lmc button{min-height:40px;padding:5px 13px;border-radius:20px;background:var(--sand);font-size:15px;font-weight:600;text-align:left;line-height:1.25}
 .lmc button small{display:block;font-size:12.5px;font-weight:500;color:var(--mut)}
 #lmHit .lmh{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold) 16%,var(--bg));border-left:5px solid var(--gold)}
@@ -1163,8 +1168,12 @@ async function lmMatch(q){const box=$('#lmHit');if(!box)return;q=(q||'').trim();
 async function renderLMList(){const box=$('#lm');if(!box||box.dataset.done)return;
   try{await loadLM()}catch(e){box.innerHTML='<p class="hint">Could not load the life situations. Check your connection.</p>';return}
   const n=LIFE.g.reduce((a,g)=>a+g[3].length,0);
-  box.innerHTML=`<h3>Verses for life's moments</h3><p>${n} situations · 人生时刻经文. Tap one to read its verses, or type a feeling or situation above, such as “furious”, “nervous” or “考试”.</p>`+
-   LIFE.g.map(g=>`<div class="lmg"><h4>${esc(g[1])} · <span lang="zh">${esc(g[2])}</span></h4><div class="lmc">${g[3].map(lmBtn).join('')}</div></div>`).join('');box.dataset.done=1}
+  box.innerHTML=`<h3>Verses for life's moments</h3><p>${n} situations · 人生时刻经文. Open a group and tap a situation to read its verses, or type a feeling or situation above, such as “furious”, “nervous” or “考试”.</p>`+
+   `<div class="lmall"><button id="lmAll"></button></div>`+
+   LIFE.g.map(g=>`<details class="lmg" data-g="${g[0]}"${lmOpen().includes(g[0])?' open':''}><summary><span>${esc(g[1])}<small lang="zh">${esc(g[2])}</small></span><span class="n">${g[3].length}</span></summary><div class="lmc">${g[3].map(lmBtn).join('')}</div></details>`).join('');box.dataset.done=1;
+  const all=$('#lmAll'),gs=[...box.querySelectorAll('.lmg')],sync=()=>{const o=gs.filter(d=>d.open).map(d=>d.dataset.g);LS.set('lmOpen',o);all.textContent=o.length===gs.length?'Collapse all':'Expand all'};
+  gs.forEach(d=>d.addEventListener('toggle',sync));all.onclick=()=>{const open=!gs.every(d=>d.open);gs.forEach(d=>d.open=open);sync()};sync()}
+const lmOpen=()=>{const v=LS.get('lmOpen',[]);return Array.isArray(v)?v:[]};
 function openMoment(id){afterNav(()=>{lmPushed=true;location.hash='moment-'+id})}
 function lmBack(){if(lmPushed&&/^#moment-/.test(location.hash)){lmPushed=false;history.back()}else location.hash='search'}
 function lmParse(r){const[o,c,v]=r.split('.');const[a,b]=v.split('-').map(Number);return[o,+c,a,b||a]}
