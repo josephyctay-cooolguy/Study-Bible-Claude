@@ -170,44 +170,52 @@ a{color:var(--lap)}
 .modem b{display:block;font-size:16px}.modem small{display:block;font-size:13px;color:var(--mut)}
 @media (max-width:420px){#modeB{font-size:14px;padding:0 6px}}
 .hero .go2.kidgo{background:#ffcd38;color:#23203a}
+.hero{position:relative}.waa{position:absolute;top:calc(8px + env(safe-area-inset-top));right:10px;width:48px;height:44px;border-radius:22px;color:#fff;display:flex;align-items:baseline;justify-content:center;padding-top:9px;font-family:"EB Garamond",serif;font-weight:600}
+.waa span{font-size:22px}.waa small{font-size:16px}.waa:hover{background:rgba(255,255,255,.14)}
+#v-welcome .w2{display:block;margin-top:4px;font-size:.88em;opacity:.85;font-style:normal}
+.hero .vs .w2{font-family:inherit}.feat .w2{margin-top:3px}.note li .w2,.note h3 .w2{margin-top:2px}
+.lead.lz{margin-top:10px;font-size:15px;color:var(--mut)}
+#v-welcome:lang(zh) .hero h1{font-size:44px;letter-spacing:.04em}
 </style>
-<div class="hero"><div class="wrap">
-  <p class="kick">A companion for reading the whole Bible</p>
-  <h1>Study Bible</h1>
-  <p class="vs">“Your word is a lamp to my feet and a light to my path.”</p>
-  <p class="vr">Psalm 119:105</p>
-  <div class="btns"><button class="go1" data-wgo="read">Open the Bible</button><button class="go2 kidgo" data-kids><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="8" cy="11" r="4"/><circle cx="12" cy="8.5" r="4.5"/><circle cx="16" cy="11" r="4"/><circle cx="12" cy="14" r="5"/></g><ellipse cx="12" cy="12.5" rx="3.6" ry="4" fill="#4b1c46"/><circle cx="10.7" cy="12" r=".9" fill="#fff"/><circle cx="13.3" cy="12" r=".9" fill="#fff"/></svg>Kids mode</button><button class="go2" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Share this app</button></div>
-<div class="rel"><b>Knowing about Jesus is not the same as knowing Jesus.</b><p>This app gives you knowledge. Only He gives life — spend time with Him.</p><p class="zh">认识关于耶稣的知识，不等于认识耶稣。这个应用给你知识，唯有祂赐人生命——花时间亲近祂。</p><button class="rref" id="relRef">See John 5:39–40 · 参看 约翰福音 5:39–40</button></div>
+<div class="hero"><button class="waa" id="waaB" aria-label="Text size, theme and language"><span>A</span><small>a</small></button><div class="wrap">
+ <p class="kick" data-w="kick">A companion for reading the whole Bible</p>
+ <h1 data-w="title">Study Bible</h1>
+ <p class="vs" data-w="vs">“Your word is a lamp to my feet and a light to my path.”</p>
+ <p class="vr" data-w="vr">Psalm 119:105</p>
+ <div class="btns"><button class="go1" data-wgo="read"><span data-w="go1">Open the Bible</span></button><button class="go2 kidgo" data-kids><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="8" cy="11" r="4"/><circle cx="12" cy="8.5" r="4.5"/><circle cx="16" cy="11" r="4"/><circle cx="12" cy="14" r="5"/></g><ellipse cx="12" cy="12.5" rx="3.6" ry="4" fill="#4b1c46"/><circle cx="10.7" cy="12" r=".9" fill="#fff"/><circle cx="13.3" cy="12" r=".9" fill="#fff"/></svg><span data-w="kids">Kids mode</span></button><button class="go2" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span data-w="share">Share this app</span></button></div>
+<div class="rel"><b data-w="relB">Knowing about Jesus is not the same as knowing Jesus.</b><p data-w="relP">This app gives you knowledge. Only He gives life — spend time with Him.</p><button class="rref" id="relRef" data-w="relRef">See John 5:39–40</button></div>
 </div></div>
 <div class="wrap wl">
-  <h2>What it is for</h2>
-  <p class="lead">Study Bible helps you read Scripture and understand it in its setting. Next to the text you get background on every book, notes on key passages, and the history, places and people behind what you are reading. It works on a phone or a computer, with no sign-in and no app to install.</p>
-  <h2>What is inside</h2>
-  <div class="feat">
-    <button data-wgo="read"><b>The whole Bible</b><span>All 66 books in the Berean Standard Bible and the Chinese Union Version (和合本, 简体 or 繁體), on their own or side by side, set in paragraphs with section headings, with links to compare any verse in the NKJV and the NIV.</span></button>
-    <button data-wgo="read"><b>Study notes</b><span>An introduction to every book, a summary of every chapter and about 500 notes on key passages, with cross-references.</span></button>
-    <button data-wgo="timeline"><b>Timeline and chart</b><span>Kings, kingdoms, prophets, Jesus and the apostles in order, with a scaled chart showing who lived at the same time.</span></button>
-    <button data-wgo="maps"><b>Maps and pictures</b><span>Seven maps of Bible lands and journeys, on real terrain where your device allows, and drawings of the tabernacle and the temples.</span></button>
-    <button data-wgo="maps"><b>Harmony of the Gospels</b><span>The events of Jesus’ life, with where each one appears in Matthew, Mark, Luke and John.</span></button>
-    <button data-wgo="maps"><b>Archaeology</b><span>Discoveries and ancient writings that shed light on the Bible, each linked to its verses.</span></button>
-    <button data-wgo="maps"><b>Bible dictionary</b><span>Plain meanings of 340 Bible words, plus 3,961 entries from Easton’s Bible Dictionary. Tap a verse to see the words in it.</span></button>
-    <button data-wgo="maps"><b>People of the Bible</b><span>Over 230 short profiles. Tap a name in the text to see who they were, and find them on the timeline.</span></button>
-    <button data-wgo="search"><b>Search</b><span>Find verses by words in any order, even with a spelling slip or old KJV wording.</span></button>
-    <button data-wgo="saved"><b>Your highlights and notes</b><span>Highlight, bookmark and add notes to verses. They are saved on your own device only.</span></button>
-  </div>
-  <div class="note">
-    <h3>Please note</h3>
-    <ul>
-      <li>This app is for personal Bible study only. Please share it only with family, friends and church members for their own study. It is not for commercial use, sale, or wide public distribution.</li>
-      <li>It is intended for Christian and non-Muslim readers.</li>
-      <li>The Bible text is the Berean Standard Bible, which is in the public domain. The NKJV and NIV are not included; their links open Bible Gateway, and those texts belong to their publishers.</li>
-      <li>The notes, profiles, dictionary, maps and pictures were written for this app with the help of AI. They are study aids, not the official teaching of any church, and may contain mistakes. Please check them against Scripture and with your church leaders.</li>
-      <li>The Chinese text is the Chinese Union Version (和合本, 1919), in the public domain; the simplified characters are converted from the traditional text.</li>
-      <li>Easton’s Bible Dictionary (1897) is in the public domain. Paragraph breaks follow the World English Bible, also public domain. Terrain map tiles © Esri.</li>
-      <li>The app is provided as is, without any warranty.</li>
-    </ul>
-  </div>
-  <p class="comp">Compiled by Joseph</p>
+ <h2 data-w="h2for">What it is for</h2>
+ <p class="lead" data-w="lead">Study Bible helps you read Scripture and understand it in its setting. Next to the text you get background on every book, notes on key passages, and the history, places and people behind what you are reading. It works on a phone or a computer, with no sign-in and no app to install.</p>
+ <p class="lead lz" data-w="leadZh" hidden></p>
+ <h2 data-w="h2in">What is inside</h2>
+ <div class="feat">
+ <button data-wgo="read"><b data-w="f1b">The whole Bible</b><span data-w="f1s">All 66 books in the Berean Standard Bible and the Chinese Union Version (和合本, 简体 or 繁體), on their own or side by side, set in paragraphs with section headings, with links to compare any verse in the NKJV and the NIV.</span></button>
+ <button data-wgo="read"><b data-w="f2b">Study notes</b><span data-w="f2s">An introduction to every book, a summary of every chapter and about 500 notes on key passages, with cross-references.</span></button>
+ <button data-wgo="timeline"><b data-w="f3b">Timeline and chart</b><span data-w="f3s">Kings, kingdoms, prophets, Jesus and the apostles in order, with a scaled chart showing who lived at the same time.</span></button>
+ <button data-wgo="maps"><b data-w="f4b">Maps and pictures</b><span data-w="f4s">Seven maps of Bible lands and journeys, on real terrain where your device allows, and drawings of the tabernacle and the temples.</span></button>
+ <button data-wgo="explore-harmony"><b data-w="f5b">Harmony of the Gospels</b><span data-w="f5s">The events of Jesus’ life, with where each one appears in Matthew, Mark, Luke and John.</span></button>
+ <button data-wgo="explore-arch"><b data-w="f6b">Archaeology</b><span data-w="f6s">Discoveries and ancient writings that shed light on the Bible, each linked to its verses.</span></button>
+ <button data-wgo="explore-dict"><b data-w="f7b">Bible dictionary</b><span data-w="f7s">Plain meanings of 340 Bible words, plus 3,961 entries from Easton’s Bible Dictionary. Tap a verse to see the words in it.</span></button>
+ <button data-wgo="explore-people"><b data-w="f8b">People of the Bible</b><span data-w="f8s">Over 230 short profiles. Tap a name in the text to see who they were, and find them on the timeline.</span></button>
+ <button data-wgo="search"><b data-w="f11b">Verses for life’s moments</b><span data-w="f11s">63 situations, from anger and worry to exams, weddings and grief, each with verses to read. Type a feeling such as “furious” or “nervous” to find them.</span></button>
+ <button data-wgo="search"><b data-w="f9b">Search</b><span data-w="f9s">Find verses by words in any order, even with a spelling slip or old KJV wording.</span></button>
+ <button data-wgo="saved"><b data-w="f10b">Your highlights and notes</b><span data-w="f10s">Highlight, bookmark and add notes to verses. They are saved on your own device only.</span></button>
+ </div>
+ <div class="note">
+ <h3 data-w="noteH">Please note</h3>
+ <ul>
+ <li data-w="n1">This app is for personal Bible study only. Please share it only with family, friends and church members for their own study. It is not for commercial use, sale, or wide public distribution.</li>
+ <li data-w="n2">It is intended for Christian and non-Muslim readers.</li>
+ <li data-w="n3">The Bible text is the Berean Standard Bible, which is in the public domain. The NKJV and NIV are not included; their links open Bible Gateway, and those texts belong to their publishers.</li>
+ <li data-w="n4">The notes, profiles, dictionary, maps and pictures were written for this app with the help of AI. They are study aids, not the official teaching of any church, and may contain mistakes. Please check them against Scripture and with your church leaders.</li>
+ <li data-w="n5">The Chinese text is the Chinese Union Version (和合本, 1919), in the public domain; the simplified characters are converted from the traditional text.</li>
+ <li data-w="n6">Easton’s Bible Dictionary (1897) is in the public domain. Paragraph breaks follow the World English Bible, also public domain. Terrain map tiles © Esri.</li>
+ <li data-w="n7">The app is provided as is, without any warranty.</li>
+ </ul>
+ </div>
+ <p class="comp">Compiled by Joseph</p>
 </div>
 </section>
 <section class="view" id="v-read">
@@ -1161,19 +1169,23 @@ function lmScore(q){if(!LMIDX)lmBuild();const zq=q.replace(/\s+/g,'');const cjk=
     else for(const w of toks){let best=0;for(const k of e.en){if(k===w){best=3;break}if(w.length>=4&&k.length>=4&&(k.startsWith(w)||w.startsWith(k)))best=Math.max(best,2);else if(w.length>=5&&k.length>=4&&lmDist1(w,k))best=Math.max(best,1)}s+=best}
     if(s)out.push([s,e])}
   out.sort((a,b)=>b[0]-a[0]);if(!out.length)return [];const top=out[0][0];return out.filter(x=>x[0]>=Math.max(1,top-1)).slice(0,8).map(x=>x[1].t)}
-const lmBtn=t=>`<button data-lm="${t[0]}">${esc(t[1])}<small lang="zh">${esc(t[2])}</small></button>`;
+const LMS={"head": ["Verses for life’s moments", "人生时刻经文", "人生時刻經文"], "desc": ["{n} situations. Open a group and tap a situation to read its verses, or type a feeling or situation above, such as “furious” or “nervous”.", "共{n}种处境。打开一个类别，点选一种处境就能读到相关经文；也可以在上面输入感受或处境，例如“生气”或“考试”。", "共{n}種處境。打開一個類別，點選一種處境就能讀到相關經文；也可以在上面輸入感受或處境，例如“生氣”或“考試”。"], "hit": ["Verses for this situation", "相关的人生处境", "相關的人生處境"], "exp": ["Expand all", "全部展开", "全部展開"], "col": ["Collapse all", "全部收起", "全部收起"], "back": ["‹ All situations", "‹ 所有处境", "‹ 所有處境"], "note": ["Tap a verse to read it in its chapter. These verses are a starting point: read them slowly, and bring this situation to God in prayer.", "点一节经文，就能在整章中阅读。这些经文只是开始：慢慢读，并把这个处境带到神面前祷告。", "點一節經文，就能在整章中閱讀。這些經文只是開始：慢慢讀，並把這個處境帶到神面前禱告。"]};
+const lmT=(k,n)=>{const w=LMS[k],c=w[ZHS?1:2];let s=LANG==='en'?w[0]:LANG==='zh'?c:w[0]+' · '+c;return n!=null?s.replace(/\{n\}/g,n):s};
+const lmName=(en,zs,zt)=>{const c=esc(ZHS?zs:(zt||zs));return LANG==='en'?esc(en):LANG==='zh'?c:esc(en)+`<small lang="zh">${c}</small>`};
+const lmBtn=t=>`<button data-lm="${t[0]}">${lmName(t[1],t[2],t[6])}</button>`;
+function lmLang(){const box=$('#lm');if(box){box.dataset.done='';if(!box.hidden)renderLMList()}const m=/^#moment-(.+)/.exec(location.hash);if(m)showMoment(m[1]);const q=$('#q');if(q&&q.value.trim())lmMatch(q.value)}
 async function lmMatch(q){const box=$('#lmHit');if(!box)return;q=(q||'').trim();
   if(!q){box.innerHTML='';$('#lm').hidden=false;renderLMList();return}
   $('#lm').hidden=true;try{await loadLM()}catch(e){box.innerHTML='';return}
   if(parseRef(q)){box.innerHTML='';return}
-  const hits=lmScore(q);box.innerHTML=hits.length?`<div class="lmh"><p>Verses for this situation · 相关经文</p><div class="lmc">${hits.map(lmBtn).join('')}</div></div>`:''}
+  const hits=lmScore(q);box.innerHTML=hits.length?`<div class="lmh"><p>${esc(lmT('hit'))}</p><div class="lmc">${hits.map(lmBtn).join('')}</div></div>`:''}
 async function renderLMList(){const box=$('#lm');if(!box||box.dataset.done)return;
   try{await loadLM()}catch(e){box.innerHTML='<p class="hint">Could not load the life situations. Check your connection.</p>';return}
   const n=LIFE.g.reduce((a,g)=>a+g[3].length,0);
-  box.innerHTML=`<h3>Verses for life's moments</h3><p>${n} situations · 人生时刻经文. Open a group and tap a situation to read its verses, or type a feeling or situation above, such as “furious”, “nervous” or “考试”.</p>`+
+  box.innerHTML=`<h3>${esc(LANG==='zh'?lmT('head'):LMS.head[0])}</h3><p>${esc(lmT('desc',n))}</p>`+
    `<div class="lmall"><button id="lmAll"></button></div>`+
-   LIFE.g.map(g=>`<details class="lmg" data-g="${g[0]}"${lmOpen().includes(g[0])?' open':''}><summary><span>${esc(g[1])}<small lang="zh">${esc(g[2])}</small></span><span class="n">${g[3].length}</span></summary><div class="lmc">${g[3].map(lmBtn).join('')}</div></details>`).join('');box.dataset.done=1;
-  const all=$('#lmAll'),gs=[...box.querySelectorAll('.lmg')],sync=()=>{const o=gs.filter(d=>d.open).map(d=>d.dataset.g);LS.set('lmOpen',o);all.textContent=o.length===gs.length?'Collapse all':'Expand all'};
+   LIFE.g.map(g=>`<details class="lmg" data-g="${g[0]}"${lmOpen().includes(g[0])?' open':''}><summary><span>${lmName(g[1],g[2],g[4])}</span><span class="n">${g[3].length}</span></summary><div class="lmc">${g[3].map(lmBtn).join('')}</div></details>`).join('');box.dataset.done=1;
+  const all=$('#lmAll'),gs=[...box.querySelectorAll('.lmg')],sync=()=>{const o=gs.filter(d=>d.open).map(d=>d.dataset.g);LS.set('lmOpen',o);all.textContent=LANG==='zh'?(o.length===gs.length?lmT('col'):lmT('exp')):(o.length===gs.length?'Collapse all':'Expand all')};
   gs.forEach(d=>d.addEventListener('toggle',sync));all.onclick=()=>{const open=!gs.every(d=>d.open);gs.forEach(d=>d.open=open);sync()};sync()}
 const lmOpen=()=>{const v=LS.get('lmOpen',[]);return Array.isArray(v)?v:[]};
 function openMoment(id){afterNav(()=>{lmPushed=true;location.hash='moment-'+id})}
@@ -1182,18 +1194,18 @@ function lmParse(r){const[o,c,v]=r.split('.');const[a,b]=v.split('-').map(Number
 async function showMoment(id){const sv=$('#v-search'),d=$('#lmD');
   if(!id){sv.classList.remove('lmon');d.hidden=true;if(!$('#q').value.trim()){$('#lm').hidden=false;renderLMList()}return}
   sv.classList.add('lmon');d.hidden=false;d.innerHTML='<p class="hint">Loading…</p>';window.scrollTo(0,0);
-  const fail=m=>{d.innerHTML=`<button class="back" id="lmB">‹ All situations</button><p class="hint">${m}</p>`;$('#lmB').onclick=lmBack};
+  const fail=m=>{d.innerHTML=`<button class="back" id="lmB">${esc(LANG==='zh'?lmT('back'):'‹ All situations')}</button><p class="hint">${m}</p>`;$('#lmB').onclick=lmBack};
   try{await loadLM()}catch(e){fail('Could not load. Check your connection.');return}
   const f=lmFind(id);if(!f){location.replace('#search');return}const[t,g]=f;
   const refs=t[3].map(lmParse),ZH=LANG!=='en';
   try{await Promise.all([...new Set(refs.map(r=>r[0]))].map(o=>Promise.all([LANG!=='zh'?loadBook(o):null,ZH?loadZh(o):null])))}catch(e){fail('Could not load the verses. Check your connection.');return}
   if(location.hash!=='#moment-'+id)return;
   const zk=o=>zcache[(ZHS?'s':'t')+o];
-  const zf=LANG==='zh';d.innerHTML=`<button class="back" id="lmB">‹ All situations</button><h3${zf?' lang="zh"':''}>${esc(zf?t[2]:t[1])}</h3><p class="lmzh"${zf?'':' lang="zh"'}>${esc(zf?t[1]:t[2])}</p><p class="lmgp">${esc(g[1])} · <span lang="zh">${esc(g[2])}</span></p>`+
+  const zf=LANG==='zh',tz=ZHS?t[2]:(t[6]||t[2]),gz=ZHS?g[2]:(g[4]||g[2]);d.innerHTML=`<button class="back" id="lmB">${esc(zf?lmT('back'):'‹ All situations')}</button><h3${zf?' lang="zh"':''}>${esc(zf?tz:t[1])}</h3>${LANG==='both'?`<p class="lmzh" lang="zh">${esc(tz)}</p>`:''}<p class="lmgp">${LANG==='en'?esc(g[1]):LANG==='zh'?esc(gz):esc(g[1])+' · <span lang="zh">'+esc(gz)+'</span>'}</p>`+
    refs.map(([o,c,a,b])=>{const lab=(LANG==='zh'?zname(o):bname(o))+' '+c+':'+a+(b!==a?'–'+b:'');let en='',zh='';
      for(let v=a;v<=b;v++){const n=b!==a?`<sup>${v}</sup>`:'';if(LANG!=='zh'){const x=((cache[o]||[])[c-1]||[])[v-1];if(x)en+=n+fmt(x)+' '}if(ZH){const x=((zk(o)||[])[c-1]||[])[v-1];if(x)zh+=n+esc(x)}}
      return `<button class="lmv" data-r="${o}.${c}.${a}"><div class="rf">${esc(lab)}${LANG==='both'?' · <span lang="zh">'+esc(zname(o))+'</span>':''}</div>${LANG!=='zh'?`<div class="rt">${en}</div>`:''}${ZH?`<div class="rt${LANG==='both'?' zt':''}" lang="zh">${zh}</div>`:''}</button>`}).join('')+
-   `<p class="lmnote">Tap a verse to read it in its chapter. These verses are a starting point: read them slowly, and bring this situation to God in prayer.</p>`;
+   `<p class="lmnote">${esc(LANG==='zh'?lmT('note'):LMS.note[0])}</p>`;
   $('#lmB').onclick=lmBack}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lm]');if(b){openMoment(b.dataset.lm);return}const v=e.target.closest('#lmD .lmv');if(v){const[o,c,n]=v.dataset.r.split('.');openChapter(o,+c,+n)}});
 {let lmT=0;$('#q').addEventListener('input',()=>{clearTimeout(lmT);lmT=setTimeout(()=>{const q=$('#q').value;if(!q.trim()){['#res','#sf','#sx'].forEach(s=>$(s).innerHTML='');$('#sstat').textContent=''}lmMatch(q)},180)})}
@@ -1617,7 +1629,18 @@ async function start(d){
 }
 /* ---------- cover page and sharing ---------- */
 const SHARE_URL='https://josephyctay-cooolguy.github.io/Study-Bible-Claude/';
-$('#v-welcome').addEventListener('click',e=>{const b=e.target.closest('[data-wgo]');if(b){LS.set('seen',1);go(b.dataset.wgo);if(b.dataset.wgo==='read')openPicker()}});
+$('#v-welcome').addEventListener('click',e=>{const b=e.target.closest('[data-wgo]');if(b){LS.set('seen',1);const g=b.dataset.wgo;
+  /* a sub-page of Explore opens straight to that section, and Back returns here */
+  if(/^explore-/.test(g))subPushed=true;go(g);if(g==='read')openPicker()}});
+const WEL={"kick": ["A companion for reading the whole Bible", "陪伴你读完整本圣经的好帮手", "陪伴你讀完整本聖經的好幫手"], "title": ["Study Bible", "研读本圣经", "研讀本聖經"], "vs": ["“Your word is a lamp to my feet and a light to my path.”", "「你的话是我脚前的灯，是我路上的光。」", "「你的話是我腳前的燈，是我路上的光。」"], "vr": ["Psalm 119:105", "诗篇 119:105", "詩篇 119:105"], "go1": ["Open the Bible", "打开圣经", "打開聖經"], "kids": ["Kids mode", "儿童模式", "兒童模式"], "share": ["Share this app", "分享这个应用", "分享這個應用"], "relB": ["Knowing about Jesus is not the same as knowing Jesus.", "认识关于耶稣的知识，不等于认识耶稣。", "認識關於耶穌的知識，不等於認識耶穌。"], "relP": ["This app gives you knowledge. Only He gives life — spend time with Him.", "这个应用给你知识，唯有祂赐人生命——花时间亲近祂。", "這個應用給你知識，唯有祂賜人生命——花時間親近祂。"], "relRef": ["See John 5:39–40", "参看 约翰福音 5:39–40", "參看 約翰福音 5:39–40"], "h2for": ["What it is for", "这个应用的用途", "這個應用的用途"], "lead": ["Study Bible helps you read Scripture and understand it in its setting. Next to the text you get background on every book, notes on key passages, and the history, places and people behind what you are reading. It works on a phone or a computer, with no sign-in and no app to install.", "《研读本圣经》帮助你阅读圣经，并在当时的背景中明白经文。经文旁边有每卷书的背景、重要经文的注释，以及你所读内容背后的历史、地方和人物。手机或电脑都能使用，不用登录，也不用安装。", "《研讀本聖經》幫助你閱讀聖經，並在當時的背景中明白經文。經文旁邊有每卷書的背景、重要經文的註釋，以及你所讀內容背後的歷史、地方和人物。手機或電腦都能使用，不用登錄，也不用安裝。"], "leadZh": ["", "目前注释、时间线、地图、词典和人物简介只有英文版，圣经经文和“人生时刻经文”则有中文。", "目前註釋、時間線、地圖、詞典和人物簡介只有英文版，聖經經文和“人生時刻經文”則有中文。"], "h2in": ["What is inside", "里面有什么", "裏面有什麼"], "f1b": ["The whole Bible", "整本圣经", "整本聖經"], "f1s": ["All 66 books in the Berean Standard Bible and the Chinese Union Version (和合本, 简体 or 繁體), on their own or side by side, set in paragraphs with section headings, with links to compare any verse in the NKJV and the NIV.", "全部66卷书，有伯里亚标准译本（BSB）和和合本（简体或繁体），可单独阅读或中英对照，按段落排版并有小标题，还能链接到NKJV和NIV对照每一节经文。", "全部66卷書，有伯里亞標準譯本（BSB）和和合本（簡體或繁體），可單獨閱讀或中英對照，按段落排版並有小標題，還能鏈接到NKJV和NIV對照每一節經文。"], "f2b": ["Study notes", "研读注释", "研讀註釋"], "f2s": ["An introduction to every book, a summary of every chapter and about 500 notes on key passages, with cross-references.", "每卷书的简介、每章的摘要，以及约500条重要经文注释，并附串珠经文（英文）。", "每卷書的簡介、每章的摘要，以及約500條重要經文註釋，並附串珠經文（英文）。"], "f3b": ["Timeline and chart", "时间线与图表", "時間線與圖表"], "f3s": ["Kings, kingdoms, prophets, Jesus and the apostles in order, with a scaled chart showing who lived at the same time.", "按次序列出君王、国度、先知、耶稣和使徒，并有按比例绘制的图表，显示谁生活在同一时期（英文）。", "按次序列出君王、國度、先知、耶穌和使徒，並有按比例繪製的圖表，顯示誰生活在同一時期（英文）。"], "f4b": ["Maps and pictures", "地图与图片", "地圖與圖片"], "f4s": ["Seven maps of Bible lands and journeys, on real terrain where your device allows, and drawings of the tabernacle and the temples.", "七幅圣经地理和旅程地图，设备支持时可显示真实地形，还有会幕和圣殿的图画（英文）。", "七幅聖經地理和旅程地圖，設備支持時可顯示真實地形，還有會幕和聖殿的圖畫（英文）。"], "f5b": ["Harmony of the Gospels", "四福音合参", "四福音合參"], "f5s": ["The events of Jesus’ life, with where each one appears in Matthew, Mark, Luke and John.", "耶稣一生的事件，以及每件事记载在马太、马可、路加、约翰福音的哪里（英文）。", "耶穌一生的事件，以及每件事記載在馬太、馬可、路加、約翰福音的哪裏（英文）。"], "f6b": ["Archaeology", "考古发现", "考古發現"], "f6s": ["Discoveries and ancient writings that shed light on the Bible, each linked to its verses.", "帮助理解圣经的考古发现和古代文献，每项都连到相关经文（英文）。", "幫助理解聖經的考古發現和古代文獻，每項都連到相關經文（英文）。"], "f7b": ["Bible dictionary", "圣经词典", "聖經詞典"], "f7s": ["Plain meanings of 340 Bible words, plus 3,961 entries from Easton’s Bible Dictionary. Tap a verse to see the words in it.", "340个圣经词语的浅白解释，另有伊斯顿圣经词典的3,961个条目。点一节经文，就能看到其中的词语（英文）。", "340個聖經詞語的淺白解釋，另有伊斯頓聖經詞典的3,961個條目。點一節經文，就能看到其中的詞語（英文）。"], "f8b": ["People of the Bible", "圣经人物", "聖經人物"], "f8s": ["Over 230 short profiles. Tap a name in the text to see who they were, and find them on the timeline.", "230多个人物简介。点经文中的人名，就能知道他是谁，并在时间线上找到他（英文）。", "230多個人物簡介。點經文中的人名，就能知道他是誰，並在時間線上找到他（英文）。"], "f11b": ["Verses for life’s moments", "人生时刻经文", "人生時刻經文"], "f11s": ["63 situations, from anger and worry to exams, weddings and grief, each with verses to read. Type a feeling such as “furious” or “nervous” to find them.", "63种处境，从生气、忧虑到考试、婚礼和丧亲，每一种都有经文可读。输入一种感受，例如“生气”或“紧张”，就能找到。", "63種處境，從生氣、憂慮到考試、婚禮和喪親，每一種都有經文可讀。輸入一種感受，例如“生氣”或“緊張”，就能找到。"], "f9b": ["Search", "搜索", "搜索"], "f9s": ["Find verses by words in any order, even with a spelling slip or old KJV wording.", "用任何次序的字词查找经文，拼错一点或用旧式KJV用词也能找到；也可以用中文搜索和合本。", "用任何次序的字詞查找經文，拼錯一點或用舊式KJV用詞也能找到；也可以用中文搜索和合本。"], "f10b": ["Your highlights and notes", "你的标记和笔记", "你的標記和筆記"], "f10s": ["Highlight, bookmark and add notes to verses. They are saved on your own device only.", "为经文加上颜色标记、书签和笔记，只保存在你自己的设备上。", "爲經文加上顏色標記、書籤和筆記，只保存在你自己的設備上。"], "noteH": ["Please note", "请注意", "請注意"], "n1": ["This app is for personal Bible study only. Please share it only with family, friends and church members for their own study. It is not for commercial use, sale, or wide public distribution.", "本应用只供个人研读圣经使用。请只与家人、朋友和教会肢体分享，供他们个人研读。不可用于商业用途、出售或大范围公开发布。", "本應用只供個人研讀聖經使用。請只與家人、朋友和教會肢體分享，供他們個人研讀。不可用於商業用途、出售或大範圍公開發布。"], "n2": ["It is intended for Christian and non-Muslim readers.", "本应用是为基督徒和非穆斯林读者而设。", "本應用是爲基督徒和非穆斯林讀者而設。"], "n3": ["The Bible text is the Berean Standard Bible, which is in the public domain. The NKJV and NIV are not included; their links open Bible Gateway, and those texts belong to their publishers.", "英文经文是伯里亚标准译本（BSB），属于公有领域。应用中不包含NKJV和NIV；它们的链接会打开Bible Gateway网站，这些译本的版权属于各自的出版社。", "英文經文是伯里亞標準譯本（BSB），屬於公有領域。應用中不包含NKJV和NIV；它們的鏈接會打開Bible Gateway網站，這些譯本的版權屬於各自的出版社。"], "n4": ["The notes, profiles, dictionary, maps and pictures were written for this app with the help of AI. They are study aids, not the official teaching of any church, and may contain mistakes. Please check them against Scripture and with your church leaders.", "注释、人物简介、词典、地图和图片是在AI协助下为本应用编写的，只是研读辅助，不代表任何教会的正式教导，也可能有错误。请以圣经为准，并向教会领袖请教。", "註釋、人物簡介、詞典、地圖和圖片是在AI協助下爲本應用編寫的，只是研讀輔助，不代表任何教會的正式教導，也可能有錯誤。請以聖經爲準，並向教會領袖請教。"], "n5": ["The Chinese text is the Chinese Union Version (和合本, 1919), in the public domain; the simplified characters are converted from the traditional text.", "中文经文是和合本（1919年），属于公有领域；简体字是由繁体经文转换而来的。", "中文經文是和合本（1919年），屬於公有領域；簡體字是由繁體經文轉換而來的。"], "n6": ["Easton’s Bible Dictionary (1897) is in the public domain. Paragraph breaks follow the World English Bible, also public domain. Terrain map tiles © Esri.", "伊斯顿圣经词典（1897年）属于公有领域。分段依照World English Bible，也属于公有领域。地形地图图块 © Esri。", "伊斯頓聖經詞典（1897年）屬於公有領域。分段依照World English Bible，也屬於公有領域。地形地圖圖塊 © Esri。"], "n7": ["The app is provided as is, without any warranty.", "本应用按现状提供，不作任何保证。", "本應用按現狀提供，不作任何保證。"], "aa": ["Text size, theme and language", "字体大小、主题和语言", "字體大小、主題和語言"]};
+function renderWelcome(){const z=LANG!=='en',bi=LANG==='both',ix=ZHS?1:2;const sec=$('#v-welcome');sec.lang=LANG==='zh'?(ZHS?'zh-Hans':'zh-Hant'):'en';
+  for(const el of sec.querySelectorAll('[data-w]')){const w=WEL[el.dataset.w];if(!w)continue;const e=w[0],c=w[ix];
+    const out=!z?e:!bi?c:(e?e+(c?`<span class="w2" lang="${ZHS?'zh-Hans':'zh-Hant'}">${c}</span>`:''):c);el.innerHTML=out;if(el.classList.contains('lz'))el.hidden=!out}
+  $('#waaB').setAttribute('aria-label',WEL.aa[z&&!bi?ix:0]);document.title=z&&!bi?WEL.title[ix]:'Study Bible'}
+renderWelcome();
+$('#waaB').onclick=()=>$('#aaB').click();
+function langChanged(){renderWelcome();lmLang()}
+$('#langSeg').addEventListener('click',()=>setTimeout(langChanged,0));$('#zsSeg').addEventListener('click',()=>setTimeout(langChanged,0));
 $('#homeB').onclick=()=>go('welcome');
 $('#relRef').onclick=()=>{LS.set('seen',1);const f=()=>openChapter('John',5,39);if(location.hash!=='#read'){addEventListener('hashchange',()=>setTimeout(f,0),{once:true});go('read')}else f()};
 /* Mode switch at top left: Study Bible or Study Bible Kids */
