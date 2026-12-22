@@ -320,6 +320,8 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:4px solid var(
 .tcard{background:var(--card);border:4px solid var(--line);border-radius:20px;box-shadow:0 5px 0 var(--line);padding:0;overflow:hidden;text-align:center}
 .tcard svg{display:block;width:100%;aspect-ratio:4/3;border-bottom:3px solid var(--line)}
 .ph{position:relative;display:block}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;background:#eee}.ph img.on{opacity:1}
+.ph{aspect-ratio:4/3;background:#efe8da;overflow:hidden}:root[data-theme=dark] .ph{background:#2b2838}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ph{background:#2b2838}}.ph.big{border-bottom:4px solid var(--line)}
+.phx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#8a7f6a;padding:10px;text-align:center}.phx svg{width:44px!important;height:44px;border:0!important;aspect-ratio:auto!important}.phx em{font:700 14px/1.25 Nunito,sans-serif;font-style:normal;max-width:90%}.ph.big .phx em{font-size:17px}
 .tcard .ph{border-bottom:3px solid var(--line)}.tcard .ph svg{border-bottom:0}
 .hbig>.credit{padding:0 18px}.credit{font-size:12px;color:var(--mute);font-weight:700;margin:6px 0 0;line-height:1.3}.credit a{color:inherit}
 .tcard b{display:block;padding:8px 6px 10px;font:800 17px/1.15 "Baloo 2","PingFang SC",sans-serif}
@@ -393,6 +395,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:4px solid var(
 
 <script src="kids/art.js"></script>
 <script src="kids/stories.js"></script>
+<script src="kids/stories2.js"></script>
 <script src="kids/books.js"></script>
 <script src="kids/words.js"></script>
 <script src="kids/heroes.js"></script>
@@ -420,7 +423,7 @@ const U={app:["Study Bible Kids","儿童研读圣经"],grown:["Grown-ups","大�
  gotIt:["Got it!","明白了！"],sayIt:["Hear it","听一听"],badge:["You earned the {b} badge!","你得到了“{b}”徽章！"],
  heroesT:["Bible Heroes","圣经人物"],heroesSay:["Real people who trusted God. Tap a card to meet them!","这些都是信靠神的真实人物。点一张卡片认识他们！"],
  famous:["Famous for","最有名的事"],belike:["Be like them","向他们学习"],readStory:["Read their story: {r}","读他们的故事：{r}"],
- trail:["The Adventure Trail","冒险小路"],trailSub:["12 comic stories with quizzes and stickers","十二个漫画故事，有问答和贴纸"],
+ trail:["The Adventure Trail","冒险小路"],trailSub:["24 comic stories, from Creation to Paul, with quizzes and stickers","二十四个漫画故事，从创世记到保罗，有问答和贴纸"],
  next:["Next","下一页"],prev:["Back","上一页"],bible:["Read it in the Bible","在圣经里读一读"],mem:["Memory verse","背诵经文"],wholeCh:["Read the whole chapter","读完整的一章"],
  quizGo:["Quiz time!","答题时间！"],q:["Question {i} of 3","第 {i} 题 / 共 3 题"],yes:["Yes! That’s right!","答对了！真棒！"],no:["Good try! The answer is: ","再接再厉！正确答案是："],
  nextQ:["Next question","下一题"],finish:["See my sticker","看看我的贴纸"],won:["You won a sticker!","你赢得了一张贴纸！"],pipSays:["Pip says","皮皮说"],pray:["Let’s pray","一起祷告"],
@@ -435,7 +438,7 @@ const U={app:["Study Bible Kids","儿童研读圣经"],grown:["Grown-ups","大�
  by:["Compiled by Joseph","Joseph 编"],dis:["For personal use only. Not for wide sharing or commercial purposes.","仅供个人使用，请勿广泛传播或用于商业用途。"],
  src:["Bible text: Berean Standard Bible (BSB); in Chinese, the 当代译本 (Biblica® 圣经当代译本™开放资源, © 1979, 2005, 2007, 2011, 2022 Biblica, Inc., CC BY-SA 4.0; footnotes and headings not shown) or the Chinese Union Version (和合本, Simplified), chosen in the Aa menu. Stories, intros and word meanings are written in simple words for children.","经文：伯里亚标准译本（BSB）；中文经文可在 Aa 菜单选择当代译本（Biblica® 圣经当代译本™开放资源，版权所有 © 1979, 2005, 2007, 2011, 2022 Biblica, Inc.，CC BY-SA 4.0；未显示注脚和小标题）或和合本（简体）。故事、书卷介绍和字词解释以简单的语言为儿童编写。"],
  reset:["Start over","重新开始"],
- tabExplore:["Explore","探索"],dsT:["Text size, theme and language","字体大小、主题和语言"],dsZv:["Chinese Bible","中文圣经"],zvCcb:["Easy modern Chinese (Biblica® Open Chinese Contemporary Bible, CC BY-SA 4.0).","浅白的现代中文（Biblica® 圣经当代译本™开放资源，CC BY-SA 4.0）。"],zvCuv:["The classic 1919 Chinese Union Version used in most churches.","大多数教会使用的1919年经典和合本。"],close:["Close","关闭"],dsSize:["Text size","字体大小"],dsSmaller:["Smaller text","缩小字体"],dsBigger:["Bigger text","放大字体"],dsLang:["Language · 语言","语言 · Language"],dsLay:["Bible text layout","经文排版"],dsPara:["Paragraphs","分段"],dsVerse:["Verse by verse","逐节"],themeT:["Light or dark","浅色或深色"],thAuto:["Auto","自动"],thLight:["Light","浅色"],thDark:["Dark","深色"],thHint:["Auto follows your phone. This setting is shared with the grown-ups’ Study Bible.","“自动”会跟随手机的设置。这个设置与大人版研读本圣经共用。"],jvOn:["Journey voice: on","旅程朗读：开"],jvOff:["Journey voice: off","旅程朗读：关"],photo:["Photo","照片"],toMain:["Go to the grown-ups’ Study Bible","前往大人版研读本圣经"],mKids:["Study Bible Kids","儿童研读圣经"],mKidsS:["Bright and simple, for ages 7–11","活泼简单，适合七至十一岁"],mMain:["Study Bible","研读本圣经"],mMainS:["The grown-ups’ version","大人版"],exT:["Explore","探索"],exSay:["Meet Bible heroes, follow journeys on maps, and discover real treasures that people have dug up!","认识圣经人物，在地图上跟着他们旅行，还能发现人们挖出来的真实宝物！"],
+ tabExplore:["Explore","探索"],dsT:["Text size, theme and language","字体大小、主题和语言"],dsZv:["Chinese Bible","中文圣经"],zvCcb:["Easy modern Chinese (Biblica® Open Chinese Contemporary Bible, CC BY-SA 4.0).","浅白的现代中文（Biblica® 圣经当代译本™开放资源，CC BY-SA 4.0）。"],zvCuv:["The classic 1919 Chinese Union Version used in most churches.","大多数教会使用的1919年经典和合本。"],close:["Close","关闭"],dsSize:["Text size","字体大小"],dsSmaller:["Smaller text","缩小字体"],dsBigger:["Bigger text","放大字体"],dsLang:["Language · 语言","语言 · Language"],dsLay:["Bible text layout","经文排版"],dsPara:["Paragraphs","分段"],dsVerse:["Verse by verse","逐节"],themeT:["Light or dark","浅色或深色"],thAuto:["Auto","自动"],thLight:["Light","浅色"],thDark:["Dark","深色"],thHint:["Auto follows your phone. This setting is shared with the grown-ups’ Study Bible.","“自动”会跟随手机的设置。这个设置与大人版研读本圣经共用。"],jvOn:["Journey voice: on","旅程朗读：开"],jvOff:["Journey voice: off","旅程朗读：关"],photo:["Photo","照片"],phOff:["Photo shows in the installed app","照片会在已安装的应用中显示"],phNet:["Connect to the internet once to load this photo","请连接一次网络来加载这张照片"],toMain:["Go to the grown-ups’ Study Bible","前往大人版研读本圣经"],mKids:["Study Bible Kids","儿童研读圣经"],mKidsS:["Bright and simple, for ages 7–11","活泼简单，适合七至十一岁"],mMain:["Study Bible","研读本圣经"],mMainS:["The grown-ups’ version","大人版"],exT:["Explore","探索"],exSay:["Meet Bible heroes, follow journeys on maps, and discover real treasures that people have dug up!","认识圣经人物，在地图上跟着他们旅行，还能发现人们挖出来的真实宝物！"],
  xHeroes:["Meet 44 people who trusted God","认识四十四位信靠神的人"],xMaps:["Bible maps","圣经地图"],xMapsS:["7 maps with journeys to follow","七张地图，跟着旅程走"],xTre:["Treasure Hunt","寻宝探险"],xFeel:["When I feel…","当我觉得……"],xFeelS:["Bible verses for how you feel","适合你心情的经文"],feelT:["When I feel…","当我觉得……"],feelSay:["How do you feel today? Pick one, and hear what God says to you.","你今天觉得怎样？选一个，听听神对你说什么。"],f1Say:["God knows how you feel. Here is what He says:","神知道你的感受。祂这样说："],f1Pray:["Now tell Jesus how you feel. He is listening!","现在把你的感觉告诉耶稣，祂正在听！"],xTreS:["Real discoveries from Bible times","圣经时代的真实发现"],
  mapsT:["Bible maps","圣经地图"],explore:["Explore","探索"],play:["Play the journey","播放旅程"],playing:["Playing…","播放中……"],tapPin:["Tap a pin to find out what happened there.","点一点地图上的标记，看看那里发生了什么。"],
  readCh:["Read about it","去读一读"],noRoute:["This map has no journey route. Tap the places to explore!","这张地图没有旅程路线，点一点各个地方来探索吧！"],
@@ -690,7 +693,7 @@ $("fDn").onclick=()=>{S.font=Math.max(16,S.font-2);save();document.documentEleme
 let cur=null;
 function openStories(){show("stories");
  $("trailT").textContent=u("trail");$("trailSub").textContent=u("trailSub");
- const X=[24,62,78,42,20,56,80,46,22,58,78,40],H=150,tr=$("trail");tr.style.height=(ST.length*H+30)+"px";
+ const X=[24,62,78,42,20,56,80,46,22,58,78,40,24,62,78,42,20,56,80,46,22,58,78,40],H=150,tr=$("trail");tr.style.height=(ST.length*H+30)+"px";
  let d=`M${X[0]},${H/2}`;for(let i=1;i<ST.length;i++){const y0=(i-1)*H+H/2,y1=i*H+H/2;d+=` C${X[i-1]},${y0+H/2} ${X[i]},${y1-H/2} ${X[i]},${y1}`}
  tr.innerHTML=`<svg class="path" viewBox="0 0 100 ${ST.length*H+30}" preserveAspectRatio="none"><path d="${d}" stroke="#fff6c2" stroke-width="16" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="${d}" stroke="#e0b55c" stroke-width="4" fill="none" stroke-dasharray="4 10" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>`+
  ST.map((s,i)=>{const dn=s.id in S.done;return `<button class="stop${dn?" done":""}" data-i="${i}" style="left:${X[i]}%;top:${i*H+H/2}px"><span class="disc">${ICON[s.id]()}<span class="num">${i+1}</span>${dn?`<span class="tick">${[0,1,2].map(k=>starIcon(k<S.done[s.id])).join("")}</span>`:""}</span><span class="nm">${T(s.t)}</span></button>`}).join("");
@@ -852,7 +855,7 @@ addEventListener("resize",()=>{if(VIEW=="map")drawMap()});
 
 /* ---------- treasure photos: looked up from Wikipedia / Wikimedia Commons where the page may load outside pictures (the GitHub site).
    Inside Claude outside pictures are blocked, so the drawings stay. Only freely licensed Commons photos are used, with photographer and licence. ---------- */
-const TPH={merneptah:["Merneptah Stele"],gezer:["Gezer calendar"],mesha:["Mesha Stele"],teldan:["Tel Dan stele"],obelisk:["Black Obelisk of Shalmaneser III"],tunnel:["Hezekiah's Tunnel"],seal:[],prism:["File:Taylor Prism-1.jpg"],lachish:["Lachish reliefs"],silver:["Ketef Hinnom scrolls","Ketef Hinnom"],ishtar:["Ishtar Gate"],nabonidus:["Nabonidus Cylinder"],cyrus:["Cyrus Cylinder"],scrolls:["File:Great Isaiah Scroll Ch53.jpg"],siloam:["File:Pool of Siloam (3734427511).jpg"],bethesda:["Pool of Bethesda"],boat:["File:Ancient Sea of Galilee Boat 1st Century AD at Yigal Allon Centre Ginosar Israel.jpg"],capernaum:["Capernaum"],caiaphas:["Caiaphas ossuary"],pilate:["Pilate stone"],ephesus:["File:The Theatre of Ephesus.jpg"],appian:["Appian Way"],titus:["Arch of Titus"],p52:["Rylands Library Papyrus P52"]};
+const TPH={merneptah:["Merneptah Stele"],gezer:["Gezer calendar"],mesha:["Mesha Stele"],teldan:["Tel Dan stele"],obelisk:["Black Obelisk of Shalmaneser III"],tunnel:["Hezekiah's Tunnel"],lmlk:["File:LMLK Seals on Jar Handles.jpg"],ur:["File:Ziggarat of Ur 001.jpg"],jericho:["File:Tell es-sultan.jpg"],hattusa:["File:Lion Gate, Hattusa 13 (cropped).jpg"],gezergate:["File:Six-chambered gate at Tel Gezer (5751873295).jpg"],lachletters:["File:Lakhish Letters.jpg"],wall:["File:Westernwall2.jpg"],warning:["File:Jerusalem Temple Warning Inscription.jpg"],well:["File:Jacob's Well in 2013.jpg"],erastus:["File:Erastus stone at Theater of Corinth (cropped).jpg"],gallio:["File:Delphes Gallion.jpg"],prism:["File:Taylor Prism-1.jpg"],lachish:["Lachish reliefs"],silver:["Ketef Hinnom scrolls","Ketef Hinnom"],ishtar:["Ishtar Gate"],nabonidus:["Nabonidus Cylinder"],cyrus:["Cyrus Cylinder"],scrolls:["File:Great Isaiah Scroll Ch53.jpg"],siloam:["File:Pool of Siloam (3734427511).jpg"],bethesda:["Pool of Bethesda"],boat:["File:Ancient Sea of Galilee Boat 1st Century AD at Yigal Allon Centre Ginosar Israel.jpg"],capernaum:["Capernaum"],caiaphas:["Caiaphas ossuary"],pilate:["Pilate stone"],ephesus:["File:The Theatre of Ephesus.jpg"],appian:["Appian Way"],titus:["Arch of Titus"],p52:["Rylands Library Papyrus P52"]};
 const PHC={};let PHOK=null;
 try{Object.assign(PHC,JSON.parse(localStorage.getItem("sbkids.photos3")||"{}"))}catch(e){}
 const strip=s=>{const d=document.createElement("div");d.innerHTML=String(s||"");return (d.textContent||"").replace(/\s+/g," ").trim()};
@@ -871,18 +874,20 @@ async function getPhoto(id){
   PHOK=true;const out={src:ii.thumburl||ii.url,page:ii.descriptionurl||("https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(file)),by:strip(md.Artist&&md.Artist.value).slice(0,80)||"Unknown",lic};
   PHC[id]=out;try{localStorage.setItem("sbkids.photos3",JSON.stringify(PHC))}catch(e){}return out}catch(e){if(PHOK===null)PHOK=false;return null}}
  PHC[id]=null;return null}
-function photoInto(box,id,withCredit){getPhoto(id).then(p=>{if(!p||!box.isConnected)return;const img=new Image();img.alt="";img.referrerPolicy="no-referrer";img.onload=()=>{img.classList.add("on")};img.src=p.src;box.appendChild(img);
- if(withCredit){const c=document.createElement("p");c.className="credit";c.innerHTML=`${esc(u("photo"))}: <a href="${esc(p.page)}">${esc(p.by)} · ${esc(p.lic)} · Wikimedia Commons</a>`;box.after(c)}}).catch(()=>{})}
+const phIco=()=>svg(48,48,`<rect x="5" y="13" width="38" height="27" rx="6" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M16,13 L19,7 H29 L32,13" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="24" cy="26" r="7.5" fill="none" stroke="currentColor" stroke-width="3.5"/>`);
+function phMiss(box){const e=box.querySelector(".phx em");if(e)e.textContent=u(/\.github\.io$|^localhost$/.test(location.hostname)?"phNet":"phOff")}
+function photoInto(box,id,withCredit){getPhoto(id).then(p=>{if(!box.isConnected)return;if(!p){phMiss(box);return}const img=new Image();img.alt="";img.referrerPolicy="no-referrer";img.onload=()=>{img.classList.add("on")};img.onerror=()=>{img.remove();phMiss(box)};img.src=p.src;box.appendChild(img);
+ if(withCredit){const c=document.createElement("p");c.className="credit";c.innerHTML=`${esc(u("photo"))}: <a href="${esc(p.page)}">${esc(p.by)} · ${esc(p.lic)} · Wikimedia Commons</a>`;box.after(c)}}).catch(()=>phMiss(box))}
 
 /* ---------- treasure hunt ---------- */
 function openTreasures(){show("treasures");$("trBack").innerHTML=arrow(-1)+u("explore");$("trBack").onclick=()=>go("explore");$("trT").textContent=u("trT");$("trSay").textContent=u("trSay");
- $("tgrid").innerHTML=KT.map((t,i)=>`<button class="tcard" data-i="${i}"><span class="ph" data-ph="${t[0]}">${svg(400,300,TDRAW[t[3]](t[0]))}</span><b>${esc(zh()?t[2]:t[1])}</b></button>`).join("");
+ $("tgrid").innerHTML=KT.map((t,i)=>`<button class="tcard" data-i="${i}"><span class="ph" data-ph="${t[0]}"><span class="phx">${phIco()}<em></em></span></span><b>${esc(zh()?t[2]:t[1])}</b></button>`).join("");
  $("tgrid").querySelectorAll(".tcard").forEach(b=>b.onclick=()=>go("treasure-"+KT[+b.dataset.i][0]));
  $("tgrid").querySelectorAll(".ph").forEach(s=>photoInto(s,s.dataset.ph,false));
 }
 function openTreasure(i){show("treasure");const t=KT[i],Z=a=>zh()?a[1]:a[0];$("tBack").innerHTML=arrow(-1)+u("trT");$("tBack").onclick=()=>go("treasures");
  const [b,c]=t[9].split(" ");
- $("tCard").innerHTML=`<span class="ph" id="tph">${svg(400,300,TDRAW[t[3]](t[0]),"port")}</span><div class="in" id="tin"><h2>${esc(zh()?t[2]:t[1])}</h2>
+ $("tCard").innerHTML=`<span class="ph big" id="tph"><span class="phx">${phIco()}<em></em></span></span><div class="in" id="tin"><h2>${esc(zh()?t[2]:t[1])}</h2>
  <div class="meta"><div><b>${u("when")}</b>${esc(Z(t[4]))}</div><div><b>${u("found")}</b>${esc(Z(t[5]))}</div><div><b>${u("now")}</b>${esc(Z(t[6]))}</div></div>
  <h3 class="h3s">${u("story")}</h3><div class="story"><p>${esc(Z(t[7]))}</p></div>
  <div class="fact">${svg(36,36,star(18,18,15))}<div><b>${u("why")}</b><p>${esc(Z(t[8]))}</p></div></div>
@@ -902,7 +907,7 @@ function openMe(){show("me");
  $("stats").innerHTML=[[streak(),"sDays"],[nCh,"sCh"],[nB,"sBooks"]].map(([n,k])=>`<div class="stat"><b>${n}</b><span>${u(k)}</span></div>`).join("");
  $("badgesT").textContent=u("badgesT")+` (${nB}/66)`;
  $("badges").innerHTML=BOOKS.map(([c])=>`<div class="${bookDone(c)?"":"off"}">${bookBadge(c)}<br>${esc(bn(c))}</div>`).join("");
- $("stickersT").textContent=u("stickersT")+` (${Object.keys(S.done).length}/12)`;
+ $("stickersT").textContent=u("stickersT")+` (${ST.filter(s=>s.id in S.done).length}/${ST.length})`;
  $("stickers").innerHTML=ST.map(s=>`<div class="slot${s.id in S.done?"":" off"}">${ICON[s.id]()}<b>${T(s.t)}</b></div>`).join("");
  $("voiceT").textContent=u("voiceT");$("vLbl").textContent=u("vLbl");$("rLbl").textContent=u("rLbl");$("vHint").textContent=u("vHint");
  $("vTest").innerHTML=spkIco()+`<span>${u("vTest")}</span>`;$("vTest").className="btn b spk";$("vTest").onclick=e=>speakItems([{t:u("vSample")}],e.currentTarget);
@@ -941,6 +946,8 @@ $("logoPip").innerHTML=pip();$("heroPip").innerHTML=pip();$("starIco").innerHTML
  hot?.ready?hot.ready(start):start(hot?.data??{});
 })();
 }
+
+try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 </script>
 </body>
 </html>
