@@ -500,6 +500,7 @@ svg[data-z="1"] .lv2,svg[data-z="1"] .lv3,svg[data-z="2"] .lv3{display:none}
 </main>
 
 <style>
+.jb{position:fixed;left:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:26;background:var(--ink);color:var(--bg);border-radius:22px;padding:10px 16px 10px 12px;font-weight:700;font-size:14.5px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body:not(.reading) .jb{display:none}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:600;color:var(--mut)}
 .tabs svg{width:24px;height:24px}
@@ -542,6 +543,7 @@ svg[data-z="1"] .lv2,svg[data-z="1"] .lv3,svg[data-z="2"] .lv3{display:none}
 .toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;z-index:50;max-width:90vw;text-align:center}
 .toast[hidden]{display:none}
 </style>
+<button id="jbB" class="jb" hidden></button>
 <nav class="tabs" aria-label="Sections">
   <button data-go="read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/></svg>Read</button>
   <button data-go="timeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3v18M6 6h11l-2 3 2 3H6M6 15h8"/></svg>Timeline</button>
@@ -834,7 +836,7 @@ function show(v){
   if(v==='timeline'&&!$('#tl').childElementCount){renderTL();setTlMode(LS.get('tlm','list'))}
   if(v==='maps'){if(sub)routeExplore(sub);else if(typeof backToList==='function'&&(cur||['#hview','#aview','#dview','#pview'].some(id=>!$(id).hidden)))backToList();else renderMapList()}
 }
-function go(v){if(typeof NAV!=='undefined'&&NAV.busy){NAV.q.push(()=>go(v));return}if(location.hash!=='#'+v)location.hash=v;else show(v);window.scrollTo(0,0)}
+function go(v){if(typeof NAV!=='undefined'&&NAV.busy){NAV.q.push(()=>go(v));return}if(location.hash!=='#'+v){if(typeof rcSave==='function')rcSave();location.hash=v}else show(v);window.scrollTo(0,0)}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go(b.dataset.go);if(b.dataset.go==='read')openPicker()});
 
@@ -874,9 +876,11 @@ function groupVerses(o,c,parts){
     out+=h});
   close();return out}
 function topVerse(){const top=($('.top')?.offsetHeight||58)+8;for(const el of document.querySelectorAll('#text .v')){if(el.getBoundingClientRect().bottom>top)return +el.dataset.v}return null}
-async function openChapter(o,c,v,stay){
+async function openChapter(o,c,v,stay,seq){
   if(BI[o]==null)return;
   c=Math.max(1,Math.min(c,BOOKS[BI[o]][2].length));
+  /* jumping to another chapter from a link, the picker or a study note is one Back step, so Back returns to the chapter you were reading */
+  if(!stay&&!seq&&view==='read'&&pos&&(pos.b!==o||pos.c!==c))navJump({o:pos.b,c:pos.c,y:Math.round(window.scrollY)});
   pos={b:o,c};LS.set('pos',pos);{const r=LS.get('rec',[]).filter(x=>!(x.b===o&&x.c===c));r.unshift({b:o,c,v:v||1,t:Date.now()});LS.set('rec',r.slice(0,12))}
   const switched=!stay&&view!=='read';if(switched)go('read');
   $('#curTxt').textContent=refLabel(o,c);
@@ -898,14 +902,15 @@ async function openChapter(o,c,v,stay){
   <p class="nkh">Read ${esc(refLabel(o,c))} in another version</p><div class="nks${LANG!=='en'?' n3':''}"><a class="nk" href="${nkjv(o,c)}" target="_blank" rel="noopener">NKJV ↗</a><a class="nk" href="${niv(o,c)}" target="_blank" rel="noopener">NIV ↗</a>${LANG!=='en'?`<a class="nk" href="${cuv(o,c)}" target="_blank" rel="noopener">${zvName()} ↗</a>`:''}</div>
   <p class="attr">Scripture: Berean Standard Bible (Bible Hub), dedicated to the public domain. NKJV and NIV links open Bible Gateway.${LANG!=='en'?' '+zhAttr():''}</p>`;
   if($('#aboutB'))$('#aboutB').onclick=()=>openIntro(o);
-  if(p)$('#prevC').onclick=()=>openChapter(p[0],p[1]);
-  if(nx)$('#nextC').onclick=()=>openChapter(nx[0],nx[1]);
+  if(p)$('#prevC').onclick=()=>openChapter(p[0],p[1],null,false,1);
+  if(nx)$('#nextC').onclick=()=>openChapter(nx[0],nx[1],null,false,1);
   if(v){const toV=()=>{const el=box.querySelector(`.v[data-v="${v}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}};toV();
     /* closing the picker steps the history back; the browser then restores the old scroll position, so go to the verse again once that has finished */
     if(NAV.busy)NAV.q.push(()=>setTimeout(()=>{if(pos.b===o&&pos.c===c)toV()},60));
     /* coming from another tab (search results, a situation, a study note): switching to the reader scrolls the page to the top once the tab change finishes, so go to the verse again after it */
     else if(switched){const again=()=>{if(pos.b===o&&pos.c===c&&view==='read')toV()};setTimeout(again,80);setTimeout(again,350)}}
   else if(!stay)window.scrollTo(0,0);
+  afterNav(rcSave);
 }
 $('#text').addEventListener('click',e=>{const pn=e.target.closest('.pn');if(pn){openPerson(pn.dataset.pn,pos.b);return}const s=e.target.closest('.v');if(s)openVerse(+s.dataset.v,s)});
 $('#text').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('pn')){e.preventDefault();e.stopPropagation();openPerson(e.target.dataset.pn,pos.b);return}if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('v')){e.preventDefault();openVerse(+e.target.dataset.v,e.target)}});
@@ -963,18 +968,32 @@ function hideScrims(){for(const x of document.querySelectorAll('.scrim'))x.hidde
 function navRestore(t,d){NAV.restoring=true;try{
   if(t==='dock'){hideScrims()}
   else if(t.startsWith('sheet:')){const id=t.slice(6);hideScrims();if(id==='#isheet'&&NAV.snap[d]){$('#isT').textContent=NAV.snap[d].t;$('#isB').innerHTML=NAV.snap[d].b}$(id).hidden=false}
+  else if(t==='base'||t==='ch'){hideScrims()}
   else if(t.startsWith('pick:')){const[,st,o,c]=t.split(':');hideScrims();$('#pick').hidden=false;if(st==='ch')renderChapters(o);else if(st==='vs')renderVerses(o,+c);else renderBooks()}
 }finally{NAV.restoring=false}}
 addEventListener('popstate',e=>{const st=e.state;
+  if(!NAV.busy){const from=view;setTimeout(()=>{rcRestore(st,from);jbSync()},0)}else setTimeout(jbSync,0)
   if(NAV.busy){if(!st||!st.sb||st.sb!==NAV.sid||st.d<=NAV.d){NAV.busy=false;navFlush()}return}
-  if(st&&st.sb){if(st.sb===NAV.sid&&st.d<=NAV.d){NAV.d=st.d;if(NAV.dockD>NAV.d){NAV.dockD=0;dropDock()}navRestore(st.t,st.d)}else{try{history.back()}catch(_){}}return}
-  if(NAV.d){NAV.d=0;hideScrims()}
+  if(st&&st.sb){if(st.sb===NAV.sid&&st.d<=NAV.d){NAV.d=st.d;if(NAV.jb)for(const d in NAV.jb)if(+d>NAV.d)delete NAV.jb[d];if(NAV.dockD>NAV.d){NAV.dockD=0;dropDock()}navRestore(st.t,st.d)}else{try{history.back()}catch(_){}}return}
+  if(NAV.d){NAV.d=0;NAV.jb={};hideScrims()}
   if(NAV.dockD){NAV.dockD=0;dropDock()}
 });
+/* reading place on each history step: Back returns to the chapter (and spot) you were reading */
+function rcSave(){jbSync();if(view!=='read'||!pos)return;try{const s=history.state||{};history.replaceState(Object.assign({},s,{rc:{o:pos.b,c:pos.c,y:Math.round(window.scrollY)}}),'')}catch(e){}}
+function navJump(old){afterNav(()=>{if(NAV.restoring)return;if(!NAV.d)NAV.sid=Date.now();
+  try{const s=history.state||{};history.replaceState(Object.assign({},s,{sb:NAV.sid,d:NAV.d,t:(s.sb===NAV.sid&&s.t)||'base',rc:old}),'');
+    NAV.d++;NAV.jb=NAV.jb||{};NAV.jb[NAV.d]=old;history.pushState({sb:NAV.sid,t:'ch',d:NAV.d},'')}catch(e){}jbSync()})}
+/* on-screen Back chip after a jump: iPhone home-screen apps have no Back button or swipe */
+function jbSync(){const b=$('#jbB');if(!b)return;const s=history.state,r=s&&s.sb===NAV.sid&&s.t==='ch'&&NAV.jb&&NAV.jb[s.d];b.hidden=!r;if(r)b.textContent='← '+(LANG==='zh'?'返回 ':LANG==='both'?'Back · 返回 ':'Back to ')+refL(r.o,r.c)}
+$('#jbB').onclick=()=>{try{history.back()}catch(e){}};
+function rcRestore(st,from){if(!st||!st.rc||view!=='read')return;const r=st.rc;
+  if(r.o!==pos.b||r.c!==pos.c)openChapter(r.o,r.c,null,true).then(()=>{if(pos.b===r.o&&pos.c===r.c)window.scrollTo(0,r.y||0)});
+  else if(from!=='read'&&r.y)window.scrollTo(0,r.y)}
 function dropDock(){if(typeof FOCUS!=='undefined'&&FOCUS){FOCUS=null;$('#cdock').hidden=true;try{drawChrono(centerYear())}catch(e){}}}
 /* ---------- sheets ---------- */
 function openSheet(id){$(id).hidden=false;const f=$(id).querySelector('[data-close]');f&&f.focus({preventScroll:true});if(id!=='#pick')navPush('sheet:'+id)}
-function closeSheets(){hideScrims();navUnwindTo(NAV.dockD)}
+function jumpD(){let m=0;if(NAV.jb)for(const d in NAV.jb)if(+d<=NAV.d&&+d>m)m=+d;return m}
+function closeSheets(){hideScrims();navUnwindTo(Math.max(NAV.dockD,jumpD()))}
 for(const s of document.querySelectorAll('.scrim'))s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))closeSheets()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
 
