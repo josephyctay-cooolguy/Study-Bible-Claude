@@ -272,6 +272,7 @@ a{color:var(--lap)}
   .clane:nth-child(even){background:color-mix(in srgb,var(--sand) 35%,transparent)}
   .cb{position:absolute;height:22px;border-radius:5px;font-size:12px;font-weight:700;line-height:22px;padding:0 5px;white-space:nowrap;overflow:visible;cursor:pointer;color:#fff;min-width:5px}
   .cb span{position:absolute;left:5px;top:0}
+.cb.unc{background:repeating-linear-gradient(90deg,#9a6a00 0 7px,color-mix(in srgb,#9a6a00 35%,transparent) 7px 11px)!important}
   .cb.out span{left:calc(100% + 4px);color:var(--ink)}
   .cb.pt{width:12px!important;height:12px;top:auto;border-radius:2px;transform:rotate(45deg);margin:5px 0 0 -6px;padding:0;background:var(--ink)!important}
   .cb.pt span{transform:rotate(-45deg);transform-origin:0 50%;left:14px;top:-6px;color:var(--ink)}
@@ -623,6 +624,7 @@ const TL=[
 {e:'pat',t:'person',n:'Abraham',d:'c. 2166–1991 BC',s:'Called from Haran to Canaan (c. 2091 BC). God promises him land, many descendants and blessing for all nations. His faith is tested at Mount Moriah.',r:'Gen.12|Gen.15|Gen.22'},
 {e:'pat',t:'person',n:'Isaac',d:'b. c. 2066 BC',s:'The promised son, born to Abraham and Sarah in their old age. Marries Rebekah.',r:'Gen.21|Gen.24|Gen.26'},
 {e:'pat',t:'person',n:'Jacob (Israel)',d:'b. c. 2006 BC',s:"Sees a stairway to heaven at Bethel, wrestles with God and is renamed Israel. His twelve sons become Israel's tribes.",r:'Gen.28|Gen.32|Gen.35'},
+{e:'pat',t:'person',n:'Job',d:'Date uncertain; most likely the patriarchs’ time',s:"A wealthy, upright man in the land of Uz who loses his children, wealth and health, wrestles honestly with God, and is restored. The book gives no date, but his long life, wealth in flocks and herds, and offering sacrifices for his own family point to the time of the patriarchs. God names him with Noah and Daniel (Ezekiel 14:14).",r:'Job.1|Job.42|Ezek.14.14|Jas.5.11'},
 {e:'pat',t:'person',n:'Joseph',d:'c. 1915–1805 BC',s:'Sold by his brothers, he rises to rule Egypt under Pharaoh and saves his family from famine.',r:'Gen.37|Gen.41|Gen.50'},
 
 {e:'exo',t:'event',n:'Israel grows in Egypt',d:'c. 1876–1446 BC',s:"Jacob's family settles in Goshen. Later pharaohs, fearing their numbers, enslave them.",r:'Exod.1'},
@@ -1303,7 +1305,7 @@ function drawChrono(keepYear){
       const endPx=X(it.a)+(inside?w:w+tw+(pt?10:0))+6;let r=rows.findIndex(e=>e<=X(it.a));if(r<0){r=rows.length;rows.push(0)}rows[r]=endPx;
       const cls=it.g==='judah'||it.g==='israel'?'k-'+(it.x||'mixed'):'k-'+it.g;
       const fc=FOCUS?(i===FOCUS.i?' sel':(it.g!=='eras'&&it.a<=FOCUS.b&&it.b>=FOCUS.a?' co':'')):'';
-      bars+=`<div class="cb ${cls}${pt?' pt':''}${inside?'':' out'}${fc}" style="left:${X(it.a).toFixed(1)}px;top:${top+4+r*RH}px;width:${w.toFixed(1)}px" data-ci="${i}" tabindex="0" role="button" aria-label="${esc(it.n)}, ${esc(fy(it.a))}${it.b!==it.a?' to '+esc(fy(it.b)):''}"><span>${esc(it.n)}</span></div>`}
+      bars+=`<div class="cb ${cls}${pt?' pt':''}${it.u?' unc':''}${inside?'':' out'}${fc}" style="left:${X(it.a).toFixed(1)}px;top:${top+4+r*RH}px;width:${w.toFixed(1)}px" data-ci="${i}" tabindex="0" role="button" aria-label="${esc(it.n)}, ${esc(fy(it.a))}${it.b!==it.a?' to '+esc(fy(it.b)):''}"><span>${esc(it.n)}</span></div>`}
     const h=Math.max(1,rows.length)*RH+8;
     lanesH+=`<div class="clane" style="top:${top}px;height:${h}px"></div>`;lab+=`<div style="top:${top}px;height:${h}px">${esc(name)}</div>`;top+=h;
   });
@@ -1321,7 +1323,7 @@ $('#cjump').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('#cin').addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(!b)return;const it=CHR.items[+b.dataset.ci];
   const dt=it.d||(it.a===it.b?'c. '+fy(it.a):fy(it.a)+' – '+fy(it.b));const v=it.x?' '+({good:'He did what was right.',evil:'He did evil.',mixed:'A mixed verdict.'})[it.x]:'';
   const j=+b.dataset.ci,pp=PEOPLE.find(x=>x.a!=null&&findBar(x)===j)||null;
-  focusOn(it.n,it.a,it.b,j,pp,true,{text:(it.s||'')+v,refs:it.r,dt,period:it.g==='eras'||it.g==='events'})});
+  focusOn(it.n,it.a,it.b,j,pp,true,{unc:!!it.u,text:(it.s||'')+v,refs:it.r,dt,period:it.g==='eras'||it.g==='events'})});
 $('#cin').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.ci!=null){e.preventDefault();e.target.click()}});
 {let dn=null;const sc=$('#cscroll');sc.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')dn={x:e.clientX,l:sc.scrollLeft}});addEventListener('pointermove',e=>{if(dn)sc.scrollLeft=dn.l-(e.clientX-dn.x)});addEventListener('pointerup',()=>dn=null)}
 function setTlMode(m){LS.set('tlm',m);for(const b of document.querySelectorAll('#tlmode button'))b.setAttribute('aria-pressed',b.dataset.m===m);$('#chartBox').hidden=m!=='chart';$('#listBox').hidden=m==='chart';
@@ -1541,7 +1543,7 @@ function focusOn(n,a,b,i,p,stay,info){
   if(stay){const sl=sc.scrollLeft;drawChrono();sc.scrollLeft=sl}else{let z=CZ.length-1;while(z>0&&(b-a)*CZ[z]>vw*0.55)z--;cz=Math.max(z,1);LS.set('cz',cz);
   drawChrono();sc.scrollLeft=((a+b)/2-Y0)*CZ[cz]-vw/2}
   const span=info&&info.dt?info.dt:(a===b?'c. '+fy(a):fy(a)+' – '+fy(b));
-  const co=coNow(a,b,n,p),lab=r=>refLabel(...r.split('.').map((x,j)=>j?+x:x));
+  const co=info&&info.unc?[]:coNow(a,b,n,p),lab=r=>refLabel(...r.split('.').map((x,j)=>j?+x:x));
   const text=info?info.text:(p?p.t:''),R=(info?info.refs:(p?p.r:[]))||[],refs=Array.isArray(R)?R:String(R).split('|').filter(Boolean);
   const dock=$('#cdock');if(dock.hidden||!NAV.dockD){navPush('dock');NAV.dockD=NAV.busy?NAV.d+1:NAV.d}dock.hidden=false;dock.classList.remove('min');$('#cdT').setAttribute('aria-expanded','true');
   $('#cdT').innerHTML=`<b>${esc(n)}</b><span>${esc(span)}${p&&p.ro?' · '+esc(p.ro):''}</span><i aria-hidden="true">⌄</i>`;
